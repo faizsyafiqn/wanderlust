@@ -10,11 +10,9 @@ class Transaksi extends Model {
 
     protected $table = 'transaksi';
 
-    protected $primaryKey = 'id_transaksi';
-
     protected $fillable = [
-        'id_wisatawan',
-        'id_tiket',
+        'wisatawan_id',
+        'tiket_id',
         'jumlah_tiket',
         'status_transaksi',
         'tanggal_transaksi',
@@ -24,15 +22,14 @@ class Transaksi extends Model {
     ];
 
     public function wisatawan() {
-        return $this->belongsTo(Wisatawan::class, 'id_wisatawan');
+        return $this->belongsTo(Wisatawan::class);
     }
 
     public function tiket() {
-        return $this->belongsTo(TiketTempatWisata::class, 'id_tiket');
+        return $this->belongsTo(TiketTempatWisata::class, 'tiket_id');
     }
 
     public function pembayaran() {
-        return $this->hasOne(Pembayaran::class, 'id_transaksi');
+        return $this->hasOne(Pembayaran::class);
     }
 }
-

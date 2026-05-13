@@ -4,8 +4,10 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\User;
+use App\Models\Wisatawan;
 
 class WisatawanFactory extends Factory {
+    protected $model = Wisatawan::class;
     public function definition(): array {
         return [
             'id_user' => User::factory()->state(['peran' => 'wisatawan']),

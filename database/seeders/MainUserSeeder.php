@@ -14,12 +14,10 @@ class MainUserSeeder extends Seeder {
 
         //Data Administrator
         $admin = User::create([
-            'nama'          => 'Riska Dea Bakri',
+            'name'          => 'Riska Dea Bakri',
             'email'         => 'riska@wanderlust.com',
-            'nomor_telepon' => '081234567890',
             'password'      => Hash::make('123'),
             'peran'         => 'administrator',
-            'foto_profil'   => 'https://placeholder.com/foto_admin_anda.jpg',
         ]);
 
         Administrator::create([
@@ -29,12 +27,10 @@ class MainUserSeeder extends Seeder {
 
         //Data Wisatawan
         $wisatawan = User::create([
-            'nama'          => 'Faiz Syafiq N',
+            'name'          => 'Faiz Syafiq Nabily',
             'email'         => 'faiz@wanderlust.com',
-            'nomor_telepon' => '089876543210',
             'password'      => Hash::make('123'),
             'peran'         => 'wisatawan',
-            'foto_profil'   => 'https://placeholder.com/foto_wisatawan_anda.jpg',
         ]);
 
         Wisatawan::create([
@@ -50,12 +46,10 @@ class MainUserSeeder extends Seeder {
 
         //Data Pemilik Tempat Wisata
         $pemilik = User::create([
-            'nama'          => 'M. Alnilam Lambda',
+            'name'          => 'M. Alnilam Lambda',
             'email'         => 'alnilam@gmail.com',
-            'nomor_telepon' => '081316556908',
             'password'      => Hash::make('123'),
             'peran'         => 'pemilik',
-            'foto_profil'   => 'Alnilam.jpg',
         ]);
 
         PemilikTempatWisata::create([

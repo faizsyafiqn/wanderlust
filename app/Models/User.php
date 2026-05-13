@@ -11,12 +11,13 @@ class User extends Authenticatable {
     use HasApiTokens, HasFactory, Notifiable;
 
 // Ganti dari id_user menjadi id
-protected $primaryKey = 'id';
-protected $fillable = [
+    protected $primaryKey = 'id_user';
+    protected $fillable = [
     'name',
     'email',
+    'foto_profil',
     'password',
-    'bio', // Foto dihapus
+    'bio',
 ];
     protected $hidden = [
         'password',
@@ -27,7 +28,7 @@ protected $fillable = [
     }
 
     public function wisatawan(){
-        return $this->hasOne(Wisatawan::class, 'id_user');
+        return $this->hasOne(Wisatawan::class, 'id_user', 'id_user');
     }
 
     public function pemilikTempatWisata() {

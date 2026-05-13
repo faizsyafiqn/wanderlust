@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Wisatawan;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Wisatawan;
 use Carbon\Carbon;
 
 class ProfilController extends Controller
@@ -12,18 +12,24 @@ class ProfilController extends Controller
     public function showProfile()
     {
         $user = Auth::user();
+        
+        // Mengambil data wisatawan yang terhubung dengan user login
         $wisatawan = $user->wisatawan;
 
-       $usia = null;
-        if ($wisatawan && $wisatawan->tanggal_lahir) {
-            $birthDate = Carbon::parse($wisatawan->tanggal_lahir);
-            
-            // Menggunakan diffInYears() yang sudah pasti menghasilkan bilangan bulat (integer)
-            $usiaTahun = $birthDate->diffInYears(Carbon::now());
-            
-            $usia = $usiaTahun . ' Tahun'; // Format output menjadi "30 Tahun"
+        // Jika data belum ada di tabel wisatawan, buatkan otomatis
+        if (!$wisatawan) {
+            $wisatawan = Wisatawan::create([
+                'id_user' => $user->id_user,
+                'status_akun' => 'aktif'
+            ]);
         }
 
-        return view('profil', compact('user', 'wisatawan', 'usia'));
+        $usia = "Belum diatur";
+        if ($wisatawan->tanggal_lahir) {
+            $usia = Carbon::parse($wisatawan->tanggal_lahir)->diffInYears(Carbon::now()) . ' Tahun';
+        }
+
+        // PERBAIKAN: Gunakan 'wisatawan.profil' jika file ada di resources/views/wisatawan/profil.blade.php
+        return view('wisatawan.profil', compact('user', 'wisatawan', 'usia'));
     }
 }

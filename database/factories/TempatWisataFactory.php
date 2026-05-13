@@ -8,16 +8,15 @@ use App\Models\PemilikTempatWisata;
 class TempatWisataFactory extends Factory {
     public function definition(): array {
         return [
-            'id_ptw' => PemilikTempatWisata::factory(),
-            'nama_wisata' => $this->faker->company(),
-            'alamat_wisata' => $this->faker->address(),
-            'kota' => $this->faker->city(),
-            'jenis_wisata' => $this->faker->randomElement(['Alam', 'Pantai', 'Sejarah', 'Taman Hiburan', 'Edukasi']),
-            'waktu_buka' => '08:00',
-            'waktu_tutup' => '17:00',
+            'pemilik_id' => PemilikTempatWisata::factory(),
+            'nama_tempat' => $this->faker->company(),
+            'kategori' => $this->faker->randomElement(['Alam', 'Budaya', 'Buatan', 'Kuliner', 'Edukasi']),
+            'lokasi_kota' => $this->faker->city(),
+            'alamat_lengkap' => $this->faker->address(),
             'deskripsi' => $this->faker->paragraph(4),
-            'status_wisata' => $this->faker->randomElement(['aktif', 'nonaktif']),
-            'catatan_revisi' => $this->faker->optional()->sentence(),
+            'harga_tiket_mulai' => $this->faker->numberBetween(10000, 150000),
+            'rating_rata_rata' => $this->faker->randomFloat(2, 3, 5),
+            'foto_utama' => "default.jpg",
         ];
     }
 }

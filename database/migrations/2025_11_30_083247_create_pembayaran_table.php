@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
-            Schema::create('pembayaran', function (Blueprint $table) {
-            $table->id('id_pembayaran');
-            $table->foreignId('id_transaksi')->constrained('transaksi', 'id_transaksi')->onDelete('cascade');
+        Schema::create('pembayaran', function (Blueprint $table) {
+            $table->id(); // Standar Laravel (id)
+            $table->foreignId('transaksi_id')->constrained('transaksi')->onDelete('cascade');
             $table->date('tanggal_bayar');
             $table->integer('jumlah_pembayaran');
             $table->string('metode_pembayaran');
@@ -18,7 +18,7 @@ return new class extends Migration {
         });
     }
 
-    public function down(): void{
+    public function down(): void {
         Schema::dropIfExists('pembayaran');
     }
 };

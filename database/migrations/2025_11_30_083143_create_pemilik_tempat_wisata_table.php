@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void {
             Schema::create('pemilik_tempat_wisata', function (Blueprint $table) {
-            $table->id('id_ptw');
+            $table->id();
             $table->foreignId('id_user')->constrained('users', 'id_user')->onDelete('cascade');
             $table->string('jabatan')->nullable();
             $table->string('nama_organisasi');

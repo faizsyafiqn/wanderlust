@@ -6,10 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
-            Schema::create('transaksi', function (Blueprint $table) {
-            $table->id('id_transaksi');
-            $table->foreignId('id_wisatawan')->constrained('wisatawan', 'id_wisatawan')->onDelete('cascade');
-            $table->foreignId('id_tiket')->constrained('tiket_tempat_wisata', 'id_tiket')->onDelete('cascade');
+        Schema::create('transaksi', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('wisatawan_id')->constrained('wisatawan')->onDelete('cascade');
+            $table->foreignId('tiket_id')->constrained('tiket_tempat_wisata')->onDelete('cascade');
             $table->integer('jumlah_tiket');
             $table->string('status_transaksi')->default('pending');
             $table->dateTime('tanggal_transaksi');

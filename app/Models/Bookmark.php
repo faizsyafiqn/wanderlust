@@ -10,22 +10,19 @@ class Bookmark extends Model {
 
     protected $table = 'bookmark';
 
-    protected $primaryKey = 'id_bookmark';
-
     protected $fillable = [
-        'id_wisatawan',
-        'id_wisata',
+        'wisatawan_id',
+        'tempat_wisata_id',
         'tanggal_simpan',
         'catatan',
         'kategori'
     ];
 
     public function wisatawan() {
-        return $this->belongsTo(Wisatawan::class, 'id_wisatawan');
+        return $this->belongsTo(Wisatawan::class);
     }
 
     public function tempatWisata() {
-        return $this->belongsTo(TempatWisata::class, 'id_wisata');
+        return $this->belongsTo(TempatWisata::class);
     }
 }
-

@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
     public function up(): void {
-            Schema::create('tiket_tempat_wisata', function (Blueprint $table) {
-            $table->id('id_tiket');
-            $table->foreignId('id_wisata')->constrained('tempat_wisata', 'id_wisata')->onDelete('cascade');
+        Schema::create('tiket_tempat_wisata', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('tempat_wisata_id')->constrained('tempat_wisata')->onDelete('cascade');
             $table->string('nama_tiket');
             $table->integer('harga');
             $table->integer('jumlah');

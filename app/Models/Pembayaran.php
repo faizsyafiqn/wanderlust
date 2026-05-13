@@ -10,10 +10,10 @@ class Pembayaran extends Model {
 
     protected $table = 'pembayaran';
 
-    protected $primaryKey = 'id_pembayaran';
+    // Primary key 'id' sudah dideteksi otomatis oleh Laravel
 
     protected $fillable = [
-        'id_transaksi',
+        'transaksi_id',
         'tanggal_bayar',
         'jumlah_pembayaran',
         'metode_pembayaran',
@@ -22,7 +22,6 @@ class Pembayaran extends Model {
     ];
 
     public function transaksi() {
-        return $this->belongsTo(Transaksi::class, 'id_transaksi');
+        return $this->belongsTo(Transaksi::class, 'transaksi_id');
     }
 }
-

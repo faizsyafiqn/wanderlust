@@ -11,12 +11,14 @@ class FotoTempatWisataSeeder extends Seeder {
         $wisatas = TempatWisata::all();
 
         foreach ($wisatas as $wisata) {
-            for ($i = 1; $i <= 6; $i++) {
-                FotoTempatWisata::factory()->create([
-                    'id_wisata' => $wisata->id_wisata,
-                    'urutan' => $i,
-                ]);
-            }
+            // Mengubah nama wisata jadi huruf kecil dan spasi jadi underscore
+            $namaFile = strtolower(str_replace(' ', '_', $wisata->nama_tempat)) . '.jpg';
+
+            FotoTempatWisata::create([
+                'tempat_wisata_id' => $wisata->id,
+                'foto_wisata' => 'images/Images/wisata' . $namaFile, 
+                'urutan' => 1,
+            ]);
         }
     }
 }

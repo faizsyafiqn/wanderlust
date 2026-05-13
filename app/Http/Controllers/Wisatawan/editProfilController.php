@@ -5,118 +5,127 @@ namespace App\Http\Controllers\Wisatawan;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule; 
 use Illuminate\Support\Facades\DB; 
-use Carbon\Carbon; // Diperlukan untuk perhitungan Usia
-use Illuminate\Support\Facades\Storage; // Diperlukan untuk upload foto
-use App\Models\User; // Diperlukan untuk Auth::login($freshUser)
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User; 
+use Illuminate\Support\Facades\Storage; 
 
 class editProfilController extends Controller
 {
     /**
-     * Menampilkan halaman Edit Profil (Form) dengan data yang sudah ada.
-     * Dipanggil oleh Route::get('/edit-profil', ... , 'show')
+     * Menampilkan halaman Edit Profil
      */
     public function show() 
     {
-        // 1. Mendapatkan data user yang sedang login
         $user = Auth::user();
-
-        // 2. Mengambil data Wisatawan (detail profil) melalui relasi
         $wisatawan = $user->wisatawan; 
         
-        // --- FIX: Hitung Usia dan siapkan variabel $usia (Integer) ---
         $usia = null;
-         if ($wisatawan && $wisatawan->tanggal_lahir) {
-         $birthDate = Carbon::parse($wisatawan->tanggal_lahir);
-        // Menggunakan diffInYears() yang akan menghasilkan integer (bilangan bulat)
-         $usia = $birthDate->diffInYears(Carbon::now()); // <--- PASTIKAN BARIS INI BENAR
-    }
-        // -----------------------------------------------------------
+        if ($wisatawan && $wisatawan->tanggal_lahir) {
+            $birthDate = Carbon::parse($wisatawan->tanggal_lahir);
+            $usia = $birthDate->diffInYears(Carbon::now()); 
+        }
 
-        // 3. Tampilkan view editProfil dan kirimkan data, termasuk $usia
-        return view('editProfil', compact('user', 'wisatawan', 'usia')); 
+        return view('wisatawan.edit-profil', compact('user', 'wisatawan', 'usia'));
     }
 
     /**
-     * Menyimpan data yang diubah dari Form Edit Profil ke database.
-     * Dipanggil oleh Route::post('/update-profil', ... , 'update')
+     * Memproses Update Data dan Foto Profil
      */
     public function update(Request $request)
     {
-        // 1. Ambil User dan Wisatawan yang sedang login
         $user = Auth::user();
         $wisatawan = $user->wisatawan;
 
-        // 2. Validasi Input
+        // Aksi: Jika user klik tombol Hapus Foto (Tong Sampah)
+        if ($request->input('aksi') == 'hapus_foto') {
+            if ($user->foto_profil) {
+                Storage::disk('public')->delete($user->foto_profil);
+                $user->update(['foto_profil' => null]);
+            }
+            return redirect()->back()->with('success', 'Foto profil berhasil dihapus.');
+        }
+
+        // Aksi: Simpan Perubahan Data
         $request->validate([
-            'nama' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $user->id_user . ',id_user', 
-            'no_telepon' => 'nullable|string|max:15',
-            'tanggal_lahir' => 'nullable|date',
-            'jenis_kelamin' => ['nullable', Rule::in(['L', 'P'])], 
-            'kota_asal' => 'nullable|string|max:255',
-            'preferensi_wisata' => 'nullable|string|max:255',
-            'alamat' => 'nullable|string',
-            'foto_profil' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
+            'name'              => 'required|string|max:255',
+            'bio'               => 'nullable|string|max:1000',
+            'foto'              => 'nullable|image|mimes:jpeg,png,jpg|max:2048', 
+            'no_telepon'        => 'nullable|string|max:20',
+            'tanggal_lahir'     => 'nullable|date',
+            'jenis_kelamin'     => 'nullable|in:L,P',
+            'kota_asal'         => 'nullable|string|max:100',
+            'alamat'            => 'nullable|string',
+            'password'          => 'nullable|confirmed|min:8', 
         ]);
 
-        // 3. Memulai Transaksi Database
+        DB::beginTransaction();
+
         try {
-            DB::beginTransaction();
-
-            // --- Data untuk Tabel 'users' ---
-            $dataToUpdateUser = [
-                'nama' => $request->nama,
-                'email' => $request->email,
-            ];
-
-            // --- Logika Upload Foto Profil BARU ---
-            if ($request->hasFile('foto_profil')) {
-                $image = $request->file('foto_profil');
-                $imageName = time() . '.' . $image->getClientOriginalExtension();
-                
-                // Hapus foto profil lama jika ada
-                if ($user->foto_profil && $user->foto_profil !== 'default.png' && Storage::disk('public')->exists('images/profiles/' . $user->foto_profil)) {
-                    Storage::disk('public')->delete('images/profiles/' . $user->foto_profil);
+            // Logika Upload Foto Baru
+            if ($request->hasFile('foto')) {
+                if ($user->foto_profil) {
+                    Storage::disk('public')->delete($user->foto_profil);
                 }
-                
-                // Simpan foto baru
-                $image->storeAs('images/profiles', $imageName, 'public');
-                $dataToUpdateUser['foto_profil'] = $imageName; // Tambahkan nama file baru ke data user
+                $path = $request->file('foto')->store('profile_photos', 'public');
+                $user->foto_profil = $path;
             }
-            // ----------------------------------------
-            
-            // 4. Update Database
-            $user->update($dataToUpdateUser); // Update data users
 
-            // --- Data untuk Tabel 'wisatawan' ---
+            // Update Tabel Users
+            $user->name = $request->name;
+            $user->bio  = $request->bio;
+            if ($request->filled('password')) {
+                $user->password = Hash::make($request->password);
+            }
+            $user->save();
+
+            // Update Tabel Wisatawan
             if ($wisatawan) {
-                $dataToUpdateWisatawan = [
-                    'no_telepon' => $request->no_telepon,
+                $wisatawan->update([
+                    'no_telepon'    => $request->no_telepon,
                     'tanggal_lahir' => $request->tanggal_lahir,
                     'jenis_kelamin' => $request->jenis_kelamin, 
-                    'kota_asal' => $request->kota_asal,
-                    'preferensi_wisata' => $request->preferensi_wisata,
-                    'alamat' => $request->alamat,
-                ];
-                $wisatawan->update($dataToUpdateWisatawan); // Update data wisatawan
+                    'kota_asal'     => $request->kota_asal,
+                    'alamat'        => $request->alamat,
+                ]);
             }
             
             DB::commit();
+            
+            // Re-login untuk menyegarkan sesi
+            Auth::login($user); 
 
-            // 5. FIX KRITIS: Memuat ulang User ke dalam sesi agar foto profil baru muncul
-            $freshUser = User::find($user->id_user); 
-            Auth::login($freshUser); 
-
-            // 6. Redirect dan Tampilkan Pesan Sukses
             return redirect()->route('profil')->with('success', 'Profil berhasil diperbarui!');
 
         } catch (\Exception $e) {
             DB::rollBack();
+            return redirect()->back()->with('error', 'Gagal memperbarui: ' . $e->getMessage());
+        }
+    }
 
-            // 7. Redirect dan Tampilkan Pesan Error
-            return redirect()->route('edit-profil')->with('error', 'Gagal memperbarui profil. Silakan coba lagi. Error: ' . $e->getMessage());
+    /**
+     * Menghapus Akun/Profil Permanen
+     */
+    public function destroy()
+    {
+        $user = Auth::user();
+        
+        DB::beginTransaction();
+        try {
+            if ($user->foto_profil) {
+                Storage::disk('public')->delete($user->foto_profil);
+            }
+            
+            // Logout dulu sebelum hapus data
+            Auth::logout();
+            $user->delete();
+            
+            DB::commit();
+            return redirect()->route('login')->with('success', 'Akun Anda berhasil dihapus.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Gagal menghapus akun.');
         }
     }
 }

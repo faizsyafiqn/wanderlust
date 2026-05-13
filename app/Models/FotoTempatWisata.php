@@ -2,24 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class FotoTempatWisata extends Model {
     use HasFactory;
 
-    protected $table = 'foto_tempat_wisatas';
-
-    protected $primaryKey = 'id_foto';
+    protected $table = 'foto_tempat_wisata';
 
     protected $fillable = [
-        'id_wisata',
+        'tempat_wisata_id',
         'foto_wisata',
         'urutan'
     ];
 
     public function tempatWisata() {
-        return $this->belongsTo(TempatWisata::class, 'id_wisata');
+        return $this->belongsTo(TempatWisata::class);
     }
 }
-

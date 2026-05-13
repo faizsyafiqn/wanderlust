@@ -8,7 +8,7 @@ use App\Models\Transaksi;
 class PembayaranFactory extends Factory {
     public function definition(): array {
         return [
-            'id_transaksi' => Transaksi::factory(),
+            'transaksi_id' => Transaksi::factory(),
             'tanggal_bayar' => now(),
             'jumlah_pembayaran' => $this->faker->numberBetween(10000, 300000),
             'metode_pembayaran' => $this->faker->randomElement(['QRIS', 'Transfer Bank', 'Kartu Kredit']),

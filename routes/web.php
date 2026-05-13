@@ -62,18 +62,19 @@ Route::get('/pencarian', [PencarianController::class, 'index'])->name('pencarian
 Route::get('/destinasi', [DestinasiController::class, 'index'])->name('destinasi.index'); 
 
 // --- 5. GROUP WISATAWAN (LOGIN REQUIRED) ---
-Route::middleware(['auth:wisatawan'])->group(function () {
+Route::middleware(['auth'])->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/profil', [\App\Http\Controllers\Wisatawan\ProfilController::class, 'showProfile'])->name('profil');
     Route::post('/bookmark/toggle/{idTempat}', [BookmarkController::class, 'toggle'])->name('bookmark.toggle'); 
     Route::post('/penilaian/store', [PenilaianController::class, 'store'])->name('penilaian.store'); 
     Route::get('/pesan-tiket/{idPaket}', [PesanTiketController::class, 'showForm'])->name('pesan.tiket.form'); 
     Route::post('/pesan-tiket/store', [PesanTiketController::class, 'store'])->name('pesan.tiket.store'); 
     Route::get('/riwayat-transaksi', [\App\Http\Controllers\PesanTiketController::class, 'riwayat'])->name('transaksi.riwayat');
-    Route::get('/editProfil', [editProfilController::class,'index'])->name('editProfil');
-    Route::get('/profil', [\App\Http\Controllers\ProfilController::class, 'showProfile'])->name('profil');
-    Route::get('/edit-profil', [\App\Http\Controllers\editProfilController::class, 'show'])->name('edit-profil');
-    Route::post('/update-profil', [\App\Http\Controllers\editProfilController::class, 'update'])->name('update.profil');
+    Route::get('/edit-profil', [\App\Http\Controllers\Wisatawan\editProfilController::class, 'show'])->name('edit-profil');
+    Route::post('/update-profil', [\App\Http\Controllers\Wisatawan\editProfilController::class, 'update'])->name('update.profil');
     Route::get('/favorit', [BookmarkController::class, 'index'])->name('bookmark.index');
     Route::get('/daftar-penilaian', [PenilaianController::class, 'index'])->name('penilaian.index');
+    Route::delete('/hapus-akun', [\App\Http\Controllers\Wisatawan\editProfilController::class, 'destroy'])->name('hapus.akun');
 });
 
 // --- 6. GROUP ADMIN ---

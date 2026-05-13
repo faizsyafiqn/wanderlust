@@ -10,11 +10,9 @@ class Penilaian extends Model {
 
     protected $table = 'penilaian';
 
-    protected $primaryKey = 'id_penilaian';
-
     protected $fillable = [
-        'id_wisatawan',
-        'id_wisata',
+        'wisatawan_id',
+        'tempat_wisata_id',
         'penilaian',
         'ulasan',
         'judul_ulasan',
@@ -24,11 +22,10 @@ class Penilaian extends Model {
     ];
 
     public function wisatawan() {
-        return $this->belongsTo(Wisatawan::class, 'id_wisatawan');
+        return $this->belongsTo(Wisatawan::class);
     }
 
     public function tempatWisata() {
-        return $this->belongsTo(TempatWisata::class, 'id_wisata');
+        return $this->belongsTo(TempatWisata::class);
     }
 }
-

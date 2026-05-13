@@ -9,8 +9,8 @@ use App\Models\TempatWisata;
 class PenilaianFactory extends Factory {
     public function definition(): array {
         return [
-            'id_wisatawan' => Wisatawan::factory(),
-            'id_wisata' => TempatWisata::factory(),
+            'wisatawan_id' => Wisatawan::factory(),
+            'tempat_wisata_id' => TempatWisata::factory(),
             'penilaian' => $this->faker->numberBetween(1, 5),
             'ulasan' => $this->faker->paragraph(),
             'judul_ulasan' => $this->faker->sentence(),

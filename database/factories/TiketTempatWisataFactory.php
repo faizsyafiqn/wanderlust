@@ -8,7 +8,7 @@ use App\Models\TempatWisata;
 class TiketTempatWisataFactory extends Factory {
     public function definition(): array {
         return [
-            'id_wisata' => TempatWisata::factory(),
+            'tempat_wisata_id' => TempatWisata::factory(),
             'nama_tiket' => $this->faker->randomElement(['Reguler', 'VIP', 'Anak-anak', 'Dewasa']),
             'harga' => $this->faker->numberBetween(10000, 200000),
             'jumlah' => $this->faker->numberBetween(50, 500),

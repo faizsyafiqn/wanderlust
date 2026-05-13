@@ -16,8 +16,8 @@ class BookmarkSeeder extends Seeder {
 
         foreach(range(1, 15) as $index) {
             Bookmark::factory()->create([
-                'id_wisatawan' => $wisatawans->random()->id_wisatawan,
-                'id_wisata' => $wisatas->random()->id_wisata, // Pakai ID yang ada
+                'wisatawan_id' => $wisatawans->random()->id,
+                'tempat_wisata_id' => $wisatas->random()->id,
             ]);
         }
     }

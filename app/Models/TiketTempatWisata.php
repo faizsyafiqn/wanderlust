@@ -10,10 +10,8 @@ class TiketTempatWisata extends Model {
 
     protected $table = 'tiket_tempat_wisata';
 
-    protected $primaryKey = 'id_tiket';
-
     protected $fillable = [
-        'id_wisata',
+        'tempat_wisata_id',
         'nama_tiket',
         'harga',
         'jumlah',
@@ -22,11 +20,10 @@ class TiketTempatWisata extends Model {
     ];
 
     public function tempatWisata() {
-        return $this->belongsTo(TempatWisata::class, 'id_wisata');
+        return $this->belongsTo(TempatWisata::class);
     }
 
     public function transaksi() {
-        return $this->hasMany(Transaksi::class, 'id_tiket');
+        return $this->hasMany(Transaksi::class, 'tiket_id');
     }
 }
-
