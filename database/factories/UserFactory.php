@@ -9,15 +9,14 @@ class UserFactory extends Factory
 {
     public function definition(): array
     {
-        $faker = $this->faker ?? \Faker\Factory::create(config('app.faker_locale', 'id_ID'));
-
         $roles = ['administrator', 'wisatawan', 'pemilik'];
+        $suffix = Str::lower(Str::random(6));
 
         return [
-            'name' => $faker ? $faker->name() : 'User ' . Str::random(6),
-            'email' => $faker ? $faker->unique()->safeEmail() : 'user_' . Str::lower(Str::random(8)) . '@example.com',
+            'name' => 'Pengguna ' . Str::upper($suffix),
+            'email' => 'user_' . $suffix . '@example.com',
             'password' => bcrypt('password'),
-            'peran' => $faker ? $faker->randomElement($roles) : $roles[array_rand($roles)],
+            'peran' => $roles[array_rand($roles)],
         ];
     }
 }
