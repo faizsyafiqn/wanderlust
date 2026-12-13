@@ -2,17 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
-class TempatWisata extends Model {
+class TempatWisata extends Model
+{
     use HasFactory;
 
-    // Pastikan nama tabel persis dengan yang di database
-    protected $table = 'tempat_wisata'; 
-
-    // Laravel otomatis mendeteksi 'id' sebagai primary key, jadi tidak perlu ditulis manual
-    // protected $primaryKey = 'id'; 
+    protected $table = 'tempat_wisata';
 
     protected $fillable = [
         'pemilik_id',
@@ -22,34 +19,42 @@ class TempatWisata extends Model {
         'alamat_lengkap',
         'deskripsi',
         'harga_tiket_mulai',
+        'status',
+        'foto_utama',
         'rating_rata_rata',
-        'foto_utama'
+        'alasan_penolakan',
+        'verified_by',
+        'verified_at',
+        'waktu_buka',
+        'waktu_tutup',
+        'fasilitas',
+        'jam_buka',
+        'jam_tutup',
+        'latitude',
+        'longitude',
     ];
 
-    // --- RELASI ANTAR TABEL ---
-    public function pemilik() {
-        return $this->belongsTo(PemilikTempatWisata::class, 'pemilik_id');
+    protected $casts = [
+        'verified_at' => 'datetime',
+    ];
+
+    public function pemilik()
+    {
+        return $this->belongsTo(PemilikTempatWisata::class, 'pemilik_id', 'id');
     }
 
-    // Catatan: Relasi ke tabel anak (Tiket, Foto, Penilaian, dll) 
-    // akan kita rapikan nanti saat kita mengerjakan fitur detail & transaksi.
-    // Sementara ini saya comment dulu agar tidak error saat memuat katalog.
-    
-    /*
-    public function tiketTempatWisata() {
-       return $this->hasMany(TiketTempatWisata::class, 'tempat_wisata_id');
+    public function fotos()
+    {
+        return $this->hasMany(FotoTempatWisata::class, 'tempat_wisata_id', 'id');
     }
 
-    public function fotoTempatWisata() {
-        return $this->hasMany(FotoTempatWisata::class, 'tempat_wisata_id');
+    public function tikets()
+    {
+        return $this->hasMany(TiketTempatWisata::class, 'tempat_wisata_id', 'id');
     }
 
-    public function penilaian() {
-        return $this->hasMany(Penilaian::class, 'tempat_wisata_id');
+    public function ulasans()
+    {
+        return $this->hasMany(Ulasan::class, 'tempat_wisata_id', 'id');
     }
-
-    public function bookmark() {
-        return $this->hasMany(Bookmark::class, 'tempat_wisata_id');
-    }
-    */
 }

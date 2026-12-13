@@ -1,131 +1,106 @@
-@extends('layouts.ptw_master')
+@extends('layouts.ptw')
 
 @section('content')
+<div class="page-header flex items-center gap-4 mb-8">
+    <a href="{{ route('profil.ptw') }}" class="icon-btn">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <div>
+        <h1 class="text-3xl font-black text-gray-900 tracking-tight">Edit Profile</h1>
+        <p class="text-gray-500 font-medium">Keep your account and organization info up to date</p>
+    </div>
+</div>
 
-    <div class="profile-container">
-
-        <div class="header-row">
-            <a href="{{ route('profil.ptw') }}" class="btn-back">&lt; Go Back</a>
+<form action="{{ route('profil.ptw.update') }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Account Information -->
+        <div class="premium-card">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div class="w-10 h-10 bg-primary-light text-primary rounded-xl flex items-center justify-center font-bold">1</div>
+                <h2 class="text-xl font-bold text-gray-900">Personal Information</h2>
+            </div>
             
-            <h2 class="page-title">Edit Profile</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="nama" value="{{ old('nama', $user->name) }}" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" name="nomor_telepon" value="{{ old('nomor_telepon', $user->nomor_telepon) }}" class="form-input">
+                    @error('nomor_telepon')
+                        <p class="text-rose-500 text-sm mt-1.5 font-medium">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <input type="file" name="foto_profil" class="form-input">
+                </div>
+            </div>
         </div>
 
-        <form action="{{ route('profil.ptw.update') }}" method="POST" enctype="multipart/form-data">
-            @csrf
+        <!-- Organization Information -->
+        <div class="premium-card">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div class="w-10 h-10 bg-primary-light text-primary rounded-xl flex items-center justify-center font-bold">2</div>
+                <h2 class="text-xl font-bold text-gray-900">Organization Information</h2>
+            </div>
             
-            <div class="profile-card">
-                
-                <div class="profile-section section-personal">
-                    <div class="profile-layout">
-                        <div class="profile-image-wrapper">
-                            <div class="image-circle">
-                                <img id="preview-user" src="{{ asset($user->foto_profil) }}" alt="User Photo">
-                            </div>
-                            <button type="button" class="btn-change-photo" onclick="document.getElementById('input-user-photo').click()">
-                                Change Photo
-                            </button>
-                            <input type="file" name="foto_profil" id="input-user-photo" hidden onchange="previewImage(this, 'preview-user')">
-                        </div>
-
-                        <div class="profile-info form-area">
-                            
-                            <div class="form-group">
-                                <label>Name</label>
-                                <input type="text" name="nama" class="form-control" placeholder="{{ $user->nama }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Position</label> <input type="text" name="jabatan" class="form-control" placeholder="{{ $ptw->jabatan ?? 'Masukan Jabatan' }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Email</label>
-                                <input type="email" name="email" class="form-control" placeholder="{{ $user->email }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Phone</label>
-                                <input type="text" name="nomor_telepon" class="form-control" placeholder="{{ $user->nomor_telepon ?? '08...' }}">
-                            </div>
-
-                        </div>
-                    </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Organization Name</label>
+                    <input type="text" name="nama_organisasi" value="{{ old('nama_organisasi', $ptw->nama_organisasi) }}" class="form-input" required>
                 </div>
-
-                <div class="profile-section section-organization">
-                    <div class="profile-layout">
-                        <div class="profile-image-wrapper">
-                            <div class="image-circle">
-                                @if($ptw->foto_organisasi)
-                                    <img id="preview-org" src="{{ asset($ptw->foto_organisasi) }}" alt="Org Logo">
-                                @else
-                                    <img id="preview-org" src="{{ asset('images/logos/default_logo.png') }}" alt="Default">
-                                @endif
-                            </div>
-                            <button type="button" class="btn-change-photo" onclick="document.getElementById('input-org-photo').click()">
-                                Change Photo
-                            </button>
-                            <input type="file" name="foto_organisasi" id="input-org-photo" hidden onchange="previewImage(this, 'preview-org')">
-                        </div>
-
-                        <div class="profile-info form-area">
-                            
-                            <div class="form-group">
-                                <label>Organization Name</label>
-                                <input type="text" name="nama_organisasi" class="form-control" placeholder="{{ $ptw->nama_organisasi }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Address</label>
-                                <textarea name="alamat_bisnis" class="form-control" rows="3" placeholder="{{ $ptw->alamat_bisnis ?? 'Alamat Lengkap...' }}"></textarea>
-                            </div>
-
-                            <div class="document-upload-row">
-                                <div class="upload-wrapper">
-                                    <input type="file" name="siu" id="input-siu" hidden onchange="updateFileName(this, 'label-siu')">
-                                    <button type="button" class="btn-upload-doc" onclick="document.getElementById('input-siu').click()">
-                                        Upload Legal Document (SIUP)
-                                    </button>
-                                    <span id="label-siu" class="file-label"></span>
-                                </div>
-
-                                <div class="upload-wrapper">
-                                    <input type="file" name="npwp" id="input-npwp" hidden onchange="updateFileName(this, 'label-npwp')">
-                                    <button type="button" class="btn-upload-doc" onclick="document.getElementById('input-npwp').click()">
-                                        Upload Business Document (NPWP)
-                                    </button>
-                                    <span id="label-npwp" class="file-label"></span>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+                <div class="form-group">
+                    <label>Job Position</label>
+                    <input type="text" name="jabatan" value="{{ old('jabatan', $ptw->jabatan) }}" class="form-input">
                 </div>
-
+                <div class="form-group full">
+                    <label>Business Address</label>
+                    <textarea name="alamat_bisnis" rows="3" class="form-input">{{ old('alamat_bisnis', $ptw->alamat_bisnis) }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Organization Logo</label>
+                    <input type="file" name="foto_organisasi" class="form-input">
+                </div>
             </div>
+        </div>
 
-            <div class="action-footer">
-                <button type="submit" class="btn-save-main">Save Profile</button>
+        <!-- Documents Upload -->
+        <div class="premium-card">
+            <div class="flex items-center gap-3 mb-8 pb-4 border-b border-gray-100">
+                <div class="w-10 h-10 bg-primary-light text-primary rounded-xl flex items-center justify-center font-bold">3</div>
+                <h2 class="text-xl font-bold text-gray-900">Legal Documents</h2>
             </div>
-        </form>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                    <label class="text-sm font-bold text-gray-700 mb-3 block">SIU (Surat Izin Usaha)</label>
+                    <input type="file" name="siu" class="form-input bg-white mb-2">
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Accepted: PDF, JPG, PNG (Max 2MB)</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                    <label class="text-sm font-bold text-gray-700 mb-3 block">NPWP Business</label>
+                    <input type="file" name="npwp" class="form-input bg-white mb-2">
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">Accepted: PDF, JPG, PNG (Max 2MB)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center pb-12">
+            <button type="submit" class="btn-primary py-4 px-16 shadow-xl transform hover:-translate-y-1">
+                Save All Changes
+            </button>
+        </div>
     </div>
+</form>
 
-    <script>
-        function previewImage(input, previewId) {
-            if (input.files && input.files[0]) {
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById(previewId).src = e.target.result;
-                }
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-
-        function updateFileName(input, labelId) {
-            if (input.files && input.files[0]) {
-                document.getElementById(labelId).innerText = "File: " + input.files[0].name;
-            }
-        }
-    </script>
-
+<style>
+    .bg-primary-light { background-color: var(--primary-light) !important; }
+</style>
 @endsection

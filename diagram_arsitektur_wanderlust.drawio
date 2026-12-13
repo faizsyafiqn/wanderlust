@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1654" dy="1169" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ============================================================ -->
+    <!-- DIAGRAM BORDER FRAME                                         -->
+    <!-- x=8, y=5, w=1456, h=910                                     -->
+    <!-- ============================================================ -->
+    <mxCell id="border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2.5;dashed=0;"
+      vertex="1" parent="1">
+      <mxGeometry x="8" y="5" width="1456" height="910" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- JUDUL UTAMA                                                  -->
+    <!-- ============================================================ -->
+    <mxCell id="title" value="DIAGRAM ARSITEKTUR SISTEM WANDERLUST"
+      style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="8" y="12" width="1456" height="44" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: CLIENT SIDE                                       -->
+    <!-- Container: x=596, y=70, w=268, h=118                        -->
+    <!-- Center X = 730                                               -->
+    <!-- ============================================================ -->
+    <!-- Container border -->
+    <mxCell id="client-border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;"
+      vertex="1" parent="1">
+      <mxGeometry x="596" y="70" width="268" height="118" as="geometry" />
+    </mxCell>
+    <!-- Header bar abu-abu muda -->
+    <mxCell id="client-header" value="CLIENT SIDE"
+      style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="596" y="70" width="268" height="28" as="geometry" />
+    </mxCell>
+    <!-- FIX #2: Laptop icon TANPA label (value kosong) -->
+    <mxCell id="laptop" value=""
+      style="shape=mxgraph.cisco.computers_and_peripherals.pc;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;outlineConnect=0;"
+      vertex="1" parent="1">
+      <mxGeometry x="694" y="103" width="72" height="48" as="geometry" />
+    </mxCell>
+    <!-- FIX #2: Satu teks saja "Wanderlust Web App", centered -->
+    <mxCell id="webapp-text" value="Wanderlust Web App"
+      style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="596" y="155" width="268" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: INTERNET CLOUD                                    -->
+    <!-- x=585, y=240, w=290, h=105                                   -->
+    <!-- Center: (730, 293)                                           -->
+    <!-- ============================================================ -->
+    <mxCell id="internet" value="INTERNET"
+      style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;fontSize=14;fontStyle=1;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;"
+      vertex="1" parent="1">
+      <mxGeometry x="585" y="240" width="290" height="105" as="geometry" />
+    </mxCell>
+
+    <!-- FIX #2: Panah Client ↔ Internet TANPA label "Akses Pengguna" -->
+    <mxCell id="arrow-client-to-internet" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="730" y="188" as="sourcePoint" />
+        <mxPoint x="730" y="240" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- PANAH: INTERNET → APPLICATION LAYER (kiri bawah)             -->
+    <!-- Source: cloud left ~(600, 293) → via (345,293) → (345, 400)  -->
+    <!-- ============================================================ -->
+    <mxCell id="arrow-internet-app" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="600" y="293" as="sourcePoint" />
+        <mxPoint x="345" y="400" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="345" y="293" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- PANAH: INTERNET → EXTERNAL SERVICES (kanan bawah)            -->
+    <!-- Source: cloud right ~(860, 293) → via (1115,293) → (1115,400)-->
+    <mxCell id="arrow-internet-ext" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="860" y="293" as="sourcePoint" />
+        <mxPoint x="1115" y="400" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="1115" y="293" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: APPLICATION LAYER (KIRI)                          -->
+    <!-- FIX #3: Label "APPLICATION LAYER" di atas header              -->
+    <!-- FIX #3: Tinggi kontainer dikurangi → 250px (pas bungkus)     -->
+    <!-- Container: x=30, y=400, w=630, h=250 → bottom=650           -->
+    <!-- ============================================================ -->
+
+    <!-- FIX #3: Label "APPLICATION LAYER" di atas kontainer -->
+    <mxCell id="app-sublabel" value="APPLICATION LAYER"
+      style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="378" width="250" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- Container border APPLICATION LAYER -->
+    <mxCell id="app-border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="400" width="630" height="250" as="geometry" />
+    </mxCell>
+    <!-- Header bar (abu-abu tua #4D4D4D, teks putih) -->
+    <mxCell id="app-header" value="WANDERLUST WEB SERVER (LARAVEL FRAMEWORK)"
+      style="text;html=1;strokeColor=#000000;fillColor=#4D4D4D;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontFamily=Arial;fontColor=#ffffff;"
+      vertex="1" parent="1">
+      <mxGeometry x="30" y="400" width="630" height="34" as="geometry" />
+    </mxCell>
+
+    <!-- ── 6 Module APPLICATION LAYER (2 baris × 3 kolom) ──         -->
+    <!-- Header bottom: y=434                                          -->
+    <!-- Top padding: 12px → Row1 y=446                                -->
+    <!-- Module: w=190, h=88                                           -->
+    <!-- Gap horizontal: 14px, Gap vertical: 12px                      -->
+    <!-- Col1: x=48, Col2: x=252, Col3: x=456                         -->
+    <!-- Row1: y=446, Row2: y=546                                      -->
+    <!-- Row2 bottom: 546+88=634, +16 padding = 650 → h=250 ✓         -->
+    <!-- FIX #4: Tidak ada panah putus-putus antar modul               -->
+
+    <!-- Row 1, Col 1: Authentication Module -->
+    <mxCell id="mod1" value="Authentication Module&#xa;(Login &amp; Register)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="48" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 1, Col 2: Profile & Role Module -->
+    <mxCell id="mod2" value="Profile &amp; Role Module&#xa;(Kelola Profil &amp; Peran)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="252" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 1, Col 3: Tourism Destination Module -->
+    <mxCell id="mod3" value="Tourism Destination Module&#xa;(Katalog Wisata)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="456" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 1: Ticketing & Transaction Module -->
+    <mxCell id="mod4" value="Ticketing &amp; Transaction Module&#xa;(Pemesanan Tiket)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="48" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 2: Owner Management -->
+    <mxCell id="mod5" value="Owner Management&#xa;(Kelola Tempat Wisata)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="252" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 3: Admin Control Module -->
+    <mxCell id="mod6" value="Admin Control Module"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;"
+      vertex="1" parent="1">
+      <mxGeometry x="456" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: EXTERNAL SERVICES (KANAN)                         -->
+    <!-- FIX #3: Tinggi kontainer dikurangi → 250px                   -->
+    <!-- Container: x=800, y=400, w=630, h=250 → bottom=650          -->
+    <!-- ============================================================ -->
+
+    <!-- Container border EXTERNAL SERVICES -->
+    <mxCell id="ext-border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;"
+      vertex="1" parent="1">
+      <mxGeometry x="800" y="400" width="630" height="250" as="geometry" />
+    </mxCell>
+    <!-- Header bar (abu-abu sedang #B3B3B3, teks hitam) -->
+    <mxCell id="ext-header" value="EXTERNAL SERVICES"
+      style="text;html=1;strokeColor=#000000;fillColor=#B3B3B3;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="800" y="400" width="630" height="34" as="geometry" />
+    </mxCell>
+
+    <!-- ── 6 Module EXTERNAL SERVICES (2 baris × 3 kolom) ──         -->
+    <!-- Col1: x=818, Col2: x=1022, Col3: x=1226                     -->
+    <!-- Row1: y=446, Row2: y=546                                      -->
+    <!-- FIX #4: Tidak ada panah putus-putus antar modul               -->
+
+    <!-- Row 1, Col 1: Authentication Module (ES) -->
+    <mxCell id="es-mod1" value="Authentication Module&#xa;(Login &amp; Register)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="818" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 1, Col 2: Profile & Role Module (ES) -->
+    <mxCell id="es-mod2" value="Profile &amp; Role Module&#xa;(Kelola Profil &amp; Peran)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="1022" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 1, Col 3: Tourism Destination Module (ES) -->
+    <mxCell id="es-mod3" value="Tourism Destination Module&#xa;(Info &amp; Daftar Wisata)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="1226" y="446" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 1: Ticketing & Transaction Module (ES) -->
+    <mxCell id="es-mod4" value="Ticketing &amp; Transaction Module&#xa;(Pemesanan &amp; Pembayaran Tiket)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="818" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 2: Owner Management (ES) -->
+    <mxCell id="es-mod5" value="Owner Management&#xa;(Kelola Tempat Wisata)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="1022" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- Row 2, Col 3: Admin Control Module (ES) -->
+    <mxCell id="es-mod6" value="Admin Control Module&#xa;(Dashboard Admin &amp; User Management)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=10;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacingTop=4;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="1226" y="546" width="190" height="88" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- FIX #5: Panah horizontal Integrasi TANPA label               -->
+    <!-- Dari kanan App (x=660) ke kiri Ext (x=800), y=525            -->
+    <!-- ============================================================ -->
+    <mxCell id="arrow-integrasi" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="660" y="525" as="sourcePoint" />
+        <mxPoint x="800" y="525" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- FIX #6: PANAH VERTIKAL LURUS KE DATABASE                     -->
+    <!-- Panah 1: App center (x=345) turun lurus dari y=650 ke y=710  -->
+    <!-- Panah 2: Ext center (x=1115) turun lurus dari y=650 ke y=710 -->
+    <!-- TANPA label "Akses Database" dan TANPA belok                 -->
+    <!-- ============================================================ -->
+
+    <!-- Panah App → DB (vertikal lurus tebal) -->
+    <mxCell id="arrow-app-db" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=3.5;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="345" y="650" as="sourcePoint" />
+        <mxPoint x="345" y="710" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- FIX #1: Panah Ext → DB lurus vertikal di x=1000              -->
+    <!-- (BUKAN x=1115 yang menembus KETERANGAN)                       -->
+    <!-- Reroute ke x=1000 agar tidak menabrak legend di x=1100+      -->
+    <mxCell id="arrow-ext-db" value=""
+      style="edgeStyle=orthogonalEdgeStyle;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=3.5;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1000" y="650" as="sourcePoint" />
+        <mxPoint x="1000" y="710" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 5A: DATABASE CONTAINER (BAWAH TENGAH)                -->
+    <!-- FIX #6: Diperlebar agar menerima kedua panah vertikal        -->
+    <!-- Container: x=260, y=710, w=820, h=185 → bottom=895          -->
+    <!-- ============================================================ -->
+
+    <!-- Database Container border -->
+    <mxCell id="db-border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;"
+      vertex="1" parent="1">
+      <mxGeometry x="260" y="710" width="820" height="185" as="geometry" />
+    </mxCell>
+    <!-- Database Container Header -->
+    <mxCell id="db-header" value="Database Lokal (MySQL)"
+      style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="260" y="710" width="820" height="32" as="geometry" />
+    </mxCell>
+
+    <!-- FIX #6: Cylinder dan phpmyadmin sejajar rapi di tengah       -->
+    <!-- Cylinder: x=430, y=758, w=150, h=120                        -->
+    <!-- phpmyadmin: x=630, y=790, w=250, h=56                       -->
+    <mxCell id="db-cylinder" value="WANDERLUST DATABASE"
+      style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=bottom;spacingBottom=4;"
+      vertex="1" parent="1">
+      <mxGeometry x="430" y="758" width="150" height="120" as="geometry" />
+    </mxCell>
+
+    <mxCell id="phpmyadmin-box" value="phpmyadmin&#xa;(via Laragon)"
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.5;fontSize=11;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;"
+      vertex="1" parent="1">
+      <mxGeometry x="630" y="790" width="250" height="56" as="geometry" />
+    </mxCell>
+
+    <!-- ============================================================ -->
+    <!-- FIX #1: KETERANGAN / LEGEND                                  -->
+    <!-- Diposisikan di pojok kanan bawah, JAUH dari jalur garis      -->
+    <!-- Container: x=1100, y=710, w=360, h=185                      -->
+    <!-- Tidak ada garis yang menembus kotak ini                      -->
+    <!-- ============================================================ -->
+
+    <!-- Legend border -->
+    <mxCell id="legend-border" value=""
+      style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;"
+      vertex="1" parent="1">
+      <mxGeometry x="1100" y="710" width="355" height="185" as="geometry" />
+    </mxCell>
+    <!-- Legend header -->
+    <mxCell id="legend-header" value="KETERANGAN"
+      style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=1;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="1100" y="710" width="355" height="28" as="geometry" />
+    </mxCell>
+
+    <!-- Legend Row 1: Panah garis lurus → Akses Pengguna -->
+    <mxCell id="leg-arrow1" value=""
+      style="edgeStyle=none;html=1;startArrow=none;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1115" y="758" as="sourcePoint" />
+        <mxPoint x="1178" y="758" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg-label1" value="Akses Pengguna (Wisatawan, PTW, Admin)"
+      style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="1188" y="744" width="258" height="28" as="geometry" />
+    </mxCell>
+
+    <!-- Legend Row 2: Panah dua arah → Integrasi Eksternal -->
+    <mxCell id="leg-arrow2" value=""
+      style="edgeStyle=none;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1115" y="793" as="sourcePoint" />
+        <mxPoint x="1178" y="793" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg-label2" value="Integrasi Eksternal"
+      style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="1188" y="779" width="258" height="28" as="geometry" />
+    </mxCell>
+
+    <!-- Legend Row 3: Panah putus-putus dua arah → Komunikasi Internal -->
+    <mxCell id="leg-arrow3" value=""
+      style="edgeStyle=none;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1;dashed=1;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1115" y="828" as="sourcePoint" />
+        <mxPoint x="1178" y="828" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg-label3" value="Respon / Komunikasi Internal (between modules)"
+      style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="1188" y="814" width="258" height="28" as="geometry" />
+    </mxCell>
+
+    <!-- Legend Row 4: Panah tebal dua arah → Akses Database -->
+    <mxCell id="leg-arrow4" value=""
+      style="edgeStyle=none;html=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=3.5;"
+      edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1115" y="863" as="sourcePoint" />
+        <mxPoint x="1178" y="863" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="leg-label4" value="Akses Database"
+      style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=9;fontFamily=Arial;fontColor=#000000;"
+      vertex="1" parent="1">
+      <mxGeometry x="1188" y="849" width="258" height="28" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

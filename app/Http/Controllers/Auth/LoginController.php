@@ -24,8 +24,20 @@ class LoginController extends Controller {
 
             $user = Auth::user();
 
-            switch ($user->peran) {
-                case 'administrator':
+            if ($user->status === 'suspended') {
+                $reason = $user->alasan_pemblokiran ?? 'Melanggar aturan penggunaan aplikasi.';
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                
+                return redirect()->route('login')->withErrors([
+                    'email' => 'Akun Anda ditangguhkan karena: ' . $reason
+                ]);
+            }
+
+            $role = strtolower($user->role);
+            switch ($role) {
+                case 'admin':
                     return redirect()->route('dashboard.admin');
                 case 'pemilik':
                     return redirect()->route('dashboard.ptw');
@@ -33,7 +45,7 @@ class LoginController extends Controller {
                     return redirect()->route('home');
                 default:
                     Auth::logout();
-                    return redirect()->route('login')->withErrors(['email' => 'Peran akun tidak valid.']);
+                    return redirect()->route('login')->withErrors(['email' => 'Peran akun tidak valid (Role: ' . $role . ').']);
             }
         }
 

@@ -22,11 +22,17 @@ class Wisatawan extends Model
         'usia',
         'status_akun',
         'kota_asal',
+        'nomor_telepon',
         'preferensi_wisata'
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
+    }
+
+    public function transaksi()
+    {
+        return $this->hasMany(Transaksi::class, 'wisatawan_id', 'id');
     }
 }

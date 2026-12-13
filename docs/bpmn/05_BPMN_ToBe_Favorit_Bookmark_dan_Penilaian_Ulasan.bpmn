@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Process_Favorit_Ulasan" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.20.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collab_Wanderlust_Favorit_Ulasan">
+    <bpmn:participant id="Participant_Wanderlust_Favorit_Ulasan" name="Sistem Informasi Pariwisata Wanderlust — Favorit (Bookmark) &amp; Penilaian / Ulasan Destinasi (To-Be)" processRef="Process_Favorit_Ulasan"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Favorit_Ulasan" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_Favorit_Ulasan">
+      <bpmn:lane id="Lane_Wisatawan" name="Wisatawan (users [role=wisatawan], wisatawan)">
+        <bpmn:flowNodeRef>Start_5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Interaksi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_ToggleFav</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_LihatFav</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Fav</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_InputUlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_LihatUlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Ulasan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistem" name="Sistem Wanderlust (Aplikasi Laravel)">
+        <bpmn:flowNodeRef>ST_CekBookmark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_BookmarkAda</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_TambahBookmark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_HapusBookmark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_MergeBookmark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_ValidasiUlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_SimpanUlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_HitungAvg</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_5" name="Buka Detail Destinasi
+Approved (/detail/{id})">
+      <bpmn:outgoing>SF5_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="GW_Interaksi" name="Pilih
+Interaksi?">
+      <bpmn:incoming>SF5_01</bpmn:incoming>
+      <bpmn:outgoing>SF5_02</bpmn:outgoing>
+      <bpmn:outgoing>SF5_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_ToggleFav" name="Klik Tombol Favorit /
+Bookmark Destinasi
+(FavoriteController::toggle)">
+      <bpmn:incoming>SF5_02</bpmn:incoming>
+      <bpmn:outgoing>SF5_03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_CekBookmark" name="Resolusi Wisatawan &amp;
+Cek Record Bookmark">
+      <bpmn:incoming>SF5_03</bpmn:incoming>
+      <bpmn:outgoing>SF5_04</bpmn:outgoing>
+      <bpmn:property id="Property_ST_CekBookmark" name="__targetRef_placeholder"/>
+      <bpmn:dataInputAssociation id="DIA_ST_CekBookmark_1">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekBookmark</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekBookmark_2">
+        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekBookmark</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekBookmark_3">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekBookmark</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekBookmark_4">
+        <bpmn:sourceRef>DSR_bookmark</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekBookmark</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_BookmarkAda" name="Sudah Ada di
+Bookmark?">
+      <bpmn:incoming>SF5_04</bpmn:incoming>
+      <bpmn:outgoing>SF5_05</bpmn:outgoing>
+      <bpmn:outgoing>SF5_06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="ST_TambahBookmark" name="Tambah Record
+Bookmark Baru">
+      <bpmn:incoming>SF5_05</bpmn:incoming>
+      <bpmn:outgoing>SF5_07</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_TambahBookmark_5">
+        <bpmn:targetRef>DSR_bookmark</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ST_HapusBookmark" name="Hapus Record
+Bookmark">
+      <bpmn:incoming>SF5_06</bpmn:incoming>
+      <bpmn:outgoing>SF5_08</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_HapusBookmark_6">
+        <bpmn:targetRef>DSR_bookmark</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_MergeBookmark">
+      <bpmn:incoming>SF5_07</bpmn:incoming>
+      <bpmn:incoming>SF5_08</bpmn:incoming>
+      <bpmn:outgoing>SF5_09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_LihatFav" name="Tampilkan Daftar Destinasi
+Favorit (/favorit)">
+      <bpmn:incoming>SF5_09</bpmn:incoming>
+      <bpmn:outgoing>SF5_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Fav" name="Status Favorit
+Diperbarui">
+      <bpmn:incoming>SF5_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_InputUlasan" name="Input Rating (1-5),
+Komentar &amp; Foto Ulasan
+(/ulasan/{tempatWisataId})">
+      <bpmn:incoming>SF5_11</bpmn:incoming>
+      <bpmn:outgoing>SF5_12</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_InputUlasan_7">
+        <bpmn:targetRef>DOR_input_ulasan</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_ValidasiUlasan" name="Validasi Destinasi Approved,
+Profil Wisatawan &amp; Berkas Foto">
+      <bpmn:incoming>SF5_12</bpmn:incoming>
+      <bpmn:outgoing>SF5_13</bpmn:outgoing>
+      <bpmn:property id="Property_ST_ValidasiUlasan" name="__targetRef_placeholder"/>
+      <bpmn:dataInputAssociation id="DIA_ST_ValidasiUlasan_8">
+        <bpmn:sourceRef>DOR_input_ulasan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_ValidasiUlasan</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_ValidasiUlasan_9">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_ValidasiUlasan</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_ValidasiUlasan_10">
+        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_ValidasiUlasan</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_ValidasiUlasan_11">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_ValidasiUlasan</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ST_SimpanUlasan" name="Simpan / Perbarui Ulasan
+(ulasan &amp; penilaian)
+(ReviewController::store)">
+      <bpmn:incoming>SF5_13</bpmn:incoming>
+      <bpmn:outgoing>SF5_14</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_SimpanUlasan_12">
+        <bpmn:targetRef>DSR_ulasan</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_SimpanUlasan_13">
+        <bpmn:targetRef>DSR_penilaian</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ST_HitungAvg" name="Hitung Ulang Rata-Rata
+(AVG rating) &amp; Update
+rating_rata_rata Destinasi">
+      <bpmn:incoming>SF5_14</bpmn:incoming>
+      <bpmn:outgoing>SF5_15</bpmn:outgoing>
+      <bpmn:property id="Property_ST_HitungAvg" name="__targetRef_placeholder"/>
+      <bpmn:dataInputAssociation id="DIA_ST_HitungAvg_14">
+        <bpmn:sourceRef>DSR_ulasan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_HitungAvg</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_HitungAvg_15">
+        <bpmn:targetRef>DSR_tempat_wisata</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="UT_LihatUlasan" name="Lihat Ulasan &amp; Rating
+Terbaru di Detail Destinasi">
+      <bpmn:incoming>SF5_15</bpmn:incoming>
+      <bpmn:outgoing>SF5_16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Ulasan" name="Rating &amp; Ulasan
+Tersimpan">
+      <bpmn:incoming>SF5_16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObject id="DO_input_ulasan"/>
+    <bpmn:dataObjectReference id="DOR_input_ulasan" name="Input Rating (1-5),
+Komentar &amp; Foto Ulasan" dataObjectRef="DO_input_ulasan"/>
+    <bpmn:dataStoreReference id="DSR_users" name="db_wanderlust: users" dataStoreRef="DS_users"/>
+    <bpmn:dataStoreReference id="DSR_wisatawan" name="db_wanderlust: wisatawan" dataStoreRef="DS_wisatawan"/>
+    <bpmn:dataStoreReference id="DSR_tempat_wisata" name="db_wanderlust: tempat_wisata" dataStoreRef="DS_tempat_wisata"/>
+    <bpmn:dataStoreReference id="DSR_bookmark" name="db_wanderlust: bookmark" dataStoreRef="DS_bookmark"/>
+    <bpmn:dataStoreReference id="DSR_ulasan" name="db_wanderlust: ulasan" dataStoreRef="DS_ulasan"/>
+    <bpmn:dataStoreReference id="DSR_penilaian" name="db_wanderlust: penilaian" dataStoreRef="DS_penilaian"/>
+    <bpmn:sequenceFlow id="SF5_01" sourceRef="Start_5" targetRef="GW_Interaksi"/>
+    <bpmn:sequenceFlow id="SF5_02" sourceRef="GW_Interaksi" targetRef="UT_ToggleFav" name="Favorit / Bookmark"/>
+    <bpmn:sequenceFlow id="SF5_03" sourceRef="UT_ToggleFav" targetRef="ST_CekBookmark"/>
+    <bpmn:sequenceFlow id="SF5_04" sourceRef="ST_CekBookmark" targetRef="GW_BookmarkAda"/>
+    <bpmn:sequenceFlow id="SF5_05" sourceRef="GW_BookmarkAda" targetRef="ST_TambahBookmark" name="Belum Ada"/>
+    <bpmn:sequenceFlow id="SF5_06" sourceRef="GW_BookmarkAda" targetRef="ST_HapusBookmark" name="Sudah Ada"/>
+    <bpmn:sequenceFlow id="SF5_07" sourceRef="ST_TambahBookmark" targetRef="GW_MergeBookmark"/>
+    <bpmn:sequenceFlow id="SF5_08" sourceRef="ST_HapusBookmark" targetRef="GW_MergeBookmark"/>
+    <bpmn:sequenceFlow id="SF5_09" sourceRef="GW_MergeBookmark" targetRef="UT_LihatFav"/>
+    <bpmn:sequenceFlow id="SF5_10" sourceRef="UT_LihatFav" targetRef="End_Fav"/>
+    <bpmn:sequenceFlow id="SF5_11" sourceRef="GW_Interaksi" targetRef="UT_InputUlasan" name="Rating &amp; Ulasan"/>
+    <bpmn:sequenceFlow id="SF5_12" sourceRef="UT_InputUlasan" targetRef="ST_ValidasiUlasan"/>
+    <bpmn:sequenceFlow id="SF5_13" sourceRef="ST_ValidasiUlasan" targetRef="ST_SimpanUlasan"/>
+    <bpmn:sequenceFlow id="SF5_14" sourceRef="ST_SimpanUlasan" targetRef="ST_HitungAvg"/>
+    <bpmn:sequenceFlow id="SF5_15" sourceRef="ST_HitungAvg" targetRef="UT_LihatUlasan"/>
+    <bpmn:sequenceFlow id="SF5_16" sourceRef="UT_LihatUlasan" targetRef="End_Ulasan"/>
+  </bpmn:process>
+  <bpmn:dataStore id="DS_users" name="db_wanderlust: users"/>
+  <bpmn:dataStore id="DS_wisatawan" name="db_wanderlust: wisatawan"/>
+  <bpmn:dataStore id="DS_tempat_wisata" name="db_wanderlust: tempat_wisata"/>
+  <bpmn:dataStore id="DS_bookmark" name="db_wanderlust: bookmark"/>
+  <bpmn:dataStore id="DS_ulasan" name="db_wanderlust: ulasan"/>
+  <bpmn:dataStore id="DS_penilaian" name="db_wanderlust: penilaian"/>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_Favorit_Ulasan">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_Favorit_Ulasan" bpmnElement="Collab_Wanderlust_Favorit_Ulasan">
+      <bpmndi:BPMNShape id="Participant_Wanderlust_Favorit_Ulasan_di" bpmnElement="Participant_Wanderlust_Favorit_Ulasan" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="1484" height="922"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Wisatawan_di" bpmnElement="Lane_Wisatawan" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="1454" height="461"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sistem_di" bpmnElement="Lane_Sistem" isHorizontal="true">
+        <dc:Bounds x="70" y="501" width="1454" height="461"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_5_di" bpmnElement="Start_5">
+        <dc:Bounds x="158" y="252" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="116" y="294" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Interaksi_di" bpmnElement="GW_Interaksi" isMarkerVisible="true">
+        <dc:Bounds x="361" y="245" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="233" y="252" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_ToggleFav_di" bpmnElement="UT_ToggleFav">
+        <dc:Bounds x="521" y="93" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_CekBookmark_di" bpmnElement="ST_CekBookmark">
+        <dc:Bounds x="521" y="554" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_BookmarkAda_di" bpmnElement="GW_BookmarkAda" isMarkerVisible="true">
+        <dc:Bounds x="781" y="571" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="746" y="627" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_TambahBookmark_di" bpmnElement="ST_TambahBookmark">
+        <dc:Bounds x="941" y="554" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_HapusBookmark_di" bpmnElement="ST_HapusBookmark">
+        <dc:Bounds x="941" y="689" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_MergeBookmark_di" bpmnElement="GW_MergeBookmark" isMarkerVisible="true">
+        <dc:Bounds x="1201" y="571" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_LihatFav_di" bpmnElement="UT_LihatFav">
+        <dc:Bounds x="1151" y="93" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Fav_di" bpmnElement="End_Fav">
+        <dc:Bounds x="1418" y="117" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1376" y="159" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_InputUlasan_di" bpmnElement="UT_InputUlasan">
+        <dc:Bounds x="521" y="363" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_ValidasiUlasan_di" bpmnElement="ST_ValidasiUlasan">
+        <dc:Bounds x="521" y="824" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_SimpanUlasan_di" bpmnElement="ST_SimpanUlasan">
+        <dc:Bounds x="836" y="824" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_HitungAvg_di" bpmnElement="ST_HitungAvg">
+        <dc:Bounds x="1151" y="824" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_LihatUlasan_di" bpmnElement="UT_LihatUlasan">
+        <dc:Bounds x="1151" y="363" width="150" height="84"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Ulasan_di" bpmnElement="End_Ulasan">
+        <dc:Bounds x="1418" y="387" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1376" y="429" width="120" height="36"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_input_ulasan_di" bpmnElement="DOR_input_ulasan">
+        <dc:Bounds x="830" y="380" width="36" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="783" y="435" width="130" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_users_di" bpmnElement="DSR_users">
+        <dc:Bounds x="85" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="45" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_wisatawan_di" bpmnElement="DSR_wisatawan">
+        <dc:Bounds x="354" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="314" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_tempat_wisata_di" bpmnElement="DSR_tempat_wisata">
+        <dc:Bounds x="623" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="583" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_bookmark_di" bpmnElement="DSR_bookmark">
+        <dc:Bounds x="891" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="851" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_ulasan_di" bpmnElement="DSR_ulasan">
+        <dc:Bounds x="1160" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1120" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_penilaian_di" bpmnElement="DSR_penilaian">
+        <dc:Bounds x="1429" y="1097" width="50" height="50"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1389" y="1153" width="130" height="30"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF5_01_di" bpmnElement="SF5_01">
+        <di:waypoint x="194" y="270"/>
+        <di:waypoint x="361" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_02_di" bpmnElement="SF5_02">
+        <di:waypoint x="386" y="245"/>
+        <di:waypoint x="386" y="135"/>
+        <di:waypoint x="521" y="135"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="398" y="109" width="110" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_03_di" bpmnElement="SF5_03">
+        <di:waypoint x="521" y="135"/>
+        <di:waypoint x="500" y="135"/>
+        <di:waypoint x="500" y="596"/>
+        <di:waypoint x="521" y="596"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_04_di" bpmnElement="SF5_04">
+        <di:waypoint x="671" y="596"/>
+        <di:waypoint x="781" y="596"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_05_di" bpmnElement="SF5_05">
+        <di:waypoint x="831" y="596"/>
+        <di:waypoint x="941" y="596"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="831" y="570" width="110" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_06_di" bpmnElement="SF5_06">
+        <di:waypoint x="806" y="621"/>
+        <di:waypoint x="806" y="731"/>
+        <di:waypoint x="941" y="731"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="866" y="727" width="110" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_07_di" bpmnElement="SF5_07">
+        <di:waypoint x="1091" y="596"/>
+        <di:waypoint x="1201" y="596"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_08_di" bpmnElement="SF5_08">
+        <di:waypoint x="1091" y="731"/>
+        <di:waypoint x="1226" y="731"/>
+        <di:waypoint x="1226" y="621"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_09_di" bpmnElement="SF5_09">
+        <di:waypoint x="1226" y="571"/>
+        <di:waypoint x="1226" y="505"/>
+        <di:waypoint x="1145" y="505"/>
+        <di:waypoint x="1145" y="135"/>
+        <di:waypoint x="1151" y="135"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_10_di" bpmnElement="SF5_10">
+        <di:waypoint x="1301" y="135"/>
+        <di:waypoint x="1418" y="135"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_11_di" bpmnElement="SF5_11">
+        <di:waypoint x="386" y="295"/>
+        <di:waypoint x="386" y="405"/>
+        <di:waypoint x="521" y="405"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="398" y="407" width="110" height="24"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_12_di" bpmnElement="SF5_12">
+        <di:waypoint x="521" y="405"/>
+        <di:waypoint x="475" y="405"/>
+        <di:waypoint x="475" y="866"/>
+        <di:waypoint x="521" y="866"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_13_di" bpmnElement="SF5_13">
+        <di:waypoint x="671" y="866"/>
+        <di:waypoint x="836" y="866"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_14_di" bpmnElement="SF5_14">
+        <di:waypoint x="986" y="866"/>
+        <di:waypoint x="1151" y="866"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_15_di" bpmnElement="SF5_15">
+        <di:waypoint x="1151" y="866"/>
+        <di:waypoint x="1130" y="866"/>
+        <di:waypoint x="1130" y="405"/>
+        <di:waypoint x="1151" y="405"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF5_16_di" bpmnElement="SF5_16">
+        <di:waypoint x="1301" y="405"/>
+        <di:waypoint x="1418" y="405"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekBookmark_1_di" bpmnElement="DIA_ST_CekBookmark_1">
+        <di:waypoint x="102" y="1097"/>
+        <di:waypoint x="102" y="976"/>
+        <di:waypoint x="551" y="976"/>
+        <di:waypoint x="551" y="638"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekBookmark_2_di" bpmnElement="DIA_ST_CekBookmark_2">
+        <di:waypoint x="371" y="1097"/>
+        <di:waypoint x="371" y="985"/>
+        <di:waypoint x="581" y="985"/>
+        <di:waypoint x="581" y="638"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekBookmark_3_di" bpmnElement="DIA_ST_CekBookmark_3">
+        <di:waypoint x="635" y="1097"/>
+        <di:waypoint x="635" y="994"/>
+        <di:waypoint x="611" y="994"/>
+        <di:waypoint x="611" y="638"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekBookmark_4_di" bpmnElement="DIA_ST_CekBookmark_4">
+        <di:waypoint x="903" y="1097"/>
+        <di:waypoint x="903" y="1003"/>
+        <di:waypoint x="641" y="1003"/>
+        <di:waypoint x="641" y="638"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_TambahBookmark_5_di" bpmnElement="DOA_ST_TambahBookmark_5">
+        <di:waypoint x="1016" y="638"/>
+        <di:waypoint x="1016" y="1012"/>
+        <di:waypoint x="916" y="1012"/>
+        <di:waypoint x="916" y="1097"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_HapusBookmark_6_di" bpmnElement="DOA_ST_HapusBookmark_6">
+        <di:waypoint x="1016" y="773"/>
+        <di:waypoint x="1016" y="1021"/>
+        <di:waypoint x="929" y="1021"/>
+        <di:waypoint x="929" y="1097"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_ValidasiUlasan_9_di" bpmnElement="DIA_ST_ValidasiUlasan_9">
+        <di:waypoint x="118" y="1097"/>
+        <di:waypoint x="118" y="1030"/>
+        <di:waypoint x="559" y="1030"/>
+        <di:waypoint x="559" y="908"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_ValidasiUlasan_10_di" bpmnElement="DIA_ST_ValidasiUlasan_10">
+        <di:waypoint x="387" y="1097"/>
+        <di:waypoint x="387" y="1038"/>
+        <di:waypoint x="596" y="1038"/>
+        <di:waypoint x="596" y="908"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_ValidasiUlasan_11_di" bpmnElement="DIA_ST_ValidasiUlasan_11">
+        <di:waypoint x="648" y="1097"/>
+        <di:waypoint x="648" y="1047"/>
+        <di:waypoint x="633" y="1047"/>
+        <di:waypoint x="633" y="908"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_SimpanUlasan_12_di" bpmnElement="DOA_ST_SimpanUlasan_12">
+        <di:waypoint x="886" y="908"/>
+        <di:waypoint x="886" y="1056"/>
+        <di:waypoint x="1177" y="1056"/>
+        <di:waypoint x="1177" y="1097"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_SimpanUlasan_13_di" bpmnElement="DOA_ST_SimpanUlasan_13">
+        <di:waypoint x="936" y="908"/>
+        <di:waypoint x="936" y="1065"/>
+        <di:waypoint x="1454" y="1065"/>
+        <di:waypoint x="1454" y="1097"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_HitungAvg_14_di" bpmnElement="DIA_ST_HitungAvg_14">
+        <di:waypoint x="1193" y="1097"/>
+        <di:waypoint x="1193" y="1074"/>
+        <di:waypoint x="1201" y="1074"/>
+        <di:waypoint x="1201" y="908"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_HitungAvg_15_di" bpmnElement="DOA_ST_HitungAvg_15">
+        <di:waypoint x="1251" y="908"/>
+        <di:waypoint x="1251" y="1083"/>
+        <di:waypoint x="661" y="1083"/>
+        <di:waypoint x="661" y="1097"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_UT_InputUlasan_7_di" bpmnElement="DOA_UT_InputUlasan_7">
+        <di:waypoint x="671" y="405"/>
+        <di:waypoint x="830" y="405"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_ValidasiUlasan_8_di" bpmnElement="DIA_ST_ValidasiUlasan_8">
+        <di:waypoint x="830" y="405"/>
+        <di:waypoint x="750" y="405"/>
+        <di:waypoint x="750" y="866"/>
+        <di:waypoint x="671" y="866"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

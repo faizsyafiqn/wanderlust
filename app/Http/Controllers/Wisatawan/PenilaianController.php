@@ -40,7 +40,13 @@ class PenilaianController extends Controller
     // Fungsi untuk menampilkan halaman daftar penilaian pengguna
     public function index()
     {
-        $penilaians = Auth::user()->penilaians()->with('tempatWisata')->get();
-        return view('daftar_penilaian', compact('penilaians'));
+        $wisatawanRecord = \App\Models\Wisatawan::where('id_user', Auth::id())->first();
+        $wisatawanId = $wisatawanRecord ? $wisatawanRecord->id : Auth::id();
+        
+        $penilaians = \App\Models\Ulasan::where('wisatawan_id', $wisatawanId)
+            ->with('tempatWisata')
+            ->get();
+            
+        return view('wisatawan.daftar_penilaian', compact('penilaians'));
     }
 }

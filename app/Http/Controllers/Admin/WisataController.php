@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Wisata;
+use App\Models\TempatWisata;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -11,7 +11,7 @@ class WisataController extends Controller
 {
     // Halaman List Wisata
     public function index() {
-        $wisatas = Wisata::all(); 
+        $wisatas = TempatWisata::with('pemilik')->get(); 
         // Arahkan ke view admin.admin sesuai folder kamu
         return view('admin.admin', [
             'page' => 'wisata', 
@@ -27,34 +27,37 @@ class WisataController extends Controller
         'deskripsi'   => 'required',
     ]);
 
-    \App\Models\Wisata::create([
+    \App\Models\TempatWisata::create([
         'nama_tempat'   => $request->nama_wisata,
-        'alamat_tempat' => $request->pemilik, // Kita simpan data "Pemilik" ke kolom "alamat_tempat" biar gak error
+        'alamat_lengkap' => $request->pemilik, // Kita simpan data "Pemilik" ke kolom "alamat_lengkap"
         'deskripsi'     => $request->deskripsi,
-        'status'        => 'pending'
+        'status'        => 'pending',
+        'kategori'      => 'Alam',
+        'lokasi_kota'   => 'Unknown',
+        'pemilik_id'    => 1 // Dummy default since this form doesn't connect correctly yet, but to prevent error
     ]);
 
-    return redirect()->route('admin.index', ['page' => 'wisata'])->with('success', 'Wisata berhasil disimpan!');
+    return redirect()->route('dashboard.admin', ['page' => 'wisata'])->with('success', 'Wisata berhasil disimpan!');
 }
 
     // Proses Approve (Update Status jadi Selesai/Approved)
     public function approve($id) {
-        $wisata = Wisata::findOrFail($id);
+        $wisata = TempatWisata::findOrFail($id);
         $wisata->update(['status' => 'approved']);
-        return redirect()->route('admin.index', ['page' => 'wisata'])->with('success', 'Wisata telah disetujui!');
+        return redirect()->route('dashboard.admin', ['page' => 'verifikasi'])->with('success', 'Wisata telah disetujui!');
     }
 
-    // Proses Revisi (Update Status jadi Revisi)
-    public function revisi($id) {
-        $wisata = Wisata::findOrFail($id);
-        $wisata->update(['status' => 'revisi']);
-        return redirect()->route('admin.index', ['page' => 'wisata'])->with('success', 'Wisata diminta untuk revisi.');
+    // Proses Reject (Update Status jadi Rejected)
+    public function reject($id) {
+        $wisata = TempatWisata::findOrFail($id);
+        $wisata->update(['status' => 'rejected']);
+        return redirect()->route('dashboard.admin', ['page' => 'verifikasi'])->with('error', 'Wisata telah ditolak.');
     }
 
     // Hapus Wisata (Delete)
     public function destroy($id) {
-        $wisata = Wisata::findOrFail($id);
+        $wisata = TempatWisata::findOrFail($id);
         $wisata->delete();
-        return redirect()->route('admin.index', ['page' => 'wisata'])->with('success', 'Wisata berhasil dihapus!');
+        return redirect()->route('dashboard.admin', ['page' => 'wisata'])->with('success', 'Wisata berhasil dihapus!');
     }
 }

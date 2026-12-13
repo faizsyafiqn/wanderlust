@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller; // Tambahkan ini biar dia kenal induknya
 use Illuminate\Http\Request;
 // ... sisanya sama
 use App\Models\User;
-use App\Models\Wisata;
+use App\Models\TempatWisata;
 use App\Models\Wisatawan; 
 
 class AdminController extends Controller
@@ -21,25 +21,25 @@ class AdminController extends Controller
     // Ambil user login, kalau belum login ambil user pertama di DB
     $user = auth()->user() ?? \App\Models\User::first(); 
     
-    // Pakai try-catch biar kalau tabel 'wisatawan' atau 'tempat_wisatas' belum ada, gak langsung 500
     try {
         $users = \App\Models\Wisatawan::all() ?? collect(); 
-        $wisatas = \App\Models\Wisata::all() ?? collect();
+        $wisatas = TempatWisata::with('pemilik')->get() ?? collect();
     } catch (\Exception $e) {
         $users = collect();
         $wisatas = collect();
     }
 
+    $verifikasi_wisatas = $wisatas->where('status', 'pending');
+
     $wisata_single = null;
     if($page == 'review_detail' && $request->has('id')) {
-        $wisata_single = \App\Models\Wisata::find($request->query('id'));
+        $wisata_single = TempatWisata::with('pemilik')->find($request->query('id'));
     }
 
     $chartLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'];
     $chartData = [45, 70, 55, 90, 130, 110];
 
-    // Tambahkan 'admin.' sebelum nama file karena dia ada di dalam folder admin
-return view('admin.admin', compact('page', 'user', 'users', 'wisatas', 'wisata_single', 'chartLabels', 'chartData'));
+    return view('admin.admin', compact('page', 'user', 'users', 'wisatas', 'verifikasi_wisatas', 'wisata_single', 'chartLabels', 'chartData'));
 }
   public function storeUser(Request $request)
 {
@@ -66,7 +66,7 @@ return view('admin.admin', compact('page', 'user', 'users', 'wisatas', 'wisata_s
     }
 
     // Kalau dari browser, tetap redirect seperti biasa
-    return redirect()->route('admin.index', ['page' => 'users'])
+    return redirect()->route('dashboard.admin', ['page' => 'users'])
                      ->with('success', "Wisatawan " . $request->nama . " berhasil ditambahkan!");
 }
   public function destroy($id)

@@ -18,7 +18,15 @@ class Transaksi extends Model {
         'tanggal_transaksi',
         'total_harga',
         'kode_transaksi',
-        'catatan_transaksi'
+        'catatan_transaksi',
+        'is_used',
+        'scanned_at',
+        'scanned_by',
+    ];
+
+    protected $casts = [
+        'is_used' => 'boolean',
+        'scanned_at' => 'datetime',
     ];
 
     public function wisatawan() {
@@ -31,5 +39,13 @@ class Transaksi extends Model {
 
     public function pembayaran() {
         return $this->hasOne(Pembayaran::class);
+    }
+
+    public function scanner() {
+        return $this->belongsTo(User::class, 'scanned_by', 'id_user');
+    }
+
+    public function isUsed(): bool {
+        return (bool) $this->is_used || $this->scanned_at !== null;
     }
 }

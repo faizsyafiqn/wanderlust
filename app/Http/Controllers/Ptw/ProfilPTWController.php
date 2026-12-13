@@ -24,7 +24,7 @@ class ProfilPTWController extends Controller {
         $user = Auth::user();
         $ptw = $user->pemilikTempatWisata;
 
-        if ($request->filled('nama')) $user->nama = $request->nama;
+        if ($request->filled('name')) $user->name = $request->name;
         if ($request->filled('email')) $user->email = $request->email;
         if ($request->filled('nomor_telepon')) $user->nomor_telepon = $request->nomor_telepon;
 
@@ -64,6 +64,6 @@ class ProfilPTWController extends Controller {
 
         $ptw->save();
 
-        return redirect()->route('profil.ptw')->with('success', 'Profil berhasil diperbarui!');
+        return redirect()->back()->with('success', 'Profil berhasil diperbarui!');
     }
 }

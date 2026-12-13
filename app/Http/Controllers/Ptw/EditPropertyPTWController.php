@@ -34,7 +34,7 @@ class EditPropertyPTWController extends Controller {
             'waktu_buka' => 'nullable',
             'waktu_tutup' => 'nullable',
             'deskripsi' => 'nullable',
-            'foto_wisata.*' => 'image|max:2048', 
+            'foto_wisata.*' => 'image|max:10240', 
         ]);
 
         if ($request->filled('nama_wisata')) $property->nama_wisata = $request->nama_wisata;

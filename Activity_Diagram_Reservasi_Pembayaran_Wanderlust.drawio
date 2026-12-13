@@ -1,0 +1,201 @@
+<mxfile host="app.diagrams.net" modified="2026-11-09T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="reservasi-pembayaran-tiket" name="Activity Diagram Reservasi &amp; Pembayaran Tiket Online">
+    <mxGraphModel dx="1755" dy="1018" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1500" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- OUTER BORDER                                    -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="outer" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1647" height="1373" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HEADER LEFT: Wisatawan                         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="hdr_l" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Wisatawan&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="20" y="22" width="582" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HEADER RIGHT: Sistem                           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="hdr_r" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Sistem&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="602" y="22" width="1065" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HORIZONTAL DIVIDER (hdiv) y=110               -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="hdiv" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="110" as="sourcePoint" />
+            <mxPoint x="1667" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- VERTICAL DIVIDER (vdiv) x=602                 -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="vdiv" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="602" y="110" as="sourcePoint" />
+            <mxPoint x="602" y="1393" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 1: Initial Node (Left, cx≈293)           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="initial" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="275" y="129" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 2: Act1 (Left col)                       -->
+        <!-- x=40 y=210 w=510 h=155  cx=295 bottom=365    -->
+        <!-- "Memilih tanggal kunjungan..."                -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act1" value="Memilih tanggal kunjungan, menentukan jumlah tiket pada halaman &#39;Pesan Tiket&#39;, lalu mengklik tombol &#39;Lanjut ke Pembayaran&#39;" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="510" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 3: Act2 (Right col)                      -->
+        <!-- x=640 y=423 w=545 h=125  cx=912 bottom=548   -->
+        <!-- "Memvalidasi sisa kuota tiket..."             -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act2" value="Memvalidasi sisa kuota tiket, menghitung total harga, dan menampilkan halaman &#39;Checkout / Ringkasan Pesanan&#39;" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="640" y="423" width="545" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 4: Act3 (Left col)                       -->
+        <!-- x=35 y=615 w=515 h=200  cx=292 bottom=815    -->
+        <!-- "Memilih metode pembayaran 'Wanderlust Pay'..." -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act3" value="Memilih metode pembayaran &#39;Wanderlust Pay&#39; (memasukkan 6 digit PIN yang valid) atau memilih &#39;Transfer Manual&#39; (Transfer Bank/E-Wallet/QRIS dengan mengunggah foto bukti transfer), lalu klik tombol &#39;Bayar Sekarang&#39;" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="35" y="615" width="515" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 5: Decision (Right col)                  -->
+        <!-- x=793 y=878 w=255 h=190  cx=920 cy=973       -->
+        <!-- "Tanggal diisi & PIN/Saldo valid?"            -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="dec1" value="Tanggal diisi &amp; PIN/Saldo valid?" style="rhombus;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="793" y="878" width="255" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 6: Act4 (Right far — "Tidak" branch)    -->
+        <!-- x=1120 y=888 w=460 h=130  cy=953 right=1580  -->
+        <!-- "Membatalkan transaksi pemotongan saldo..."   -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act4" value="Membatalkan transaksi pemotongan saldo dan menampilkan pesan validasi peringatan" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="888" width="460" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 7: Act5 (Right col — "Ya" branch)       -->
+        <!-- x=628 y=1135 w=584 h=175  cx=920 bottom=1310 -->
+        <!-- "Memotong saldo secara instan..."             -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act5" value="Memotong saldo secara instan dan mengaktifkan E-Ticket (jika pakai Wanderlust Pay); atau menampilkan halaman &#39;Pembayaran Terkirim!&#39; (jika Transfer Manual) untuk diverifikasi oleh Admin" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="628" y="1135" width="584" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 8: Final Node (Right col)                -->
+        <!-- Outer ellipse (white 60x60) + inner (black)  -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="final_o" value="" style="ellipse;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="890" y="1322" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="final_i" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="902" y="1334" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- EDGES                                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <!-- E1: initial → act1 (vertikal turun) -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="initial" target="act1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E2: act1 → act2 (keluar bawah → pivot kanan → masuk kiri act2) -->
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act1" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="395" />
+              <mxPoint x="640" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E3: act2 → act3 (keluar bawah → pivot kiri → masuk kanan act3) -->
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act2" target="act3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="912" y="580" />
+              <mxPoint x="550" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E4: act3 → dec1 (keluar bawah → pivot kanan → masuk kiri decision) -->
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act3" target="dec1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="292" y="848" />
+              <mxPoint x="793" y="848" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E5: dec1 → act4 "Tidak" (keluar kanan → masuk kiri act4) -->
+        <mxCell id="e5" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=22;align=center;verticalAlign=bottom;" edge="1" source="dec1" target="act4" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-15" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E6: act4 → act1 loop-back (keluar kanan → x=1627 → naik → masuk kanan act1) -->
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act4" target="act1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1627" y="953" />
+              <mxPoint x="1627" y="287" />
+              <mxPoint x="550" y="287" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E7: dec1 → act5 "Ya" (keluar bawah → masuk atas act5) -->
+        <mxCell id="e7" value="Ya" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=22;align=left;verticalAlign=bottom;" edge="1" source="dec1" target="act5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="1095" />
+              <mxPoint x="920" y="1105" />
+            </Array>
+            <mxPoint as="offset" x="-18" y="0" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E8: act5 → final_o (vertikal turun) -->
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act5" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="1310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

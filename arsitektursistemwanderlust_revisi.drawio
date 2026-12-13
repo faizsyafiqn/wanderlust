@@ -1,0 +1,137 @@
+<mxfile host="app.diagrams.net" pages="1">
+  <diagram id="8FPLqklknwdD-ymXveSn" name="Page-1">
+    <mxGraphModel grid="1" page="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1400" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=42;fontStyle=1;fontFamily=Arial;fontColor=#000000;" value="DIAGRAM ARSITEKTUR SISTEM WANDERLUST" vertex="1">
+          <mxGeometry x="95" y="-230" width="1400" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="client-container" parent="1" style="swimlane;startSize=0;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontColor=#000000;rounded=0;arcSize=0;" value="" vertex="1">
+          <mxGeometry x="465" y="-125" width="660" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="client-header" parent="client-container" style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=32;fontStyle=1;fontFamily=Arial;fontColor=#000000;spacing=10;" value="CLIENT SIDE" vertex="1">
+          <mxGeometry width="660" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="laptop-icon" parent="client-container" style="shape=mxgraph.cisco.computers_and_peripherals.pc;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontFamily=Arial;" value="" vertex="1">
+          <mxGeometry x="272.5" y="118" width="115" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="webapp-label" parent="client-container" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=32;fontStyle=1;fontFamily=Arial;fontColor=#000000;" value="Wanderlust Web App" vertex="1">
+          <mxGeometry x="20" y="220" width="620" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="webapp-roles" parent="client-container" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontFamily=Arial;fontColor=#000000;" value="(Web Browser: Wisatawan, Pemilik Tempat Wisata, Administrator)" vertex="1">
+          <mxGeometry x="20" y="272" width="620" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="internet-cloud" parent="1" style="shape=cloud;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontSize=32;fontStyle=1;fontFamily=Arial;fontColor=#000000;verticalAlign=middle;" value="INTERNET" vertex="1">
+          <mxGeometry x="635" y="330" width="320" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="app-layer-note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=2;fontFamily=Arial;fontColor=#4D4D4D;spacing=0;" value="APPLICATION LAYER" vertex="1">
+          <mxGeometry x="40" y="498" width="360" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="app-layer-outer" parent="1" style="swimlane;startSize=0;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontColor=#000000;rounded=0;arcSize=0;" value="" vertex="1">
+          <mxGeometry x="40" y="540" width="820" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="app-layer-header" parent="app-layer-outer" style="text;html=1;strokeColor=#000000;fillColor=#4D4D4D;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=30;fontStyle=1;fontFamily=Arial;fontColor=#ffffff;spacing=10;" value="WANDERLUST WEB SERVER (LARAVEL MVC)" vertex="1">
+          <mxGeometry width="820" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-auth" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Authentication Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Login, Register &amp;amp; Session Guard)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="120" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-profile" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Profile &amp;amp; Role Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Profil Akun, Peran &amp;amp; Status Aktif)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="420" y="120" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-tourism" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Tourism Destination Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Katalog, Pencarian, Filter, Favorit &amp;amp; Ulasan)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="340" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-ticketing" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Ticketing, Payment &amp;amp; QR Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Reservasi, Wanderlust Pay, Manual &amp;amp; Check-In QR 1x)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="420" y="340" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-owner" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Owner Management Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Kelola Destinasi &amp;amp; Tiket, Verifikasi Transaksi, Scan Tiket &amp;amp; Analitik)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="560" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="mod-admin" parent="app-layer-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Admin Control Module&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Verifikasi Mitra/Destinasi/Top-Up, Kelola User &amp;amp; Monitoring Global Read-Only)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="420" y="560" width="375" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="support-outer" parent="1" style="swimlane;startSize=0;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontColor=#000000;rounded=0;arcSize=0;" value="" vertex="1">
+          <mxGeometry x="930" y="540" width="620" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="support-header" parent="support-outer" style="text;html=1;strokeColor=#000000;fillColor=#B3B3B3;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=30;fontStyle=1;fontFamily=Arial;fontColor=#000000;spacing=10;" value="SUPPORTING LIBRARIES, API &amp;amp; STORAGE" vertex="1">
+          <mxGeometry width="620" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-dompdf" parent="support-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Dompdf Library&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(laravel-dompdf: Unduh PDF Info Destinasi Wisata)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="125" width="570" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-qr" parent="support-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;QR Code Generator &amp;amp; Scanner&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(QR Server API untuk E-Ticket &amp;amp; html5-qrcode untuk Scan Gerbang)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="345" width="570" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="lib-storage" parent="support-outer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=26;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=10;" value="&lt;b&gt;Local File Storage&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;(Laravel Storage &amp;amp; public/: Galeri Wisata, SIU/NPWP &amp;amp; Bukti Bayar)&lt;/span&gt;" vertex="1">
+          <mxGeometry x="25" y="565" width="570" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="db-container" parent="1" style="swimlane;startSize=0;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontColor=#000000;rounded=0;arcSize=0;" value="" vertex="1">
+          <mxGeometry x="120" y="1410" width="660" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="db-container-header" parent="db-container" style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=32;fontStyle=1;fontFamily=Arial;fontColor=#000000;spacing=10;" value="Database Lokal (MySQL)" vertex="1">
+          <mxGeometry width="660" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db-cylinder" parent="db-container" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontSize=24;fontFamily=Arial;fontColor=#000000;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;WANDERLUST&lt;br&gt;DATABASE&lt;/b&gt;&lt;br&gt;(db_wanderlust)" vertex="1">
+          <mxGeometry x="40" y="120" width="260" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="phpmyadmin-label" parent="db-container" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=1.5;fillColor=#ffffff;align=center;verticalAlign=middle;fontSize=26;fontFamily=Arial;fontColor=#000000;spacing=8;" value="phpMyAdmin&lt;br&gt;(via Laragon)" vertex="1">
+          <mxGeometry x="340" y="170" width="290" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-container" parent="1" style="swimlane;startSize=0;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontColor=#000000;rounded=0;arcSize=0;" value="" vertex="1">
+          <mxGeometry x="930" y="1410" width="620" height="350" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-header" parent="legend-container" style="text;html=1;strokeColor=#000000;fillColor=#E6E6E6;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=32;fontStyle=1;fontFamily=Arial;fontColor=#000000;spacing=10;" value="KETERANGAN" vertex="1">
+          <mxGeometry width="620" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-arrow1" edge="1" parent="legend-container" style="edgeStyle=none;html=1;rounded=0;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;startSize=10;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="140" as="sourcePoint" />
+            <mxPoint x="110" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label1" parent="legend-container" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontFamily=Arial;fontColor=#000000;spacing=0;" value="Permintaan &amp;amp; Respons HTTP/HTTPS (Wisatawan, PTW, Admin)" vertex="1">
+          <mxGeometry x="135" y="110" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-arrow2" edge="1" parent="legend-container" style="edgeStyle=none;html=1;rounded=0;dashed=1;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=2;startSize=10;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="220" as="sourcePoint" />
+            <mxPoint x="110" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label2" parent="legend-container" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontFamily=Arial;fontColor=#000000;spacing=0;" value="Pemanggilan Library &amp;amp; Akses Penyimpanan Berkas" vertex="1">
+          <mxGeometry x="135" y="190" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-arrow3" edge="1" parent="legend-container" style="edgeStyle=none;html=1;rounded=0;startArrow=open;startFill=0;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=3;startSize=10;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="25" y="300" as="sourcePoint" />
+            <mxPoint x="110" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label3" parent="legend-container" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontFamily=Arial;fontColor=#000000;spacing=0;" value="Kueri &amp;amp; Akses Basis Data (MySQL)" vertex="1">
+          <mxGeometry x="135" y="270" width="460" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-client-internet" edge="1" parent="1" source="client-container" target="internet-cloud" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0.107;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=open;startFill=0;endArrow=open;endFill=0;startSize=10;endSize=10;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="HTTP / HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-internet-server" edge="1" parent="1" source="internet-cloud" target="app-layer-outer" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.065;exitY=0.423;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=open;startFill=0;endArrow=open;endFill=0;startSize=10;endSize=10;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#000000;labelBackgroundColor=#ffffff;" value="HTTP / HTTPS">
+          <mxGeometry x="0.6" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="404" />
+            </Array>
+            <mxPoint x="105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow-server-support" edge="1" parent="1" source="app-layer-outer" target="support-outer" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;startArrow=open;startFill=0;endArrow=open;endFill=0;startSize=10;endSize=10;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow-server-db" edge="1" parent="1" source="app-layer-outer" target="db-container" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;startArrow=open;startFill=0;endArrow=open;endFill=0;startSize=10;endSize=10;strokeColor=#000000;strokeWidth=3;fontFamily=Arial;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

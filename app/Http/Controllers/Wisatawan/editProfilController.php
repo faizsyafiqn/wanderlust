@@ -52,12 +52,15 @@ class editProfilController extends Controller
             'name'              => 'required|string|max:255',
             'bio'               => 'nullable|string|max:1000',
             'foto'              => 'nullable|image|mimes:jpeg,png,jpg|max:2048', 
-            'no_telepon'        => 'nullable|string|max:20',
+            'nomor_telepon'     => 'nullable|numeric|digits_between:9,15',
             'tanggal_lahir'     => 'nullable|date',
             'jenis_kelamin'     => 'nullable|in:L,P',
             'kota_asal'         => 'nullable|string|max:100',
             'alamat'            => 'nullable|string',
             'password'          => 'nullable|confirmed|min:8', 
+        ], [
+            'nomor_telepon.numeric' => 'Nomor telepon hanya boleh berisi angka.',
+            'nomor_telepon.digits_between' => 'Nomor telepon harus terdiri dari 9 hingga 15 digit.',
         ]);
 
         DB::beginTransaction();
@@ -83,7 +86,7 @@ class editProfilController extends Controller
             // Update Tabel Wisatawan
             if ($wisatawan) {
                 $wisatawan->update([
-                    'no_telepon'    => $request->no_telepon,
+                    'nomor_telepon' => $request->nomor_telepon,
                     'tanggal_lahir' => $request->tanggal_lahir,
                     'jenis_kelamin' => $request->jenis_kelamin, 
                     'kota_asal'     => $request->kota_asal,
@@ -96,7 +99,7 @@ class editProfilController extends Controller
             // Re-login untuk menyegarkan sesi
             Auth::login($user); 
 
-            return redirect()->route('profil')->with('success', 'Profil berhasil diperbarui!');
+            return redirect()->back()->with('success', 'Profil berhasil diperbarui!');
 
         } catch (\Exception $e) {
             DB::rollBack();

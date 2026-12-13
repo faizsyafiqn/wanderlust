@@ -28,7 +28,7 @@ class AddPropertyPTWController extends Controller {
             'waktu_tutup' => 'required',
             'deskripsi' => 'required',
             'foto_wisata' => 'required',
-            'foto_wisata.*' => 'image|max:2048', 
+            'foto_wisata.*' => 'image|max:10240', 
         ]);
 
         $wisata = TempatWisata::create([

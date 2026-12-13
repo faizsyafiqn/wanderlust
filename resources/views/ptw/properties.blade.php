@@ -1,4 +1,4 @@
-@extends('layouts.ptw_master')
+@extends('layouts.ptw')
 
 @section('content')
 

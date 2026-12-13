@@ -18,11 +18,13 @@ class Bookmark extends Model {
         'kategori'
     ];
 
-    public function wisatawan() {
-        return $this->belongsTo(Wisatawan::class);
+    public function wisatawan()
+    {
+        return $this->belongsTo('App\\Models\\Wisatawan', 'wisatawan_id');
     }
 
-    public function tempatWisata() {
-        return $this->belongsTo(TempatWisata::class);
+    public function tempatWisata()
+    {
+        return $this->belongsTo('App\\Models\\TempatWisata', 'tempat_wisata_id');
     }
 }

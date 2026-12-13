@@ -17,7 +17,7 @@ class CheckRole
     public function handle(Request $request, Closure $next, string $peran): Response
     {
 
-        if (!Auth::check() || $request->user()->peran !== $peran) {
+        if (!Auth::check() || $request->user()->role !== $peran) {
             abort(403, 'Akses ditolak. Anda bukan ' . $peran . '.');
         }
 

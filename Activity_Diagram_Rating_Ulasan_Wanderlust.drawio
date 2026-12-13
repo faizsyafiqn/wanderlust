@@ -1,0 +1,241 @@
+<mxfile host="app.diagrams.net" modified="2026-11-09T00:00:00.000Z" agent="draw.io" version="21.0.0" type="device">
+  <diagram id="rating-ulasan-v2" name="Activity Diagram Memberikan Rating &amp; Ulasan">
+    <mxGraphModel dx="1755" dy="1018" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1500" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- OUTER BORDER                                    -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="outer" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1647" height="1373" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HEADER LEFT: Wisatawan                         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="hdr_l" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Wisatawan&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="20" y="22" width="582" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- HEADER RIGHT: Sistem                           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="hdr_r" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Sistem&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;" vertex="1" parent="1">
+          <mxGeometry x="602" y="22" width="1065" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- HORIZONTAL DIVIDER -->
+        <mxCell id="hdiv" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="110" as="sourcePoint" />
+            <mxPoint x="1667" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- VERTICAL DIVIDER -->
+        <mxCell id="vdiv" value="" style="endArrow=none;strokeColor=#000000;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="602" y="110" as="sourcePoint" />
+            <mxPoint x="602" y="1393" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 1: Initial Node (Left, cx≈293)           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="initial" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="275" y="129" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 2: Act1 — Kiri                           -->
+        <!-- x=100 y=210 w=390 h=90                        -->
+        <!-- cx=295  cy=255  bottom=300  right=490         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act1" value="Mengklik tombol &#39;Beri Ulasan&#39; pada riwayat transaksi yang telah lunas" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="100" y="210" width="390" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 3: Act2 — Kanan                          -->
+        <!-- x=638 y=360 w=562 h=145                       -->
+        <!-- cx=919  cy=432  bottom=505  left=638          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act2" value="Menampilkan halaman form &#39;Beri Ulasan&#39; yang memuat pilihan bintang rating (1-5), kolom teks komentar, dan unggah foto" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="638" y="360" width="562" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 4: Act3 — Kiri                           -->
+        <!-- x=38 y=560 w=510 h=160                        -->
+        <!-- cx=293  cy=640  bottom=720  right=548         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act3" value="Memilih bintang rating, mengetik komentar ulasan, mengunggah berkas foto dokumentasi, lalu mengklik tombol &#39;Kirim Ulasan&#39;" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="38" y="560" width="510" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 5: Decision — Kanan                      -->
+        <!-- x=800 y=790 w=240 h=180                       -->
+        <!-- cx=920  cy=880  bottom=970  right=1040        -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="dec1" value="Rating bintang diisi?" style="rhombus;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="790" width="240" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 6: Act4 — Kanan Jauh (Tidak)            -->
+        <!-- x=1115 y=798 w=460 h=116                      -->
+        <!-- cx=1345  cy=856  right=1575                   -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act4" value="Menolak pengiriman, menahan halaman, dan menampilkan pesan validasi peringatan" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="798" width="460" height="116" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 7: Act5 — Kanan (Ya)                    -->
+        <!-- x=638 y=1035 w=560 h=145                      -->
+        <!-- cx=918  cy=1107  bottom=1180  right=1198      -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act5" value="Menyimpan ulasan ke database, memunculkan notifikasi sukses, dan menampilkannya pada halaman detail destinasi serta menu &#39;Ulasan Saya&#39;" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="638" y="1035" width="560" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 8: Act6 — Kiri (Opsional Hapus)         -->
+        <!-- x=38 y=1205 w=510 h=115                       -->
+        <!-- cx=293  cy=1262  bottom=1320  right=548       -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act6" value="Mengklik tombol &#39;Hapus&#39; pada salah satu kartu ulasan di halaman &#39;Ulasan Saya&#39; dan menyetujui konfirmasi alert" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="38" y="1205" width="510" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 9: Act7 — Kanan                          -->
+        <!-- x=638 y=1205 w=562 h=115                      -->
+        <!-- cx=919  cy=1262  bottom=1320                  -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="act7" value="Menghapus data ulasan secara permanen dari database dan menampilkan notifikasi sukses dihapus" style="rounded=1;arcSize=20;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=25;align=center;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="638" y="1205" width="562" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- NODE 10: Final Node                           -->
+        <!-- x=888 y=1333 w=60 h=60  cx=918 bottom=1393   -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <mxCell id="final_o" value="" style="ellipse;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="888" y="1333" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="final_i" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="900" y="1345" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- EDGES                                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+
+        <!-- E1: initial → act1 (vertikal) -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="initial" target="act1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E2: act1 → act2 (bawah → kanan, masuk kiri act2) -->
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act1" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="330" />
+              <mxPoint x="638" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E3: act2 → act3 (bawah → kiri, masuk kanan act3) -->
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act2" target="act3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="919" y="528" />
+              <mxPoint x="548" y="528" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E4: act3 → dec1 (bawah → kanan, masuk kiri decision) -->
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act3" target="dec1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="293" y="753" />
+              <mxPoint x="800" y="753" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E5: dec1 → act4 "Tidak" (kanan → kiri act4) -->
+        <mxCell id="e5" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=22;align=center;verticalAlign=bottom;" edge="1" source="dec1" target="act4" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" x="0" y="-15" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E6: act4 → act2 loop-back (kanan → x=1627 → atas → kanan act2) -->
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act4" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1627" y="856" />
+              <mxPoint x="1627" y="432" />
+              <mxPoint x="1200" y="432" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E7: dec1 → act5 "Ya" (bawah → atas act5) -->
+        <mxCell id="e7" value="Ya" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=22;align=left;verticalAlign=bottom;" edge="1" source="dec1" target="act5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="1005" />
+            </Array>
+            <mxPoint as="offset" x="-18" y="0" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E8: act5 → act6 (bawah → kiri, masuk kanan act6) -->
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act5" target="act6" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="918" y="1218" />
+              <mxPoint x="548" y="1218" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E9: act6 → act7 (kanan → kiri act7, horizontal) -->
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act6" target="act7" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E10: act7 → final_o (vertikal turun) -->
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act7" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="919" y="1325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E11: act5 → final_o langsung (jalur skip jika tidak hapus) -->
+        <!-- Keluar dari sisi kanan act5, memutar ke bawah, masuk kanan final -->
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act5" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1245" y="1107" />
+              <mxPoint x="1245" y="1363" />
+              <mxPoint x="948" y="1363" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -14,7 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'cekRole' => CheckRole::class,
+            'cekRole' => \App\Http\Middleware\CheckRole::class,
+        ]);
+        $middleware->web(append: [
+            \App\Http\Middleware\CheckSuspendedAccount::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

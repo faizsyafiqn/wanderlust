@@ -1,4 +1,4 @@
-@extends('layouts.ptw_master')
+@extends('layouts.ptw')
 
 @section('content')
 
@@ -40,6 +40,19 @@
 
             <div class="form-row">
                 <div class="form-group half">
+                    <label>Lokasi Kota</label>
+                    <input type="text" name="lokasi_kota" class="form-control" 
+                           value="{{ old('lokasi_kota') }}" required placeholder="Contoh: Badung, Bali">
+                </div>
+                <div class="form-group half">
+                    <label>Harga Tiket Mulai (Rp)</label>
+                    <input type="number" name="harga_tiket_mulai" class="form-control" 
+                           value="{{ old('harga_tiket_mulai') }}" required placeholder="Masukkan harga tiket termurah">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
                     <label>Opening Hour</label>
                     <input type="time" name="waktu_buka" class="form-control" 
                            value="{{ old('waktu_buka') }}" required>
@@ -54,6 +67,14 @@
             <div class="form-group">
                 <label>Property Description</label>
                 <textarea name="deskripsi" class="form-control" rows="4" required placeholder="Your Property Description">{{ old('deskripsi') }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Status Publikasi</label>
+                <select name="status" class="form-control" required>
+                    <option value="Aktif" {{ old('status') == 'Aktif' ? 'selected' : '' }}>Aktif (Langsung tampil di Home Wisatawan)</option>
+                    <option value="Nonaktif" {{ old('status') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif (Simpan sebagai draf sementara)</option>
+                </select>
             </div>
 
             <div class="form-group">

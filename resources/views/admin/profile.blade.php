@@ -11,7 +11,7 @@
 
     <header class="bg-[#2D6A76] text-white p-4 px-10 flex justify-between items-center shadow-md">
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.index') }}" class="hover:text-gray-200 transition">
+            <a href="{{ route('dashboard.admin') }}" class="hover:text-gray-200 transition">
                 <i class="fas fa-arrow-left mr-2"></i> Kembali ke Dashboard
             </a>
         </div>

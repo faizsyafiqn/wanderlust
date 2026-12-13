@@ -1,0 +1,1031 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Process_Monitoring_Analitik" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.20.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collab_Wanderlust_Monitoring_Analitik">
+    <bpmn:participant id="Participant_Wanderlust_Monitoring_Analitik" name="Sistem Informasi Pariwisata Wanderlust — Monitoring Transaksi Global, Verifikasi PTW &amp; Analitik Penjualan (To-Be)" processRef="Process_Monitoring_Analitik" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Monitoring_Analitik" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_Monitoring_Analitik">
+      <bpmn:lane id="Lane_Admin" name="Administrator">
+        <bpmn:flowNodeRef>Start_AdminMon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_AdminBukaMon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_AdminTinjauGlobal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_AdminMon</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_PTW" name="Pemilik Tempat Wisata (PTW)">
+        <bpmn:flowNodeRef>Start_PTWVerif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_PTWBukaVerif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_PTWTinjauBukti</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_VerifSudahProses</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_KeputusanPTW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_TrxDisetujui</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_PTWIsiAlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_TrxDitolak</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Start_PTWAnalitik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_PTWPilihPeriode</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_PTWTinjauAnalitik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_PTWAnalitik</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistem" name="Sistem Wanderlust (Aplikasi Laravel)">
+        <bpmn:flowNodeRef>ST_MuatTrxGlobal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_HitungFeeGlobal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_CekProfilVerif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_ProfilVerifAda</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_VerifTanpaProfil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_MuatTrxPTW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_CekMilikStatus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_MilikStatusValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_VerifForbidden</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_SetujuiTrxPTW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_ValidasiAlasan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AlasanValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_TolakTrxPTW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_CekProfilAnalitik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_ProfilAnalitikAda</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_AnalitikTanpaProfil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_AmbilCakupanPTW</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ST_SusunAnalitikPTW</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_AdminMon" name="Mulai Monitoring&#10;Transaksi Global">
+      <bpmn:outgoing>SF4_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="UT_AdminBukaMon" name="Buka Halaman Monitoring&#10;Transaksi Global, Cari &amp;&#10;Filter Status Transaksi">
+      <bpmn:incoming>SF4_01</bpmn:incoming>
+      <bpmn:outgoing>SF4_02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_MuatTrxGlobal" name="Muat Semua Transaksi Lintas&#10;Mitra, Destinasi, Tiket,&#10;Wisatawan &amp; Pembayaran">
+      <bpmn:incoming>SF4_02</bpmn:incoming>
+      <bpmn:outgoing>SF4_03</bpmn:outgoing>
+      <bpmn:property id="Property_ST_MuatTrxGlobal" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_tiket_tempat_wisata">
+        <bpmn:sourceRef>DSR_tiket_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_tempat_wisata">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_transaksi">
+        <bpmn:sourceRef>DSR_transaksi</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_pembayaran">
+        <bpmn:sourceRef>DSR_pembayaran</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_pemilik_tempat_wisata">
+        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_wisatawan">
+        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxGlobal_users">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ST_HitungFeeGlobal" name="Kelompokkan Status &amp; Hitung&#10;Ringkasan Global, Biaya 10%&#10;&amp; Nilai Bersih Mitra 90%">
+      <bpmn:incoming>SF4_03</bpmn:incoming>
+      <bpmn:outgoing>SF4_04</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_HitungFeeGlobal_DOR">
+        <bpmn:targetRef>DOR_RingkasanGlobal</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="UT_AdminTinjauGlobal" name="Tinjau Ringkasan Global,&#10;Rincian Biaya 10% / 90% &amp;&#10;Pratinjau Bukti (Read-Only)">
+      <bpmn:incoming>SF4_04</bpmn:incoming>
+      <bpmn:outgoing>SF4_05</bpmn:outgoing>
+      <bpmn:property id="Property_UT_AdminTinjauGlobal" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_UT_AdminTinjauGlobal_DOR">
+        <bpmn:sourceRef>DOR_RingkasanGlobal</bpmn:sourceRef>
+        <bpmn:targetRef>Property_UT_AdminTinjauGlobal</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_AdminMon" name="Monitoring Global&#10;Selesai (Read-Only)">
+      <bpmn:incoming>SF4_05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_PTWVerif" name="Mulai Pemantauan &amp;&#10;Verifikasi Transaksi PTW">
+      <bpmn:outgoing>SF4_06</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="UT_PTWBukaVerif" name="Buka Dashboard &amp; Menu&#10;Verifikasi Transaksi&#10;Destinasi Milik PTW">
+      <bpmn:incoming>SF4_06</bpmn:incoming>
+      <bpmn:outgoing>SF4_07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_CekProfilVerif" name="Periksa Profil Organisasi&#10;Pemilik Tempat Wisata">
+      <bpmn:incoming>SF4_07</bpmn:incoming>
+      <bpmn:outgoing>SF4_08</bpmn:outgoing>
+      <bpmn:property id="Property_ST_CekProfilVerif" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_CekProfilVerif_pemilik_tempat_wisata">
+        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekProfilVerif</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekProfilVerif_users">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekProfilVerif</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_ProfilVerifAda" name="Profil Organisasi&#10;PTW Ditemukan?">
+      <bpmn:incoming>SF4_08</bpmn:incoming>
+      <bpmn:outgoing>SF4_09</bpmn:outgoing>
+      <bpmn:outgoing>SF4_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_VerifTanpaProfil" name="Diarahkan ke Dashboard /&#10;Akses Ditolak (Tanpa Profil)">
+      <bpmn:incoming>SF4_09</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="ST_MuatTrxPTW" name="Muat Ringkasan &amp; Daftar&#10;Transaksi Khusus Destinasi&#10;Milik PTW">
+      <bpmn:incoming>SF4_10</bpmn:incoming>
+      <bpmn:outgoing>SF4_11</bpmn:outgoing>
+      <bpmn:property id="Property_ST_MuatTrxPTW" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_tiket_tempat_wisata">
+        <bpmn:sourceRef>DSR_tiket_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_tempat_wisata">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_transaksi">
+        <bpmn:sourceRef>DSR_transaksi</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_pembayaran">
+        <bpmn:sourceRef>DSR_pembayaran</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_wisatawan">
+        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_MuatTrxPTW_users">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_MuatTrxPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="UT_PTWTinjauBukti" name="Tinjau Daftar Transaksi,&#10;Periksa Bukti Pembayaran &amp;&#10;Pilih Transaksi Diproses">
+      <bpmn:incoming>SF4_11</bpmn:incoming>
+      <bpmn:outgoing>SF4_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_CekMilikStatus" name="Periksa Kepemilikan&#10;Destinasi PTW &amp;&#10;Status Transaksi">
+      <bpmn:incoming>SF4_12</bpmn:incoming>
+      <bpmn:outgoing>SF4_13</bpmn:outgoing>
+      <bpmn:property id="Property_ST_CekMilikStatus" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_CekMilikStatus_tiket_tempat_wisata">
+        <bpmn:sourceRef>DSR_tiket_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekMilikStatus</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekMilikStatus_tempat_wisata">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekMilikStatus</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekMilikStatus_transaksi">
+        <bpmn:sourceRef>DSR_transaksi</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekMilikStatus</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekMilikStatus_pemilik_tempat_wisata">
+        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekMilikStatus</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_MilikStatusValid" name="Milik PTW &amp; Masih&#10;Menunggu Verifikasi?">
+      <bpmn:incoming>SF4_13</bpmn:incoming>
+      <bpmn:outgoing>SF4_14</bpmn:outgoing>
+      <bpmn:outgoing>SF4_15</bpmn:outgoing>
+      <bpmn:outgoing>SF4_16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_VerifForbidden" name="Akses Ditolak&#10;(Bukan Milik PTW)">
+      <bpmn:incoming>SF4_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="End_VerifSudahProses" name="Diarahkan Kembali&#10;(Transaksi Sudah Diproses)">
+      <bpmn:incoming>SF4_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="GW_KeputusanPTW" name="Keputusan Verifikasi&#10;Pembayaran?">
+      <bpmn:incoming>SF4_16</bpmn:incoming>
+      <bpmn:outgoing>SF4_17</bpmn:outgoing>
+      <bpmn:outgoing>SF4_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="ST_SetujuiTrxPTW" name="Ubah Status Transaksi &amp;&#10;Pembayaran ke 'berhasil'&#10;(Terbitkan E-Ticket)">
+      <bpmn:incoming>SF4_17</bpmn:incoming>
+      <bpmn:outgoing>SF4_18</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_SetujuiTrxPTW_transaksi">
+        <bpmn:targetRef>DSR_transaksi</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_SetujuiTrxPTW_pembayaran">
+        <bpmn:targetRef>DSR_pembayaran</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_TrxDisetujui" name="Pembayaran Disetujui&#10;&amp; E-Ticket Diterbitkan">
+      <bpmn:incoming>SF4_18</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_PTWIsiAlasan" name="Isi Alasan Penolakan&#10;Pembayaran (Wajib,&#10;Minimal 5 Karakter)">
+      <bpmn:incoming>SF4_19</bpmn:incoming>
+      <bpmn:incoming>SF4_22</bpmn:incoming>
+      <bpmn:outgoing>SF4_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_ValidasiAlasan" name="Validasi Alasan Penolakan&#10;(Wajib, Minimal 5 Karakter)">
+      <bpmn:incoming>SF4_20</bpmn:incoming>
+      <bpmn:outgoing>SF4_21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_AlasanValid" name="Alasan Penolakan&#10;Valid?">
+      <bpmn:incoming>SF4_21</bpmn:incoming>
+      <bpmn:outgoing>SF4_22</bpmn:outgoing>
+      <bpmn:outgoing>SF4_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="ST_TolakTrxPTW" name="Ubah Status 'gagal', Catat&#10;Alasan ke Catatan Transaksi&#10;&amp; Kembalikan Stok Tiket">
+      <bpmn:incoming>SF4_23</bpmn:incoming>
+      <bpmn:outgoing>SF4_24</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_ST_TolakTrxPTW_tiket_tempat_wisata">
+        <bpmn:targetRef>DSR_tiket_tempat_wisata</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_TolakTrxPTW_transaksi">
+        <bpmn:targetRef>DSR_transaksi</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_TolakTrxPTW_pembayaran">
+        <bpmn:targetRef>DSR_pembayaran</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_TrxDitolak" name="Pembayaran Ditolak &amp;&#10;Stok Tiket Dipulihkan">
+      <bpmn:incoming>SF4_24</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="Start_PTWAnalitik" name="Mulai Analitik&#10;Penjualan PTW">
+      <bpmn:outgoing>SF4_25</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="UT_PTWPilihPeriode" name="Buka Analitik Penjualan&#10;&amp; Pilih Periode (Harian,&#10;Mingguan, Bulanan, Tahunan)">
+      <bpmn:incoming>SF4_25</bpmn:incoming>
+      <bpmn:outgoing>SF4_26</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ST_CekProfilAnalitik" name="Periksa Profil Organisasi&#10;Pemilik Tempat Wisata">
+      <bpmn:incoming>SF4_26</bpmn:incoming>
+      <bpmn:outgoing>SF4_27</bpmn:outgoing>
+      <bpmn:property id="Property_ST_CekProfilAnalitik" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_CekProfilAnalitik_pemilik_tempat_wisata">
+        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekProfilAnalitik</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_CekProfilAnalitik_users">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_CekProfilAnalitik</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_ProfilAnalitikAda" name="Profil Organisasi&#10;PTW Ditemukan?">
+      <bpmn:incoming>SF4_27</bpmn:incoming>
+      <bpmn:outgoing>SF4_28</bpmn:outgoing>
+      <bpmn:outgoing>SF4_29</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End_AnalitikTanpaProfil" name="Diarahkan ke Dashboard PTW&#10;(Profil Belum Ditemukan)">
+      <bpmn:incoming>SF4_28</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="ST_AmbilCakupanPTW" name="Tentukan Cakupan Destinasi &amp;&#10;Tiket Milik PTW serta&#10;Rentang Periode Pilihan">
+      <bpmn:incoming>SF4_29</bpmn:incoming>
+      <bpmn:outgoing>SF4_30</bpmn:outgoing>
+      <bpmn:property id="Property_ST_AmbilCakupanPTW" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_AmbilCakupanPTW_tiket_tempat_wisata">
+        <bpmn:sourceRef>DSR_tiket_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_AmbilCakupanPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_AmbilCakupanPTW_tempat_wisata">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_AmbilCakupanPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ST_SusunAnalitikPTW" name="Susun Tren Pendapatan, Rekap&#10;Nama Tiket, Daftar Transaksi&#10;&amp; Ringkasan Statistik PTW">
+      <bpmn:incoming>SF4_30</bpmn:incoming>
+      <bpmn:outgoing>SF4_31</bpmn:outgoing>
+      <bpmn:property id="Property_ST_SusunAnalitikPTW" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_ST_SusunAnalitikPTW_tiket_tempat_wisata">
+        <bpmn:sourceRef>DSR_tiket_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_SusunAnalitikPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_SusunAnalitikPTW_tempat_wisata">
+        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_SusunAnalitikPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_SusunAnalitikPTW_transaksi">
+        <bpmn:sourceRef>DSR_transaksi</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_SusunAnalitikPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_SusunAnalitikPTW_wisatawan">
+        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_SusunAnalitikPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="DIA_ST_SusunAnalitikPTW_users">
+        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
+        <bpmn:targetRef>Property_ST_SusunAnalitikPTW</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_ST_SusunAnalitikPTW_DOR">
+        <bpmn:targetRef>DOR_LaporanAnalitik</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="UT_PTWTinjauAnalitik" name="Tinjau Ringkasan Statistik,&#10;Grafik Tren, Rekap Nama Tiket&#10;&amp; Daftar Data Transaksi">
+      <bpmn:incoming>SF4_31</bpmn:incoming>
+      <bpmn:outgoing>SF4_32</bpmn:outgoing>
+      <bpmn:property id="Property_UT_PTWTinjauAnalitik" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_UT_PTWTinjauAnalitik_DOR">
+        <bpmn:sourceRef>DOR_LaporanAnalitik</bpmn:sourceRef>
+        <bpmn:targetRef>Property_UT_PTWTinjauAnalitik</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_PTWAnalitik" name="Analitik Penjualan&#10;PTW Selesai">
+      <bpmn:incoming>SF4_32</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObject id="DO_RingkasanGlobal" />
+    <bpmn:dataObjectReference id="DOR_RingkasanGlobal" name="Ringkasan Monitoring Global&#10;(Gross, Biaya 10% &amp; Bersih 90%)" dataObjectRef="DO_RingkasanGlobal" />
+    <bpmn:dataObject id="DO_LaporanAnalitik" />
+    <bpmn:dataObjectReference id="DOR_LaporanAnalitik" name="Laporan Analitik Penjualan PTW&#10;(Tren Pendapatan, Rekap Tiket,&#10;Daftar Transaksi &amp; Statistik)" dataObjectRef="DO_LaporanAnalitik" />
+    <bpmn:dataStoreReference id="DSR_wisatawan" name="db_wanderlust:&#10;wisatawan" dataStoreRef="DS_wisatawan" />
+    <bpmn:dataStoreReference id="DSR_users" name="db_wanderlust:&#10;users" dataStoreRef="DS_users" />
+    <bpmn:dataStoreReference id="DSR_pemilik_tempat_wisata" name="db_wanderlust:&#10;pemilik_tempat_wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_pembayaran" name="db_wanderlust:&#10;pembayaran" dataStoreRef="DS_pembayaran" />
+    <bpmn:dataStoreReference id="DSR_transaksi" name="db_wanderlust:&#10;transaksi" dataStoreRef="DS_transaksi" />
+    <bpmn:dataStoreReference id="DSR_tempat_wisata" name="db_wanderlust:&#10;tempat_wisata" dataStoreRef="DS_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_tiket_tempat_wisata" name="db_wanderlust:&#10;tiket_tempat_wisata" dataStoreRef="DS_tiket_tempat_wisata" />
+    <bpmn:sequenceFlow id="SF4_01" sourceRef="Start_AdminMon" targetRef="UT_AdminBukaMon" />
+    <bpmn:sequenceFlow id="SF4_02" sourceRef="UT_AdminBukaMon" targetRef="ST_MuatTrxGlobal" />
+    <bpmn:sequenceFlow id="SF4_03" sourceRef="ST_MuatTrxGlobal" targetRef="ST_HitungFeeGlobal" />
+    <bpmn:sequenceFlow id="SF4_04" sourceRef="ST_HitungFeeGlobal" targetRef="UT_AdminTinjauGlobal" />
+    <bpmn:sequenceFlow id="SF4_05" sourceRef="UT_AdminTinjauGlobal" targetRef="End_AdminMon" />
+    <bpmn:sequenceFlow id="SF4_06" sourceRef="Start_PTWVerif" targetRef="UT_PTWBukaVerif" />
+    <bpmn:sequenceFlow id="SF4_07" sourceRef="UT_PTWBukaVerif" targetRef="ST_CekProfilVerif" />
+    <bpmn:sequenceFlow id="SF4_08" sourceRef="ST_CekProfilVerif" targetRef="GW_ProfilVerifAda" />
+    <bpmn:sequenceFlow id="SF4_09" sourceRef="GW_ProfilVerifAda" targetRef="End_VerifTanpaProfil" name="Tidak" />
+    <bpmn:sequenceFlow id="SF4_10" sourceRef="GW_ProfilVerifAda" targetRef="ST_MuatTrxPTW" name="Ya" />
+    <bpmn:sequenceFlow id="SF4_11" sourceRef="ST_MuatTrxPTW" targetRef="UT_PTWTinjauBukti" />
+    <bpmn:sequenceFlow id="SF4_12" sourceRef="UT_PTWTinjauBukti" targetRef="ST_CekMilikStatus" />
+    <bpmn:sequenceFlow id="SF4_13" sourceRef="ST_CekMilikStatus" targetRef="GW_MilikStatusValid" />
+    <bpmn:sequenceFlow id="SF4_14" sourceRef="GW_MilikStatusValid" targetRef="End_VerifForbidden" name="Bukan Milik PTW" />
+    <bpmn:sequenceFlow id="SF4_15" sourceRef="GW_MilikStatusValid" targetRef="End_VerifSudahProses" name="Sudah Diproses&#10;('berhasil'/'gagal')" />
+    <bpmn:sequenceFlow id="SF4_16" sourceRef="GW_MilikStatusValid" targetRef="GW_KeputusanPTW" name="Ya (Menunggu&#10;Verifikasi)" />
+    <bpmn:sequenceFlow id="SF4_17" sourceRef="GW_KeputusanPTW" targetRef="ST_SetujuiTrxPTW" name="Setujui" />
+    <bpmn:sequenceFlow id="SF4_18" sourceRef="ST_SetujuiTrxPTW" targetRef="End_TrxDisetujui" />
+    <bpmn:sequenceFlow id="SF4_19" sourceRef="GW_KeputusanPTW" targetRef="UT_PTWIsiAlasan" name="Tolak" />
+    <bpmn:sequenceFlow id="SF4_20" sourceRef="UT_PTWIsiAlasan" targetRef="ST_ValidasiAlasan" />
+    <bpmn:sequenceFlow id="SF4_21" sourceRef="ST_ValidasiAlasan" targetRef="GW_AlasanValid" />
+    <bpmn:sequenceFlow id="SF4_22" sourceRef="GW_AlasanValid" targetRef="UT_PTWIsiAlasan" name="Tidak&#10;(&lt; 5 Karakter)" />
+    <bpmn:sequenceFlow id="SF4_23" sourceRef="GW_AlasanValid" targetRef="ST_TolakTrxPTW" name="Ya&#10;(&gt;= 5 Karakter)" />
+    <bpmn:sequenceFlow id="SF4_24" sourceRef="ST_TolakTrxPTW" targetRef="End_TrxDitolak" />
+    <bpmn:sequenceFlow id="SF4_25" sourceRef="Start_PTWAnalitik" targetRef="UT_PTWPilihPeriode" />
+    <bpmn:sequenceFlow id="SF4_26" sourceRef="UT_PTWPilihPeriode" targetRef="ST_CekProfilAnalitik" />
+    <bpmn:sequenceFlow id="SF4_27" sourceRef="ST_CekProfilAnalitik" targetRef="GW_ProfilAnalitikAda" />
+    <bpmn:sequenceFlow id="SF4_28" sourceRef="GW_ProfilAnalitikAda" targetRef="End_AnalitikTanpaProfil" name="Tidak" />
+    <bpmn:sequenceFlow id="SF4_29" sourceRef="GW_ProfilAnalitikAda" targetRef="ST_AmbilCakupanPTW" name="Ya" />
+    <bpmn:sequenceFlow id="SF4_30" sourceRef="ST_AmbilCakupanPTW" targetRef="ST_SusunAnalitikPTW" />
+    <bpmn:sequenceFlow id="SF4_31" sourceRef="ST_SusunAnalitikPTW" targetRef="UT_PTWTinjauAnalitik" />
+    <bpmn:sequenceFlow id="SF4_32" sourceRef="UT_PTWTinjauAnalitik" targetRef="End_PTWAnalitik" />
+    <bpmn:textAnnotation id="Ann_AturanBisnis">
+      <bpmn:text>Aturan Bisnis &amp; Referensi Codebase Aktual (To-Be):
+• Monitoring Global Admin (/admin/monitoring-transaksi, AdminTransactionController): bersifat read-only tanpa aksi setujui/tolak; mengelompokkan status 'berhasil'/'paid', 'menunggu_verifikasi'/'pending', dan 'gagal'/'ditolak'/'dibatalkan'; menghitung ringkasan global (jumlah transaksi, mitra, destinasi) serta nilai kotor (gross), biaya layanan platform 10%, dan nilai bersih mitra 90% (Rp 0 bila gagal).
+• Verifikasi Transaksi PTW (/ptw/verifikasi-transaksi, PtwTransactionController &amp; DashboardPTWController): memeriksa profil organisasi PTW &amp; kepemilikan destinasi (pemilik_id, HTTP 403 bila bukan milik); transaksi 'berhasil'/'gagal' diarahkan kembali; setujui -&gt; status 'berhasil'; tolak -&gt; wajib alasan_penolakan min. 5 karakter ke catatan_transaksi, status 'gagal' &amp; mengembalikan stok jumlah tiket.
+• Analitik Penjualan PTW (/ptw/analitik-penjualan, AnalitikPenjualanController): memeriksa profil PTW serta cakupan destinasi &amp; tiket milik PTW; periode harian (7 hari), mingguan (4 minggu), bulanan (30 hari, default), tahunan (tahun berjalan); menyusun tren pendapatan &amp; rekap nama tiket dari transaksi 'berhasil', daftar hingga 50 transaksi terkait, serta statistik pendapatan, tiket terjual, dan total transaksi.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_AturanBisnis" sourceRef="UT_PTWTinjauBukti" targetRef="Ann_AturanBisnis" />
+  </bpmn:process>
+  <bpmn:dataStore id="DS_wisatawan" name="db_wanderlust:&#10;wisatawan" />
+  <bpmn:dataStore id="DS_users" name="db_wanderlust:&#10;users" />
+  <bpmn:dataStore id="DS_pemilik_tempat_wisata" name="db_wanderlust:&#10;pemilik_tempat_wisata" />
+  <bpmn:dataStore id="DS_pembayaran" name="db_wanderlust:&#10;pembayaran" />
+  <bpmn:dataStore id="DS_transaksi" name="db_wanderlust:&#10;transaksi" />
+  <bpmn:dataStore id="DS_tempat_wisata" name="db_wanderlust:&#10;tempat_wisata" />
+  <bpmn:dataStore id="DS_tiket_tempat_wisata" name="db_wanderlust:&#10;tiket_tempat_wisata" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Process_Monitoring_Analitik">
+    <bpmndi:BPMNPlane id="BPMNPlane_Process_Monitoring_Analitik" bpmnElement="Collab_Wanderlust_Monitoring_Analitik">
+      <bpmndi:BPMNShape id="Participant_Wanderlust_Monitoring_Analitik_di" bpmnElement="Participant_Wanderlust_Monitoring_Analitik" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="5080" height="1340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="44" y="52" width="22" height="1316" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="5050" height="220" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="74" y="52" width="22" height="196" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PTW_di" bpmnElement="Lane_PTW" isHorizontal="true">
+        <dc:Bounds x="70" y="260" width="5050" height="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="74" y="272" width="22" height="276" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sistem_di" bpmnElement="Lane_Sistem" isHorizontal="true">
+        <dc:Bounds x="70" y="560" width="5050" height="820" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="74" y="572" width="22" height="796" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_AdminMon_di" bpmnElement="Start_AdminMon">
+        <dc:Bounds x="148" y="130" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="108" y="172" width="116" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_AdminBukaMon_di" bpmnElement="UT_AdminBukaMon">
+        <dc:Bounds x="236" y="106" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_MuatTrxGlobal_di" bpmnElement="ST_MuatTrxGlobal">
+        <dc:Bounds x="236" y="612" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_HitungFeeGlobal_di" bpmnElement="ST_HitungFeeGlobal">
+        <dc:Bounds x="516" y="612" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_AdminTinjauGlobal_di" bpmnElement="UT_AdminTinjauGlobal">
+        <dc:Bounds x="796" y="106" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_AdminMon_di" bpmnElement="End_AdminMon">
+        <dc:Bounds x="1072" y="130" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1018" y="172" width="144" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_PTWVerif_di" bpmnElement="Start_PTWVerif">
+        <dc:Bounds x="1216" y="334" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1154" y="376" width="160" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_PTWBukaVerif_di" bpmnElement="UT_PTWBukaVerif">
+        <dc:Bounds x="1332" y="310" width="200" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_CekProfilVerif_di" bpmnElement="ST_CekProfilVerif">
+        <dc:Bounds x="1332" y="612" width="200" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_ProfilVerifAda_di" bpmnElement="GW_ProfilVerifAda" isMarkerVisible="true">
+        <dc:Bounds x="1584" y="629" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1549" y="578" width="120" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_VerifTanpaProfil_di" bpmnElement="End_VerifTanpaProfil">
+        <dc:Bounds x="1591" y="750" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1517" y="792" width="184" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_MuatTrxPTW_di" bpmnElement="ST_MuatTrxPTW">
+        <dc:Bounds x="1712" y="612" width="204" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_PTWTinjauBukti_di" bpmnElement="UT_PTWTinjauBukti">
+        <dc:Bounds x="1978" y="310" width="204" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_CekMilikStatus_di" bpmnElement="ST_CekMilikStatus">
+        <dc:Bounds x="1978" y="612" width="204" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_MilikStatusValid_di" bpmnElement="GW_MilikStatusValid" isMarkerVisible="true">
+        <dc:Bounds x="2236" y="629" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2114" y="570" width="134" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_VerifForbidden_di" bpmnElement="End_VerifForbidden">
+        <dc:Bounds x="2243" y="750" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2195" y="792" width="132" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_VerifSudahProses_di" bpmnElement="End_VerifSudahProses">
+        <dc:Bounds x="2243" y="334" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2192" y="268" width="172" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_KeputusanPTW_di" bpmnElement="GW_KeputusanPTW" isMarkerVisible="true">
+        <dc:Bounds x="2515" y="327" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2470" y="278" width="140" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_SetujuiTrxPTW_di" bpmnElement="ST_SetujuiTrxPTW">
+        <dc:Bounds x="2440" y="612" width="200" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_TrxDisetujui_di" bpmnElement="End_TrxDisetujui">
+        <dc:Bounds x="2690" y="454" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2634" y="410" width="148" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_PTWIsiAlasan_di" bpmnElement="UT_PTWIsiAlasan">
+        <dc:Bounds x="2816" y="310" width="200" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_ValidasiAlasan_di" bpmnElement="ST_ValidasiAlasan">
+        <dc:Bounds x="2816" y="612" width="200" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_AlasanValid_di" bpmnElement="GW_AlasanValid" isMarkerVisible="true">
+        <dc:Bounds x="3070" y="629" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3035" y="686" width="120" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_TolakTrxPTW_di" bpmnElement="ST_TolakTrxPTW">
+        <dc:Bounds x="3236" y="612" width="212" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_TrxDitolak_di" bpmnElement="End_TrxDitolak">
+        <dc:Bounds x="3516" y="334" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3464" y="278" width="140" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_PTWAnalitik_di" bpmnElement="Start_PTWAnalitik">
+        <dc:Bounds x="3682" y="334" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3640" y="376" width="120" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_PTWPilihPeriode_di" bpmnElement="UT_PTWPilihPeriode">
+        <dc:Bounds x="3774" y="310" width="212" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_CekProfilAnalitik_di" bpmnElement="ST_CekProfilAnalitik">
+        <dc:Bounds x="3774" y="612" width="212" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_ProfilAnalitikAda_di" bpmnElement="GW_ProfilAnalitikAda" isMarkerVisible="true">
+        <dc:Bounds x="4042" y="629" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4007" y="578" width="120" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_AnalitikTanpaProfil_di" bpmnElement="End_AnalitikTanpaProfil">
+        <dc:Bounds x="4049" y="750" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3971" y="792" width="192" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_AmbilCakupanPTW_di" bpmnElement="ST_AmbilCakupanPTW">
+        <dc:Bounds x="4172" y="612" width="204" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ST_SusunAnalitikPTW_di" bpmnElement="ST_SusunAnalitikPTW">
+        <dc:Bounds x="4436" y="612" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_PTWTinjauAnalitik_di" bpmnElement="UT_PTWTinjauAnalitik">
+        <dc:Bounds x="4724" y="310" width="216" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_PTWAnalitik_di" bpmnElement="End_PTWAnalitik">
+        <dc:Bounds x="5004" y="334" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4962" y="376" width="120" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_RingkasanGlobal_di" bpmnElement="DOR_RingkasanGlobal">
+        <dc:Bounds x="606" y="123" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="522" y="66" width="204" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_LaporanAnalitik_di" bpmnElement="DOR_LaporanAnalitik">
+        <dc:Bounds x="4526" y="327" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4436" y="266" width="216" height="54" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_AturanBisnis_di" bpmnElement="Ann_AturanBisnis">
+        <dc:Bounds x="1620" y="56" width="920" height="186" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_wisatawan_di" bpmnElement="DSR_wisatawan">
+        <dc:Bounds x="1120" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1080" y="1320" width="130" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_users_di" bpmnElement="DSR_users">
+        <dc:Bounds x="1600" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1560" y="1320" width="130" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_pemilik_tempat_wisata_di" bpmnElement="DSR_pemilik_tempat_wisata">
+        <dc:Bounds x="2030" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1975" y="1320" width="160" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_pembayaran_di" bpmnElement="DSR_pembayaran">
+        <dc:Bounds x="2360" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2320" y="1320" width="130" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_transaksi_di" bpmnElement="DSR_transaksi">
+        <dc:Bounds x="2820" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2780" y="1320" width="130" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_tempat_wisata_di" bpmnElement="DSR_tempat_wisata">
+        <dc:Bounds x="3480" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3440" y="1320" width="130" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_tiket_tempat_wisata_di" bpmnElement="DSR_tiket_tempat_wisata">
+        <dc:Bounds x="4030" y="1264" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3975" y="1320" width="160" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF4_01_di" bpmnElement="SF4_01">
+        <di:waypoint x="184" y="148" />
+        <di:waypoint x="236" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_02_di" bpmnElement="SF4_02">
+        <di:waypoint x="344" y="190" />
+        <di:waypoint x="344" y="612" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_03_di" bpmnElement="SF4_03">
+        <di:waypoint x="452" y="654" />
+        <di:waypoint x="516" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_04_di" bpmnElement="SF4_04">
+        <di:waypoint x="732" y="654" />
+        <di:waypoint x="904" y="654" />
+        <di:waypoint x="904" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_05_di" bpmnElement="SF4_05">
+        <di:waypoint x="1012" y="148" />
+        <di:waypoint x="1072" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_06_di" bpmnElement="SF4_06">
+        <di:waypoint x="1252" y="352" />
+        <di:waypoint x="1332" y="352" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_07_di" bpmnElement="SF4_07">
+        <di:waypoint x="1432" y="394" />
+        <di:waypoint x="1432" y="612" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_08_di" bpmnElement="SF4_08">
+        <di:waypoint x="1532" y="654" />
+        <di:waypoint x="1584" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_09_di" bpmnElement="SF4_09">
+        <di:waypoint x="1609" y="679" />
+        <di:waypoint x="1609" y="750" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1618" y="700" width="44" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_10_di" bpmnElement="SF4_10">
+        <di:waypoint x="1634" y="654" />
+        <di:waypoint x="1712" y="654" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1658" y="628" width="28" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_11_di" bpmnElement="SF4_11">
+        <di:waypoint x="1916" y="654" />
+        <di:waypoint x="1946" y="654" />
+        <di:waypoint x="1946" y="352" />
+        <di:waypoint x="1978" y="352" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_12_di" bpmnElement="SF4_12">
+        <di:waypoint x="2080" y="394" />
+        <di:waypoint x="2080" y="612" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_13_di" bpmnElement="SF4_13">
+        <di:waypoint x="2182" y="654" />
+        <di:waypoint x="2236" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_14_di" bpmnElement="SF4_14">
+        <di:waypoint x="2261" y="679" />
+        <di:waypoint x="2261" y="750" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2270" y="700" width="114" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_15_di" bpmnElement="SF4_15">
+        <di:waypoint x="2261" y="629" />
+        <di:waypoint x="2261" y="370" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2271" y="446" width="132" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_16_di" bpmnElement="SF4_16">
+        <di:waypoint x="2286" y="654" />
+        <di:waypoint x="2410" y="654" />
+        <di:waypoint x="2410" y="352" />
+        <di:waypoint x="2515" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2302" y="608" width="100" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_17_di" bpmnElement="SF4_17">
+        <di:waypoint x="2540" y="377" />
+        <di:waypoint x="2540" y="612" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2549" y="412" width="54" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_18_di" bpmnElement="SF4_18">
+        <di:waypoint x="2640" y="654" />
+        <di:waypoint x="2708" y="654" />
+        <di:waypoint x="2708" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_19_di" bpmnElement="SF4_19">
+        <di:waypoint x="2565" y="352" />
+        <di:waypoint x="2816" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2644" y="326" width="46" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_20_di" bpmnElement="SF4_20">
+        <di:waypoint x="2916" y="394" />
+        <di:waypoint x="2916" y="612" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_21_di" bpmnElement="SF4_21">
+        <di:waypoint x="3016" y="654" />
+        <di:waypoint x="3070" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_22_di" bpmnElement="SF4_22">
+        <di:waypoint x="3095" y="629" />
+        <di:waypoint x="3095" y="352" />
+        <di:waypoint x="3016" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3105" y="446" width="102" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_23_di" bpmnElement="SF4_23">
+        <di:waypoint x="3120" y="654" />
+        <di:waypoint x="3236" y="654" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3128" y="610" width="100" height="36" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_24_di" bpmnElement="SF4_24">
+        <di:waypoint x="3448" y="654" />
+        <di:waypoint x="3534" y="654" />
+        <di:waypoint x="3534" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_25_di" bpmnElement="SF4_25">
+        <di:waypoint x="3718" y="352" />
+        <di:waypoint x="3774" y="352" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_26_di" bpmnElement="SF4_26">
+        <di:waypoint x="3880" y="394" />
+        <di:waypoint x="3880" y="612" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_27_di" bpmnElement="SF4_27">
+        <di:waypoint x="3986" y="654" />
+        <di:waypoint x="4042" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_28_di" bpmnElement="SF4_28">
+        <di:waypoint x="4067" y="679" />
+        <di:waypoint x="4067" y="750" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4076" y="700" width="44" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_29_di" bpmnElement="SF4_29">
+        <di:waypoint x="4092" y="654" />
+        <di:waypoint x="4172" y="654" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4118" y="628" width="28" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_30_di" bpmnElement="SF4_30">
+        <di:waypoint x="4376" y="654" />
+        <di:waypoint x="4436" y="654" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_31_di" bpmnElement="SF4_31">
+        <di:waypoint x="4652" y="654" />
+        <di:waypoint x="4832" y="654" />
+        <di:waypoint x="4832" y="394" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF4_32_di" bpmnElement="SF4_32">
+        <di:waypoint x="4940" y="352" />
+        <di:waypoint x="5004" y="352" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_HitungFeeGlobal_DOR_di" bpmnElement="DOA_ST_HitungFeeGlobal_DOR">
+        <di:waypoint x="624" y="612" />
+        <di:waypoint x="624" y="173" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_UT_AdminTinjauGlobal_DOR_di" bpmnElement="DIA_UT_AdminTinjauGlobal_DOR">
+        <di:waypoint x="642" y="148" />
+        <di:waypoint x="796" y="148" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_SusunAnalitikPTW_DOR_di" bpmnElement="DOA_ST_SusunAnalitikPTW_DOR">
+        <di:waypoint x="4544" y="612" />
+        <di:waypoint x="4544" y="377" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_UT_PTWTinjauAnalitik_DOR_di" bpmnElement="DIA_UT_PTWTinjauAnalitik_DOR">
+        <di:waypoint x="4562" y="352" />
+        <di:waypoint x="4724" y="352" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_AturanBisnis_di" bpmnElement="Assoc_Ann_AturanBisnis">
+        <di:waypoint x="2080" y="310" />
+        <di:waypoint x="2080" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_TolakTrxPTW_tiket_tempat_wisata_di" bpmnElement="DOA_ST_TolakTrxPTW_tiket_tempat_wisata">
+        <di:waypoint x="3408" y="696" />
+        <di:waypoint x="3408" y="864" />
+        <di:waypoint x="4041" y="864" />
+        <di:waypoint x="4041" y="1264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekMilikStatus_tiket_tempat_wisata_di" bpmnElement="DIA_ST_CekMilikStatus_tiket_tempat_wisata">
+        <di:waypoint x="4030" y="1274" />
+        <di:waypoint x="4014" y="1274" />
+        <di:waypoint x="4014" y="879" />
+        <di:waypoint x="2156" y="879" />
+        <di:waypoint x="2156" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_tiket_tempat_wisata_di" bpmnElement="DIA_ST_MuatTrxPTW_tiket_tempat_wisata">
+        <di:waypoint x="4030" y="1287" />
+        <di:waypoint x="3998" y="1287" />
+        <di:waypoint x="3998" y="894" />
+        <di:waypoint x="1898" y="894" />
+        <di:waypoint x="1898" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_tiket_tempat_wisata_di" bpmnElement="DIA_ST_MuatTrxGlobal_tiket_tempat_wisata">
+        <di:waypoint x="4030" y="1300" />
+        <di:waypoint x="3982" y="1300" />
+        <di:waypoint x="3982" y="909" />
+        <di:waypoint x="434" y="909" />
+        <di:waypoint x="434" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_AmbilCakupanPTW_tiket_tempat_wisata_di" bpmnElement="DIA_ST_AmbilCakupanPTW_tiket_tempat_wisata">
+        <di:waypoint x="4069" y="1264" />
+        <di:waypoint x="4069" y="864" />
+        <di:waypoint x="4336" y="864" />
+        <di:waypoint x="4336" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_SusunAnalitikPTW_tiket_tempat_wisata_di" bpmnElement="DIA_ST_SusunAnalitikPTW_tiket_tempat_wisata">
+        <di:waypoint x="4080" y="1274" />
+        <di:waypoint x="4096" y="1274" />
+        <di:waypoint x="4096" y="879" />
+        <di:waypoint x="4626" y="879" />
+        <di:waypoint x="4626" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekMilikStatus_tempat_wisata_di" bpmnElement="DIA_ST_CekMilikStatus_tempat_wisata">
+        <di:waypoint x="3491" y="1264" />
+        <di:waypoint x="3491" y="932" />
+        <di:waypoint x="2105" y="932" />
+        <di:waypoint x="2105" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_tempat_wisata_di" bpmnElement="DIA_ST_MuatTrxPTW_tempat_wisata">
+        <di:waypoint x="3480" y="1274" />
+        <di:waypoint x="3464" y="1274" />
+        <di:waypoint x="3464" y="947" />
+        <di:waypoint x="1864" y="947" />
+        <di:waypoint x="1864" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_tempat_wisata_di" bpmnElement="DIA_ST_MuatTrxGlobal_tempat_wisata">
+        <di:waypoint x="3480" y="1287" />
+        <di:waypoint x="3448" y="1287" />
+        <di:waypoint x="3448" y="962" />
+        <di:waypoint x="404" y="962" />
+        <di:waypoint x="404" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_AmbilCakupanPTW_tempat_wisata_di" bpmnElement="DIA_ST_AmbilCakupanPTW_tempat_wisata">
+        <di:waypoint x="3519" y="1264" />
+        <di:waypoint x="3519" y="932" />
+        <di:waypoint x="4212" y="932" />
+        <di:waypoint x="4212" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_SusunAnalitikPTW_tempat_wisata_di" bpmnElement="DIA_ST_SusunAnalitikPTW_tempat_wisata">
+        <di:waypoint x="3530" y="1274" />
+        <di:waypoint x="3546" y="1274" />
+        <di:waypoint x="3546" y="947" />
+        <di:waypoint x="4585" y="947" />
+        <di:waypoint x="4585" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_SetujuiTrxPTW_transaksi_di" bpmnElement="DOA_ST_SetujuiTrxPTW_transaksi">
+        <di:waypoint x="2600" y="696" />
+        <di:waypoint x="2600" y="985" />
+        <di:waypoint x="2831" y="985" />
+        <di:waypoint x="2831" y="1264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekMilikStatus_transaksi_di" bpmnElement="DIA_ST_CekMilikStatus_transaksi">
+        <di:waypoint x="2820" y="1274" />
+        <di:waypoint x="2804" y="1274" />
+        <di:waypoint x="2804" y="1000" />
+        <di:waypoint x="2055" y="1000" />
+        <di:waypoint x="2055" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_transaksi_di" bpmnElement="DIA_ST_MuatTrxPTW_transaksi">
+        <di:waypoint x="2820" y="1287" />
+        <di:waypoint x="2788" y="1287" />
+        <di:waypoint x="2788" y="1015" />
+        <di:waypoint x="1831" y="1015" />
+        <di:waypoint x="1831" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_transaksi_di" bpmnElement="DIA_ST_MuatTrxGlobal_transaksi">
+        <di:waypoint x="2820" y="1300" />
+        <di:waypoint x="2772" y="1300" />
+        <di:waypoint x="2772" y="1030" />
+        <di:waypoint x="374" y="1030" />
+        <di:waypoint x="374" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_TolakTrxPTW_transaksi_di" bpmnElement="DOA_ST_TolakTrxPTW_transaksi">
+        <di:waypoint x="3342" y="696" />
+        <di:waypoint x="3342" y="985" />
+        <di:waypoint x="2859" y="985" />
+        <di:waypoint x="2859" y="1264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_SusunAnalitikPTW_transaksi_di" bpmnElement="DIA_ST_SusunAnalitikPTW_transaksi">
+        <di:waypoint x="2870" y="1274" />
+        <di:waypoint x="2886" y="1274" />
+        <di:waypoint x="2886" y="1000" />
+        <di:waypoint x="4544" y="1000" />
+        <di:waypoint x="4544" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_pembayaran_di" bpmnElement="DIA_ST_MuatTrxPTW_pembayaran">
+        <di:waypoint x="2371" y="1264" />
+        <di:waypoint x="2371" y="1053" />
+        <di:waypoint x="1797" y="1053" />
+        <di:waypoint x="1797" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_pembayaran_di" bpmnElement="DIA_ST_MuatTrxGlobal_pembayaran">
+        <di:waypoint x="2360" y="1274" />
+        <di:waypoint x="2344" y="1274" />
+        <di:waypoint x="2344" y="1068" />
+        <di:waypoint x="344" y="1068" />
+        <di:waypoint x="344" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_SetujuiTrxPTW_pembayaran_di" bpmnElement="DOA_ST_SetujuiTrxPTW_pembayaran">
+        <di:waypoint x="2480" y="696" />
+        <di:waypoint x="2480" y="1053" />
+        <di:waypoint x="2399" y="1053" />
+        <di:waypoint x="2399" y="1264" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_ST_TolakTrxPTW_pembayaran_di" bpmnElement="DOA_ST_TolakTrxPTW_pembayaran">
+        <di:waypoint x="3276" y="696" />
+        <di:waypoint x="3276" y="1068" />
+        <di:waypoint x="2426" y="1068" />
+        <di:waypoint x="2426" y="1274" />
+        <di:waypoint x="2410" y="1274" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekMilikStatus_pemilik_tempat_wisata_di" bpmnElement="DIA_ST_CekMilikStatus_pemilik_tempat_wisata">
+        <di:waypoint x="2041" y="1264" />
+        <di:waypoint x="2041" y="1091" />
+        <di:waypoint x="2004" y="1091" />
+        <di:waypoint x="2004" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekProfilVerif_pemilik_tempat_wisata_di" bpmnElement="DIA_ST_CekProfilVerif_pemilik_tempat_wisata">
+        <di:waypoint x="2030" y="1274" />
+        <di:waypoint x="2014" y="1274" />
+        <di:waypoint x="2014" y="1106" />
+        <di:waypoint x="1492" y="1106" />
+        <di:waypoint x="1492" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_pemilik_tempat_wisata_di" bpmnElement="DIA_ST_MuatTrxGlobal_pemilik_tempat_wisata">
+        <di:waypoint x="2030" y="1287" />
+        <di:waypoint x="1998" y="1287" />
+        <di:waypoint x="1998" y="1121" />
+        <di:waypoint x="314" y="1121" />
+        <di:waypoint x="314" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekProfilAnalitik_pemilik_tempat_wisata_di" bpmnElement="DIA_ST_CekProfilAnalitik_pemilik_tempat_wisata">
+        <di:waypoint x="2069" y="1264" />
+        <di:waypoint x="2069" y="1091" />
+        <di:waypoint x="3946" y="1091" />
+        <di:waypoint x="3946" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_wisatawan_di" bpmnElement="DIA_ST_MuatTrxGlobal_wisatawan">
+        <di:waypoint x="1131" y="1264" />
+        <di:waypoint x="1131" y="1144" />
+        <di:waypoint x="254" y="1144" />
+        <di:waypoint x="254" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_wisatawan_di" bpmnElement="DIA_ST_MuatTrxPTW_wisatawan">
+        <di:waypoint x="1159" y="1264" />
+        <di:waypoint x="1159" y="1144" />
+        <di:waypoint x="1730" y="1144" />
+        <di:waypoint x="1730" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_SusunAnalitikPTW_wisatawan_di" bpmnElement="DIA_ST_SusunAnalitikPTW_wisatawan">
+        <di:waypoint x="1170" y="1274" />
+        <di:waypoint x="1186" y="1274" />
+        <di:waypoint x="1186" y="1159" />
+        <di:waypoint x="4462" y="1159" />
+        <di:waypoint x="4462" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekProfilVerif_users_di" bpmnElement="DIA_ST_CekProfilVerif_users">
+        <di:waypoint x="1611" y="1264" />
+        <di:waypoint x="1611" y="1182" />
+        <di:waypoint x="1372" y="1182" />
+        <di:waypoint x="1372" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxGlobal_users_di" bpmnElement="DIA_ST_MuatTrxGlobal_users">
+        <di:waypoint x="1600" y="1274" />
+        <di:waypoint x="1584" y="1274" />
+        <di:waypoint x="1584" y="1197" />
+        <di:waypoint x="284" y="1197" />
+        <di:waypoint x="284" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_MuatTrxPTW_users_di" bpmnElement="DIA_ST_MuatTrxPTW_users">
+        <di:waypoint x="1639" y="1264" />
+        <di:waypoint x="1639" y="1182" />
+        <di:waypoint x="1764" y="1182" />
+        <di:waypoint x="1764" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_CekProfilAnalitik_users_di" bpmnElement="DIA_ST_CekProfilAnalitik_users">
+        <di:waypoint x="1650" y="1274" />
+        <di:waypoint x="1666" y="1274" />
+        <di:waypoint x="1666" y="1197" />
+        <di:waypoint x="3814" y="1197" />
+        <di:waypoint x="3814" y="696" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_ST_SusunAnalitikPTW_users_di" bpmnElement="DIA_ST_SusunAnalitikPTW_users">
+        <di:waypoint x="1650" y="1287" />
+        <di:waypoint x="1682" y="1287" />
+        <di:waypoint x="1682" y="1212" />
+        <di:waypoint x="4503" y="1212" />
+        <di:waypoint x="4503" y="696" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

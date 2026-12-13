@@ -13,9 +13,13 @@ class TiketTempatWisata extends Model {
     protected $fillable = [
         'tempat_wisata_id',
         'nama_tiket',
+        'kategori',
         'harga',
+        'harga_weekend',
         'jumlah',
         'deskripsi',
+        'is_active',
+        'status_aktif',
         'foto_tiket'
     ];
 

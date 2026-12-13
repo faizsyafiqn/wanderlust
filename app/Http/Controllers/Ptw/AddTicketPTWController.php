@@ -27,7 +27,7 @@ class AddTicketPTWController extends Controller {
             'harga' => 'required|numeric',
             'jumlah' => 'required|numeric',
             'deskripsi' => 'required',
-            'foto_tiket' => 'required|image|max:2048',
+            'foto_tiket' => 'required|image|max:10240',
         ]);
 
         $path = null;
