@@ -2,22 +2,31 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\User;
 use App\Models\Wisatawan;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class WisatawanFactory extends Factory {
+class WisatawanFactory extends Factory
+{
     protected $model = Wisatawan::class;
-    public function definition(): array {
+
+    public function definition(): array
+    {
+        $jenisKelamin = ['L', 'P'];
+        $statusAkun = ['aktif', 'nonaktif'];
+        $kotaAsal = ['Bandung', 'Jakarta', 'Surabaya', 'Yogyakarta', 'Semarang'];
+        $preferensi = ['Pantai', 'Gunung', 'Kuliner', 'Edukasi', 'Sejarah'];
+        $alamats = ['Jl. Melati No. 8', 'Jl. Kenanga No. 15', 'Jl. Sudirman No. 27'];
+
         return [
             'id_user' => User::factory()->state(['peran' => 'wisatawan']),
-            'tanggal_lahir' => $this->faker->date(),
-            'jenis_kelamin' => $this->faker->randomElement(['L', 'P']),
-            'alamat' => $this->faker->address(),
-            'usia' => $this->faker->numberBetween(15, 65),
-            'status_akun' => $this->faker->randomElement(['aktif', 'nonaktif']),
-            'kota_asal' => $this->faker->city(),
-            'preferensi_wisata' => $this->faker->randomElement(['Pantai', 'Gunung', 'Kuliner', 'Edukasi', 'Sejarah']),
+            'tanggal_lahir' => now()->subYears(random_int(18, 45))->format('Y-m-d'),
+            'jenis_kelamin' => $jenisKelamin[array_rand($jenisKelamin)],
+            'alamat' => $alamats[array_rand($alamats)],
+            'usia' => random_int(15, 65),
+            'status_akun' => $statusAkun[array_rand($statusAkun)],
+            'kota_asal' => $kotaAsal[array_rand($kotaAsal)],
+            'preferensi_wisata' => $preferensi[array_rand($preferensi)],
         ];
     }
 }

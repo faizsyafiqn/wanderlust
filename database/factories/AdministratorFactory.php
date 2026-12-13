@@ -2,14 +2,18 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class AdministratorFactory extends Factory {
-    public function definition(): array {
+class AdministratorFactory extends Factory
+{
+    public function definition(): array
+    {
+        $jabatans = ['Admin Sistem', 'Admin Konten', 'Supervisor'];
+
         return [
             'id_user' => User::factory()->state(['peran' => 'administrator']),
-            'jabatan' => $this->faker->randomElement(['Admin Sistem', 'Admin Konten', 'Supervisor']),
+            'jabatan' => $jabatans[array_rand($jabatans)],
         ];
     }
 }

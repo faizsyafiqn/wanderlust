@@ -2,24 +2,34 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Wisatawan;
 use App\Models\TiketTempatWisata;
+use App\Models\Wisatawan;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
-class TransaksiFactory extends Factory {
-    public function definition(): array {
+class TransaksiFactory extends Factory
+{
+    public function definition(): array
+    {
+        $statusTransaksi = ['pending', 'berhasil', 'gagal'];
+        $catatan = ['Pemesanan tiket wisata', 'Booking akhir pekan', null];
+
         return [
             'wisatawan_id' => Wisatawan::factory(),
             'tiket_id' => TiketTempatWisata::factory(),
-            'jumlah_tiket' => $this->faker->numberBetween(1, 5),
-            'status_transaksi' => $this->faker->randomElement(['pending', 'berhasil', 'gagal']),
-            'tanggal_transaksi' => now()->subDays(rand(0, 30)),
+            'jumlah_tiket' => random_int(1, 5),
+            'status_transaksi' => $statusTransaksi[array_rand($statusTransaksi)],
+            'tanggal_transaksi' => now()->subDays(random_int(0, 30)),
             'total_harga' => function (array $attr) {
-                return $attr['jumlah_tiket'] * TiketTempatWisata::find($attr['tiket_id'])->harga;
+                $tiket = isset($attr['tiket_id']) && is_numeric($attr['tiket_id'])
+                    ? TiketTempatWisata::find($attr['tiket_id'])
+                    : null;
+                $hargaSatuan = $tiket ? (int) $tiket->harga : 50000;
+
+                return (int) ($attr['jumlah_tiket'] ?? 1) * $hargaSatuan;
             },
             'kode_transaksi' => strtoupper(Str::random(10)),
-            'catatan_transaksi' => $this->faker->optional()->sentence(),
+            'catatan_transaksi' => $catatan[array_rand($catatan)],
         ];
     }
 }
