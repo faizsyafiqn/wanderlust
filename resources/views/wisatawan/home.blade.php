@@ -220,12 +220,12 @@
     </nav>
 
     <!-- HERO SECTION -->
-    <div class="relative overflow-hidden min-h-[350px] md:min-h-[450px] w-full flex flex-col items-center justify-center text-center text-white px-4 py-16">
-        <!-- Background Image (Hard Fix) -->
-        <img src="{{ asset('images/Images/Bromo.jpg') }}" class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" alt="Gunung Bromo">
-        
-        <!-- Dark overlay -->
-        <div class="absolute inset-0 bg-black/35 pointer-events-none z-[1]"></div>
+<div class="relative overflow-hidden min-h-[350px] md:min-h-[450px] w-full flex flex-col items-center justify-center text-center text-white px-4 py-16">
+    <!-- Background Image -->
+    <img src="{{ asset('images/Images/gunung_bromo.jpg') }}" class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" alt="Gunung Bromo">
+
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/35 pointer-events-none z-[1]"></div>
 
         <!-- Hero Text -->
         <div class="relative z-10 max-w-4xl mx-auto">
