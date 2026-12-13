@@ -50,10 +50,7 @@ Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])->name
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
 
-Route::post('/logout', function () {
-    auth()->logout();
-    return redirect('/');
-})->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // --- 3. ROLE PEMILIK (PTW) ---
 Route::middleware(['auth', 'cekRole:pemilik'])->group(function () {
@@ -187,17 +184,23 @@ Route::get('/fix-data', function() {
 
 Route::get('/buat-profil-ptw', function() {
     $user = Auth::user();
-    if (!$user) return "Silakan login dulu.";
-    
-    // Menggunakan 'id_user'
+    if (!$user) {
+        return redirect()->route('login')->with('warning', 'Silakan login terlebih dahulu.');
+    }
+
     $exists = \App\Models\PemilikTempatWisata::where('id_user', $user->id_user)->first();
-    
+
     if (!$exists) {
         \App\Models\PemilikTempatWisata::create([
             'id_user' => $user->id_user,
-            'nama_organisasi' => 'Organisasi ' . $user->nama,
+            'nama_organisasi' => '-',
+            'alamat_bisnis' => '-',
+            'status_akun' => 'pending',
         ]);
-        return "Profil Berhasil Dibuat untuk " . $user->nama . ". Sekarang buka Dashboard kembali.";
+
+        return redirect()->route('ptw.profil.index')
+            ->with('success', 'Profil mitra berhasil dibuat. Silakan lengkapi data instansi Anda.');
     }
-    return "Profil sudah ada, silakan buka Dashboard.";
+
+    return redirect()->route('dashboard.ptw');
 });

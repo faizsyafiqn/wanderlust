@@ -98,12 +98,15 @@ class PtwProfileController extends Controller
 
         $user = Auth::user();
         $ptw  = $user->pemilikTempatWisata;
+        $wasRejected = false;
 
         if (!$ptw) {
             $ptw = new PemilikTempatWisata([
                 'id_user'     => $user->id_user,
                 'status_akun' => 'pending',
             ]);
+        } else {
+            $wasRejected = $ptw->isRejected();
         }
 
         // ── User-table fields ─────────────────────────────────────────────
@@ -152,10 +155,19 @@ class PtwProfileController extends Controller
             }
         }
 
+        if ($wasRejected) {
+            $ptw->status_akun = 'pending';
+            $ptw->alasan_penolakan = null;
+        }
+
         $ptw->save();
 
+        $successMessage = $wasRejected
+            ? 'Profil dan data instansi berhasil diperbarui! Pengajuan verifikasi ulang Anda telah dikirim ke admin.'
+            : 'Profil dan data instansi berhasil diperbarui!';
+
         return redirect()->route('ptw.profil.index')
-            ->with('success', 'Profil dan data instansi berhasil diperbarui!');
+            ->with('success', $successMessage);
     }
 
     /**
@@ -217,32 +229,7 @@ class PtwProfileController extends Controller
      */
     private function resolveStatusInfo(?string $rawStatus): array
     {
-        $status = strtolower(trim((string) ($rawStatus ?? 'pending')));
-
-        if (in_array($status, ['disetujui', 'approved', 'verified'], true)) {
-            return [
-                'key'   => 'disetujui',
-                'label' => 'Disetujui',
-                'class' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                'icon'  => 'fa-check-circle text-emerald-600',
-            ];
-        }
-
-        if (in_array($status, ['ditolak', 'rejected'], true)) {
-            return [
-                'key'   => 'ditolak',
-                'label' => 'Ditolak',
-                'class' => 'bg-rose-50 text-rose-700 border-rose-200',
-                'icon'  => 'fa-times-circle text-rose-600',
-            ];
-        }
-
-        return [
-            'key'   => 'pending',
-            'label' => 'Menunggu Verifikasi',
-            'class' => 'bg-amber-50 text-amber-700 border-amber-200',
-            'icon'  => 'fa-clock text-amber-600',
-        ];
+        return PemilikTempatWisata::statusMeta($rawStatus);
     }
 
     /**

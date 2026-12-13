@@ -64,13 +64,25 @@
             </div>
 
             @if (session('status') || session('success'))
-                <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
+                <div role="alert" class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium">
                     {{ session('status') ?? session('success') }}
                 </div>
             @endif
 
+            @if (session('warning'))
+                <div role="alert" class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium">
+                    {{ session('warning') }}
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div role="alert" class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             @if ($errors->any())
-                <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
+                <div role="alert" class="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm font-medium">
                     {{ $errors->first('email') ?: $errors->first() }}
                 </div>
             @endif
@@ -81,7 +93,7 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
                     <div class="relative">
-                        <input type="text" name="email" required value="{{ old('email') }}"
+                        <input type="email" name="email" autocomplete="email" required value="{{ old('email') }}"
                             class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:ring-2 focus:ring-brand/30 transition-all text-gray-900 placeholder-gray-400 font-medium" 
                             placeholder="Enter your email">
                     </div>
@@ -93,7 +105,7 @@
                         <a href="{{ route('password.request') }}" class="text-sm text-brand hover:text-brandHover font-bold transition-colors">Forgot password?</a>
                     </div>
                     <div class="relative">
-                        <input type="password" id="password" name="password" required 
+                        <input type="password" id="password" name="password" autocomplete="current-password" required 
                             class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:ring-2 focus:ring-brand/30 transition-all text-gray-900 placeholder-gray-400 pr-12 font-medium" 
                             placeholder="Enter your password">
                         <button type="button" onclick="togglePassword('password')" class="absolute inset-y-0 right-0 px-4 flex items-center text-gray-400 hover:text-brand transition-colors focus:outline-none">

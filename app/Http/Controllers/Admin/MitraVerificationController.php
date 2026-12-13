@@ -15,10 +15,14 @@ class MitraVerificationController extends Controller
     public function index(Request $request)
     {
         $query = PemilikTempatWisata::with('user')->orderByRaw("
-            CASE status_akun
+            CASE LOWER(status_akun)
                 WHEN 'pending' THEN 0
                 WHEN 'ditolak' THEN 1
+                WHEN 'rejected' THEN 1
                 WHEN 'disetujui' THEN 2
+                WHEN 'approved' THEN 2
+                WHEN 'verified' THEN 2
+                WHEN 'aktif' THEN 2
                 ELSE 3
             END
         ")->orderBy('created_at', 'desc');
@@ -38,10 +42,10 @@ class MitraVerificationController extends Controller
                 $q->orWhere('nama_organisasi', 'LIKE', "%{$search}%")
                     ->orWhere('jabatan', 'LIKE', "%{$search}%");
 
-                if (in_array($searchLower, ['disetujui', 'approved', 'setuju'])) {
-                    $q->orWhere('status_akun', 'disetujui');
+                if (in_array($searchLower, ['disetujui', 'approved', 'setuju', 'verified', 'aktif'])) {
+                    $q->orWhereIn('status_akun', ['disetujui', 'approved', 'verified', 'aktif']);
                 } elseif (in_array($searchLower, ['ditolak', 'rejected', 'tolak'])) {
-                    $q->orWhere('status_akun', 'ditolak');
+                    $q->orWhereIn('status_akun', ['ditolak', 'rejected']);
                 } elseif (in_array($searchLower, ['pending', 'menunggu'])) {
                     $q->orWhere('status_akun', 'pending');
                 }
@@ -73,7 +77,7 @@ class MitraVerificationController extends Controller
         $mitra->update([
             'status_akun'      => 'disetujui',
             'alasan_penolakan' => null,
-            'verified_by'      => Auth::user()->id_user,
+            'verified_by'      => Auth::user()?->id_user,
             'verified_at'      => now(),
         ]);
 
@@ -97,7 +101,7 @@ class MitraVerificationController extends Controller
         $mitra->update([
             'status_akun'      => 'ditolak',
             'alasan_penolakan' => $request->alasan_penolakan,
-            'verified_by'      => Auth::user()->id_user,
+            'verified_by'      => Auth::user()?->id_user,
             'verified_at'      => now(),
         ]);
 

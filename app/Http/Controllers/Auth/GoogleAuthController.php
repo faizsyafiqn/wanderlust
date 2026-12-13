@@ -23,9 +23,11 @@ class GoogleAuthController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
             
-            // Find existing user by google_id or email
+            $googleEmail = strtolower(trim((string) $googleUser->getEmail()));
+
+            // Find existing user by google_id or email (case-insensitive)
             $user = User::where('google_id', $googleUser->getId())
-                        ->orWhere('email', $googleUser->getEmail())
+                        ->orWhereRaw('LOWER(email) = ?', [$googleEmail])
                         ->first();
 
             if ($user) {
@@ -41,7 +43,7 @@ class GoogleAuthController extends Controller
                 
                 $user = User::create([
                     'name' => $googleUser->getName() ?? $googleUser->getNickname() ?? 'Google User',
-                    'email' => $googleUser->getEmail(),
+                    'email' => $googleEmail,
                     'google_id' => $googleUser->getId(),
                     'password' => Hash::make(Str::random(24)),
                     'role' => 'wisatawan',
@@ -58,8 +60,8 @@ class GoogleAuthController extends Controller
             Auth::login($user);
             session()->regenerate();
 
-            if ($user->status === 'suspended') {
-                $reason = $user->alasan_pemblokiran ?? 'Melanggar aturan penggunaan aplikasi.';
+            if (strtolower(trim((string) ($user->status ?? 'aktif'))) === 'suspended') {
+                $reason = $user->alasan_pemblokiran ?: 'Melanggar aturan penggunaan aplikasi.';
                 Auth::logout();
                 session()->invalidate();
                 session()->regenerateToken();
@@ -70,11 +72,12 @@ class GoogleAuthController extends Controller
             }
 
             // Redirect based on role
-            $role = strtolower($user->role);
+            $role = strtolower(trim((string) $user->role));
             switch ($role) {
                 case 'admin':
                     return redirect()->route('dashboard.admin');
                 case 'pemilik':
+                case 'ptw':
                     return redirect()->route('dashboard.ptw');
                 case 'wisatawan':
                 default:

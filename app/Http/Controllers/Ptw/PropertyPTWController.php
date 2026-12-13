@@ -21,7 +21,8 @@ class PropertyPTWController extends Controller
         $ptw = PemilikTempatWisata::where('id_user', $user->id_user)->first();
 
         if (!$ptw) {
-            return redirect()->route('dashboard.ptw')->with('error', 'Profil pemilik tidak ditemukan.');
+            return redirect()->route('ptw.profil.index')
+                ->with('warning', 'Lengkapi profil organisasi/instansi Anda terlebih dahulu untuk mengelola destinasi wisata.');
         }
 
         $properties = TempatWisata::where('pemilik_id', $ptw->id)->get();
@@ -37,8 +38,12 @@ class PropertyPTWController extends Controller
         $user = Auth::user();
         $ptw = PemilikTempatWisata::where('id_user', $user->id_user)->first();
 
-        if (!$ptw) {
-            return redirect()->route('dashboard.ptw')->with('error', 'Profil pemilik tidak ditemukan.');
+        if (!$ptw || !$ptw->isApproved()) {
+            $message = $ptw && $ptw->isRejected()
+                ? 'Verifikasi mitra Anda ditolak. Silakan lengkapi data organisasi di Profil & Keamanan untuk mengajukan verifikasi ulang sebelum menambah destinasi.'
+                : 'Akun mitra Anda belum disetujui admin. Lengkapi profil mitra dan tunggu persetujuan sebelum menambah destinasi baru.';
+
+            return redirect()->route('ptw.profil.index')->with('warning', $message);
         }
 
         $categories = ['Alam', 'Budaya', 'Buatan', 'Kuliner', 'Edukasi'];
@@ -54,8 +59,12 @@ class PropertyPTWController extends Controller
         $user = Auth::user();
         $ptw = PemilikTempatWisata::where('id_user', $user->id_user)->first();
 
-        if (!$ptw) {
-            return back()->withErrors(['error' => 'Profil pemilik tidak ditemukan.']);
+        if (!$ptw || !$ptw->isApproved()) {
+            $message = $ptw && $ptw->isRejected()
+                ? 'Verifikasi mitra Anda ditolak. Silakan lengkapi data organisasi di Profil & Keamanan untuk mengajukan verifikasi ulang sebelum mempublikasikan destinasi.'
+                : 'Akun mitra Anda belum disetujui admin. Publikasi destinasi baru hanya tersedia setelah verifikasi mitra disetujui.';
+
+            return redirect()->route('ptw.profil.index')->with('warning', $message);
         }
 
         $request->validate([

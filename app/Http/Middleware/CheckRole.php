@@ -16,8 +16,18 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, string $peran): Response
     {
+        if (!Auth::check()) {
+            abort(403, 'Akses ditolak. Anda bukan ' . $peran . '.');
+        }
 
-        if (!Auth::check() || $request->user()->role !== $peran) {
+        $userRole = strtolower(trim((string) ($request->user()?->role ?? '')));
+        $expectedRole = strtolower(trim($peran));
+
+        $matches = $expectedRole === 'pemilik'
+            ? in_array($userRole, ['pemilik', 'ptw'], true)
+            : $userRole === $expectedRole;
+
+        if (!$matches) {
             abort(403, 'Akses ditolak. Anda bukan ' . $peran . '.');
         }
 

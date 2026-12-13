@@ -17,6 +17,10 @@
 </style>
 @endpush
 
+@php
+    $normalizedStatus = \App\Models\PemilikTempatWisata::normalizeStatus($mitra->status_akun);
+@endphp
+
 <div x-data="{ showRejectModal: false, showDocModal: false, docSrc: '', docTitle: '' }">
 
     {{-- Page Header (Flat) --}}
@@ -28,11 +32,11 @@
         <div>
             <div class="flex items-center gap-3">
                 <h1 class="text-2xl font-black text-gray-800 tracking-tight">Detail Audit & Keputusan</h1>
-                @if(strtolower($mitra->status_akun) === 'pending')
+                @if($normalizedStatus === 'pending')
                     <span class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Pending
                     </span>
-                @elseif(strtolower($mitra->status_akun) === 'approved')
+                @elseif($normalizedStatus === 'disetujui')
                     <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Approved
                     </span>
@@ -199,7 +203,7 @@
                     </h2>
                 </div>
                 <div class="p-6">
-                    @if(strtolower($mitra->status_akun) === 'pending')
+                    @if($normalizedStatus === 'pending')
                         <p class="text-xs text-gray-500 font-medium mb-6 leading-relaxed">Pastikan Anda sudah memeriksa semua data profil dan dokumen legalitas sebelum mengambil keputusan.</p>
 
                         <div class="grid grid-cols-2 gap-3">
@@ -219,11 +223,12 @@
                             </button>
                         </div>
                     @else
-                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ strtolower($mitra->status_akun) === 'approved' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-rose-50 text-rose-600 border border-rose-100' }} mb-3">
-                                <i class="fas {{ strtolower($mitra->status_akun) === 'approved' ? 'fa-check-circle' : 'fa-times-circle' }} text-2xl"></i>
+                        <div class="text-center py-4">
+                            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full {{ $normalizedStatus === 'disetujui' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-rose-50 text-rose-600 border border-rose-100' }} mb-3">
+                                <i class="fas {{ $normalizedStatus === 'disetujui' ? 'fa-check-circle' : 'fa-times-circle' }} text-2xl"></i>
                             </div>
                             <h3 class="text-sm font-black text-gray-800 mb-1">Keputusan Selesai</h3>
-                            <p class="text-xs text-gray-500 font-medium">Mitra ini telah <strong class="{{ strtolower($mitra->status_akun) === 'approved' ? 'text-emerald-600' : 'text-rose-600' }}">{{ strtolower($mitra->status_akun) === 'approved' ? 'disetujui' : 'ditolak' }}</strong>.</p>
+                            <p class="text-xs text-gray-500 font-medium">Mitra ini telah <strong class="{{ $normalizedStatus === 'disetujui' ? 'text-emerald-600' : 'text-rose-600' }}">{{ $normalizedStatus === 'disetujui' ? 'disetujui' : 'ditolak' }}</strong>.</p>
                         </div>
                     @endif
                 </div>
@@ -292,7 +297,7 @@
                         @endif
                     </p>
                 </div>
-                @if(strtolower($mitra->status_akun) === 'rejected' && $mitra->alasan_penolakan)
+                @if($normalizedStatus === 'ditolak' && $mitra->alasan_penolakan)
                     <div class="md:col-span-2 mt-2 pt-4 border-t border-gray-200">
                         <p class="text-[9px] font-black text-gray-400 uppercase tracking-wider mb-2">Alasan Penolakan Resmi</p>
                         <div class="bg-rose-50 border border-rose-100 rounded-lg p-4 text-xs font-semibold text-rose-700 leading-relaxed">

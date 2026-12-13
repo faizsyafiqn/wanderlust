@@ -20,6 +20,13 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
+        $normalizedEmail = strtolower(trim((string) $request->input('email', '')));
+        $normalizedRole = strtolower(trim((string) $request->input('role', '')));
+        $request->merge([
+            'email' => $normalizedEmail,
+            'role' => $normalizedRole,
+        ]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
@@ -31,17 +38,17 @@ class RegisterController extends Controller
             DB::beginTransaction();
 
             $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
+                'name' => trim((string) $request->name),
+                'email' => $normalizedEmail,
                 'password' => Hash::make($request->password),
-                'role' => $request->role,
+                'role' => $normalizedRole,
             ]);
 
-            if ($request->role === 'wisatawan') {
+            if ($normalizedRole === 'wisatawan') {
                 Wisatawan::create([
                     'id_user' => $user->id_user,
                 ]);
-            } else if ($request->role === 'pemilik') {
+            } else if ($normalizedRole === 'pemilik') {
                 PemilikTempatWisata::create([
                     'id_user' => $user->id_user,
                     'status_akun' => 'pending', // Default status based on migration
@@ -54,7 +61,7 @@ class RegisterController extends Controller
 
             Auth::login($user);
 
-            if ($user->role === 'wisatawan') {
+            if ($normalizedRole === 'wisatawan') {
                 return redirect()->route('home');
             }
 

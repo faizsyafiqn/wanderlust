@@ -134,8 +134,16 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 text-sm font-medium text-gray-700" id="mitraTableBody">
                     @forelse($mitras as $mitra)
+                    @php
+                        $normalizedStatus = \App\Models\PemilikTempatWisata::normalizeStatus($mitra->status_akun);
+                        $filterStatus = match ($normalizedStatus) {
+                            'disetujui' => 'approved',
+                            'ditolak'   => 'rejected',
+                            default     => 'pending',
+                        };
+                    @endphp
                     <tr class="mitra-row hover:bg-gray-50/50 transition-colors"
-                        data-status="{{ strtolower($mitra->status_akun) }}"
+                        data-status="{{ $filterStatus }}"
                         data-search="{{ strtolower(($mitra->user->name ?? '') . ' ' . ($mitra->user->email ?? '') . ' ' . ($mitra->nama_organisasi ?? '')) }}">
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
@@ -157,12 +165,12 @@
                             <p class="text-[10px] text-gray-400">{{ $mitra->created_at ? $mitra->created_at->format('H:i') . ' WIB' : '' }}</p>
                         </td>
                         <td class="px-6 py-4">
-                            @if(strtolower($mitra->status_akun) === 'pending')
+                            @if($filterStatus === 'pending')
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200">
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                                     Pending
                                 </span>
-                            @elseif(strtolower($mitra->status_akun) === 'approved')
+                            @elseif($filterStatus === 'approved')
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     Approved
@@ -185,7 +193,7 @@
                                     '{{ addslashes($mitra->user->email ?? 'N/A') }}',
                                     '{{ addslashes($mitra->nama_organisasi ?? '-') }}',
                                     '{{ addslashes($mitra->jabatan ?? 'Tidak ada jabatan') }}',
-                                    '{{ strtolower($mitra->status_akun) }}',
+                                    '{{ $filterStatus }}',
                                     '{{ route('admin.mitra.verification.show', $mitra->id_user) }}'
                                 )"
                                 class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#076F82] hover:bg-[#065A6A] text-white rounded-xl transition duration-150 text-xs font-bold uppercase tracking-wider cursor-pointer border border-transparent">

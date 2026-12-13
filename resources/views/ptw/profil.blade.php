@@ -23,14 +23,41 @@
         </div>
     </div>
 
-    {{-- Rejection Note (if status is Ditolak) --}}
-    @if($statusInfo['key'] === 'ditolak' && $alasanPenolakan !== '')
-        <div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 flex items-start gap-3">
+    {{-- Verification Status Guidance Banner --}}
+    @if($statusInfo['key'] === 'ditolak')
+        <div role="alert" class="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 flex items-start gap-3">
             <i class="fas fa-circle-info text-rose-600 mt-0.5 flex-shrink-0"></i>
-            <div class="text-sm">
-                <p class="font-semibold">Catatan Penolakan Verifikasi</p>
-                <p class="mt-0.5 text-rose-700">{{ $alasanPenolakan }}</p>
+            <div class="text-sm space-y-1">
+                <p class="font-semibold">Verifikasi Mitra Ditolak</p>
+                @if($alasanPenolakan !== '')
+                    <p class="text-rose-700"><span class="font-medium">Catatan penolakan:</span> {{ $alasanPenolakan }}</p>
+                @endif
+                <p class="text-rose-700">Lengkapi data organisasi/instansi dan alamat bisnis Anda di formulir di bawah lalu simpan untuk mengajukan verifikasi ulang ke admin.</p>
             </div>
+        </div>
+    @elseif($statusInfo['key'] === 'pending')
+        <div role="alert" class="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 flex items-start gap-3">
+            <i class="fas fa-clock text-amber-600 mt-0.5 flex-shrink-0"></i>
+            <div class="text-sm space-y-1">
+                <p class="font-semibold">Menunggu Verifikasi Admin</p>
+                <p class="text-amber-700">Pastikan nama tempat wisata/instansi dan alamat lokasi fisik terisi lengkap agar proses verifikasi berjalan lancar.</p>
+            </div>
+        </div>
+    @endif
+
+    {{-- Flash Warning Notification --}}
+    @if(session('warning'))
+        <div role="alert" class="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-5 py-4 flex items-start justify-between gap-3 shadow-sm">
+            <div class="flex items-start gap-3">
+                <i class="fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5 flex-shrink-0"></i>
+                <div class="text-sm">
+                    <p class="font-semibold">Perhatian</p>
+                    <p class="mt-0.5">{{ session('warning') }}</p>
+                </div>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" aria-label="Tutup notifikasi" class="text-amber-600 hover:text-amber-800 transition-colors p-1">
+                <i class="fas fa-times"></i>
+            </button>
         </div>
     @endif
 

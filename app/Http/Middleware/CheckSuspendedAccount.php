@@ -16,8 +16,8 @@ class CheckSuspendedAccount
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->status === 'suspended') {
-            $reason = Auth::user()->alasan_pemblokiran ?? 'Melanggar aturan penggunaan aplikasi.';
+        if (Auth::check() && strtolower(trim((string) (Auth::user()->status ?? 'aktif'))) === 'suspended') {
+            $reason = Auth::user()->alasan_pemblokiran ?: 'Melanggar aturan penggunaan aplikasi.';
             Auth::logout();
             
             $request->session()->invalidate();

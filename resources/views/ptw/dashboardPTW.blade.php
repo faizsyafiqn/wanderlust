@@ -114,6 +114,27 @@
 
             <!-- Main content container -->
             <main class="p-8 space-y-6">
+                @if(session('success'))
+                    <div role="alert" class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-5 py-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+                        <i class="fas fa-check-circle text-emerald-600 text-base"></i>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
+
+                @if(session('warning'))
+                    <div role="alert" class="bg-amber-50 border border-amber-200 text-amber-800 px-5 py-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+                        <i class="fas fa-exclamation-triangle text-amber-600 text-base"></i>
+                        <span>{{ session('warning') }}</span>
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div role="alert" class="bg-rose-50 border border-rose-200 text-rose-800 px-5 py-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+                        <i class="fas fa-exclamation-circle text-rose-600 text-base"></i>
+                        <span>{{ session('error') }}</span>
+                    </div>
+                @endif
+
                 <!-- Welcome block -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-6">
                     <div>
@@ -121,9 +142,53 @@
                         <p class="text-gray-500 font-medium mt-1">Selamat datang kembali, <span class="text-brand font-bold">{{ $user->name }}</span>. Berikut apa yang terjadi hari ini.</p>
                     </div>
                     <div>
-                        <span class="inline-block px-3 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-xs font-medium">Status Operasional: Buka / Aktif</span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 border rounded-full text-xs font-semibold {{ $statusInfo['class'] }}">
+                            <i class="fas {{ $statusInfo['icon'] }}"></i>
+                            <span>Status Mitra: {{ $statusInfo['label'] }}</span>
+                        </span>
                     </div>
                 </div>
+
+                @if($statusInfo['key'] === 'ditolak')
+                    <div role="alert" class="bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-times-circle text-rose-600 text-xl mt-0.5 flex-shrink-0"></i>
+                            <div class="text-sm space-y-1">
+                                <p class="font-bold">Verifikasi Mitra Ditolak</p>
+                                @if($alasanPenolakan !== '')
+                                    <p class="text-rose-800"><span class="font-semibold">Alasan:</span> {{ $alasanPenolakan }}</p>
+                                @endif
+                                <p class="text-rose-700">
+                                    Anda tetap dapat mengakses Dashboard dan Profil &amp; Keamanan. Silakan lengkapi nama organisasi dan alamat bisnis Anda di halaman Profil &amp; Keamanan untuk mengajukan verifikasi ulang sebelum mempublikasikan destinasi wisata baru.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="{{ route('ptw.profil.index') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold whitespace-nowrap transition-colors">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Lengkapi Profil &amp; Ajukan Ulang</span>
+                        </a>
+                    </div>
+                @elseif($statusInfo['key'] === 'pending')
+                    <div role="alert" class="bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-clock text-amber-600 text-xl mt-0.5 flex-shrink-0"></i>
+                            <div class="text-sm space-y-1">
+                                <p class="font-bold">Akun Mitra Menunggu Verifikasi</p>
+                                <p class="text-amber-800">
+                                    @if($isProfileIncomplete)
+                                        Data organisasi/instansi Anda belum lengkap. Lengkapi nama tempat wisata dan alamat bisnis agar admin dapat memverifikasi akun mitra Anda.
+                                    @else
+                                        Pengajuan mitra Anda sedang ditinjau oleh admin. Fitur publikasi destinasi baru akan aktif setelah verifikasi disetujui.
+                                    @endif
+                                </p>
+                            </div>
+                        </div>
+                        <a href="{{ route('ptw.profil.index') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold whitespace-nowrap transition-colors">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Lengkapi Profil Mitra</span>
+                        </a>
+                    </div>
+                @endif
 
                 <!-- Stats Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
