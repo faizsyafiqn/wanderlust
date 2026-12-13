@@ -72,15 +72,38 @@
 <body class="bg-gray-50 text-gray-800 antialiased font-sans">
 
     @php
-        $getPlaceholderImage = function($item) {
-            if ($item->foto_utama && !str_contains($item->foto_utama, 'placehold.co')) {
-                if (str_starts_with($item->foto_utama, 'http')) {
-                    return $item->foto_utama;
+        $resolvePublicImage = function (?string $rawPath, string $defaultFolder = 'images/attractions') {
+            if (!empty($rawPath) && !str_contains($rawPath, 'placehold.co')) {
+                if (str_starts_with($rawPath, 'http://') || str_starts_with($rawPath, 'https://')) {
+                    return $rawPath;
                 }
-                return asset('storage/' . $item->foto_utama);
+
+                $clean = ltrim($rawPath, '/');
+                $withoutStorage = preg_replace('#^storage/#', '', $clean);
+                $candidates = [
+                    $clean,
+                    $withoutStorage,
+                    $defaultFolder . '/' . basename($withoutStorage),
+                ];
+
+                foreach (array_unique(array_filter($candidates)) as $candidate) {
+                    if (file_exists(public_path($candidate))) {
+                        return asset($candidate);
+                    }
+                }
             }
+
+            return null;
+        };
+
+        $getPlaceholderImage = function($item) use ($resolvePublicImage) {
+            $resolved = $resolvePublicImage($item->foto_utama ?? null, 'images/attractions');
+            if ($resolved) {
+                return $resolved;
+            }
+
             // Fallbacks based on name
-            $name = strtolower($item->nama_tempat);
+            $name = strtolower($item->nama_tempat ?? '');
             if (str_contains($name, 'bromo')) {
                 return 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c26e?auto=format&fit=crop&w=600&q=80';
             }
@@ -111,10 +134,10 @@
             if (str_contains($name, 'pantai') || str_contains($name, 'laut') || str_contains($name, 'beach')) {
                 return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
             }
-            if ($item->kategori == 'Alam') {
+            if (($item->kategori ?? '') == 'Alam') {
                 return 'https://images.unsplash.com/photo-1472214222541-d510753a8707?auto=format&fit=crop&w=600&q=80';
             }
-            if ($item->kategori == 'Budaya') {
+            if (($item->kategori ?? '') == 'Budaya') {
                 return 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80';
             }
             return 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=600&q=80';
@@ -162,11 +185,12 @@
                         <div x-data="{ open: false }" @click.away="open = false" class="relative">
                             <button @click="open = !open" class="flex items-center gap-2 focus:outline-none group">
                                 <div class="w-8 h-8 rounded-full border border-white/50 overflow-hidden bg-gray-100 transition group-hover:scale-105">
-                                    @if(Auth::user()->foto_profil)
-                                        <img src="{{ asset('storage/' . Auth::user()->foto_profil) }}" alt="Profile" class="w-full h-full object-cover">
-                                    @else
-                                        <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}&background=076F82&color=fff" alt="Profile" class="w-full h-full object-cover">
-                                    @endif
+                                    @php
+                                        $avatarUrl = $resolvePublicImage(Auth::user()->foto_profil ?? null, 'profile_photos')
+                                            ?? $resolvePublicImage(Auth::user()->foto_profil ?? null, 'foto_profil')
+                                            ?? 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name) . '&background=076F82&color=fff';
+                                    @endphp
+                                    <img src="{{ $avatarUrl }}" alt="Profile" class="w-full h-full object-cover">
                                 </div>
                                 <span class="text-[9px] text-white/80 select-none">▼</span>
                             </button>
@@ -408,7 +432,7 @@
                     <div>
                         @if(request('search'))
                         <p class="text-brand font-bold text-[10px] uppercase tracking-wider mb-1">Hasil Pencarian</p>
-                        <h2 class="text-xl font-bold text-gray-900">&ldquo;{{ request('search') }}&rdquo;</h2>
+                        <h2 class="text-xl font-bold text-gray-900">“{{ request('search') }}”</h2>
                         @else
                         <p class="text-brand font-bold text-[10px] uppercase tracking-wider mb-1">Filter Aktif</p>
                         <h2 class="text-xl font-bold text-gray-900">Destinasi Tersaring</h2>
@@ -660,7 +684,7 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-white/50 font-normal uppercase tracking-wider">
-            <p>&copy; 2026 Wanderlust. All rights reserved.</p>
+            <p>© 2026 Wanderlust. All rights reserved.</p>
             <div class="flex gap-4">
                 <a href="#" class="hover:text-white transition">Facebook</a>
                 <a href="#" class="hover:text-white transition">Instagram</a>
