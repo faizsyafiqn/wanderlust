@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Ptw;
 
 use App\Http\Controllers\Controller;
 use App\Models\PemilikTempatWisata;
+use App\Support\MediaUrl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -109,13 +109,13 @@ class PtwProfileController extends Controller
         // ── User-table fields ─────────────────────────────────────────────
         $user->name = $input['name'];
 
-        // Secure profile photo upload → stored in storage/app/public/foto_profil
+        // Secure profile photo upload → stored in storage/app/public/foto_profil & mirrored to public/foto_profil
         if ($request->hasFile('foto_profil')) {
             $oldPhoto = $user->foto_profil;
-            $user->foto_profil = $request->file('foto_profil')->store('foto_profil', 'public');
+            $user->foto_profil = MediaUrl::storePublicFile($request->file('foto_profil'), 'foto_profil');
 
-            if ($oldPhoto && Storage::disk('public')->exists($oldPhoto)) {
-                Storage::disk('public')->delete($oldPhoto);
+            if ($oldPhoto) {
+                MediaUrl::deletePublicFile($oldPhoto, ['foto_profil', 'profile_photos']);
             }
         }
 
@@ -246,7 +246,7 @@ class PtwProfileController extends Controller
     }
 
     /**
-     * Resolve user profile photo URL (primary: storage/app/public/foto_profil).
+     * Resolve user profile photo URL.
      */
     private function resolveProfilePhotoUrl(?string $path): ?string
     {
@@ -254,15 +254,7 @@ class PtwProfileController extends Controller
             return null;
         }
 
-        if (Storage::disk('public')->exists($path)) {
-            return asset('storage/' . ltrim($path, '/'));
-        }
-
-        if (File::isFile(public_path($path))) {
-            return asset(ltrim($path, '/'));
-        }
-
-        return null;
+        return MediaUrl::resolveAvatar($path);
     }
 
     /**
@@ -274,14 +266,6 @@ class PtwProfileController extends Controller
             return null;
         }
 
-        if (File::isFile(public_path($path))) {
-            return asset(ltrim($path, '/'));
-        }
-
-        if (Storage::disk('public')->exists($path)) {
-            return asset('storage/' . ltrim($path, '/'));
-        }
-
-        return null;
+        return MediaUrl::logo($path);
     }
 }

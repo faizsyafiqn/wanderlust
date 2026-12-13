@@ -8,6 +8,7 @@ use App\Models\TiketTempatWisata;
 use App\Models\TempatWisata;
 use App\Models\Transaksi;
 use App\Models\Pembayaran;
+use App\Support\MediaUrl;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -131,7 +132,7 @@ class PesanTiketController extends Controller
         // Handle file upload
         $buktiPath = null;
         if (!$isWanderlustPay && $request->hasFile('bukti_pembayaran')) {
-            $buktiPath = $request->file('bukti_pembayaran')->store('images/payments', 'public');
+            $buktiPath = MediaUrl::storePublicFile($request->file('bukti_pembayaran'), 'images/payments');
         }
 
         // Buat Transaksi

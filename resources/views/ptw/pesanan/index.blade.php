@@ -142,11 +142,7 @@
                     @forelse($pesanan_masuk as $trx)
                         @php
                             $bukti = $trx->pembayaran?->bukti_pembayaran;
-                            $buktiUrl = $bukti
-                                ? (str_starts_with($bukti, 'http://') || str_starts_with($bukti, 'https://')
-                                    ? $bukti
-                                    : asset('storage/' . $bukti))
-                                : null;
+                            $buktiUrl = \App\Support\MediaUrl::payment($bukti);
                             $metode = $trx->pembayaran?->metode_pembayaran ?? '-';
                             $namaWisatawan = $trx->wisatawan?->user?->name ?? 'Wisatawan';
                             $namaTempat = $trx->tiket?->tempatWisata?->nama_tempat ?? '-';

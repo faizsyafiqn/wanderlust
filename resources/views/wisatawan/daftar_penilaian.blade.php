@@ -88,9 +88,12 @@
                             </p>
                         @endif
 
-                        @if($ulasan->foto)
+                        @php
+                            $ulasanFotoUrl = \App\Support\MediaUrl::review($ulasan->foto);
+                        @endphp
+                        @if($ulasanFotoUrl)
                             <div class="mt-2">
-                                <img src="{{ asset('storage/' . $ulasan->foto) }}" alt="Foto Ulasan" class="h-24 w-auto rounded-lg border border-gray-200 object-cover">
+                                <img src="{{ $ulasanFotoUrl }}" alt="Foto Ulasan" class="h-24 w-auto rounded-lg border border-gray-200 object-cover">
                             </div>
                         @endif
                     </div>

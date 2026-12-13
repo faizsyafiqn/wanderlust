@@ -22,35 +22,11 @@
         <p class="text-gray-500 mt-2 font-sans">Temukan berbagai tempat wisata menarik untuk petualangan Anda selanjutnya.</p>
     </div>
 
-    @php
-        $getPlaceholderImage = function($item) {
-            $images = [
-                'pantai' => 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1000',
-                'gunung' => 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1000',
-                'candi' => 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&q=80&w=1000',
-                'taman' => 'https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&q=80&w=1000',
-                'default' => 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=1000'
-            ];
-            
-            if ($item->foto_utama) {
-                return asset('storage/' . $item->foto_utama);
-            }
-            
-            $nama = strtolower($item->nama_tempat);
-            if (str_contains($nama, 'pantai')) return $images['pantai'];
-            if (str_contains($nama, 'gunung')) return $images['gunung'];
-            if (str_contains($nama, 'candi')) return $images['candi'];
-            if (str_contains($nama, 'taman')) return $images['taman'];
-            
-            return $images['default'];
-        };
-    @endphp
-
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         @forelse($destinasi as $item)
         <div class="destination-card bg-white rounded-[16px] overflow-hidden border border-gray-200 flex flex-col relative group">
             <div class="relative h-44 w-full overflow-hidden bg-gray-100">
-                <img src="{{ $getPlaceholderImage($item) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
+                <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
                 <!-- Rating top-left -->
                 <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-gray-800 flex items-center gap-0.5 shadow-sm">
                     <span class="text-amber-500">★</span> {{ number_format($item->rating_rata_rata, 1) }}

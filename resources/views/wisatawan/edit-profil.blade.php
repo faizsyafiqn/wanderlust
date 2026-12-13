@@ -55,11 +55,7 @@
 
                     <div class="relative inline-block">
                         <div class="w-28 h-28 rounded-full overflow-hidden mx-auto border-2 border-gray-200 bg-gray-50">
-                            @if($user->foto_profil)
-                                <img id="previewFoto" src="{{ asset('storage/' . $user->foto_profil) }}" alt="Avatar" class="w-full h-full object-cover">
-                            @else
-                                <img id="previewFoto" src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&size=200&background=076F82&color=fff" alt="Avatar" class="w-full h-full object-cover">
-                            @endif
+                            <img id="previewFoto" src="{{ \App\Support\MediaUrl::avatar($user->foto_profil, $user->name, 200) }}" alt="Avatar" class="w-full h-full object-cover">
                         </div>
 
                         {{-- Camera trigger --}}

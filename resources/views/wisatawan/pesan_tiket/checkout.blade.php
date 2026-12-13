@@ -1091,7 +1091,7 @@
                     </div>
                     <div style="display:flex; gap:16px; align-items:flex-start;">
                         <div class="co-thumb">
-                            <img src="{{ $tiket->foto_tiket ? asset('storage/' . $tiket->foto_tiket) : asset('images/Logos/Wanderlust Logo Circle.png') }}"
+                            <img src="{{ \App\Support\MediaUrl::ticket($tiket->foto_tiket) }}"
                                  alt="{{ $tiket->nama_tiket }}">
                         </div>
                         <div style="min-width:0; flex:1;">

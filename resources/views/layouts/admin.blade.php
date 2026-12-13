@@ -155,8 +155,11 @@
                         <div x-data="{ open: false }" @click.away="open = false" class="relative">
                             <button @click="open = !open" class="flex items-center gap-2 focus:outline-none group">
                                 <div class="w-10 h-10 rounded-full border border-gray-200 overflow-hidden bg-[#054454] transition group-hover:scale-105 flex items-center justify-center">
-                                    @if(Auth::user()->foto_profil && file_exists(public_path('uploads/profile/' . Auth::user()->foto_profil)))
-                                        <img src="{{ asset('uploads/profile/' . Auth::user()->foto_profil) }}" alt="Profile" class="w-full h-full object-cover">
+                                    @php
+                                        $adminAvatarUrl = \App\Support\MediaUrl::resolveAvatar(Auth::user()->foto_profil);
+                                    @endphp
+                                    @if($adminAvatarUrl)
+                                        <img src="{{ $adminAvatarUrl }}" alt="Profile" class="w-full h-full object-cover">
                                     @else
                                         <span class="text-white font-bold text-sm">
                                             @php

@@ -120,10 +120,15 @@
                 </div>
                 <p class="text-xs text-gray-400 mt-1.5 font-normal">Format: JPG, PNG (Maks. 10MB)</p>
 
-                @if(isset($existingReview) && $existingReview && $existingReview->foto)
+                @php
+                    $existingReviewFotoUrl = (isset($existingReview) && $existingReview)
+                        ? \App\Support\MediaUrl::review($existingReview->foto)
+                        : null;
+                @endphp
+                @if($existingReviewFotoUrl)
                     <div class="mt-3">
                         <p class="text-xs text-gray-500 font-semibold mb-1">Foto sebelumnya:</p>
-                        <img src="{{ asset('storage/' . $existingReview->foto) }}" alt="Foto ulasan" class="w-24 h-24 object-cover rounded-lg border border-gray-200">
+                        <img src="{{ $existingReviewFotoUrl }}" alt="Foto ulasan" class="w-24 h-24 object-cover rounded-lg border border-gray-200">
                     </div>
                 @endif
             </div>

@@ -33,7 +33,7 @@
 <a href="{{ Auth::check() ? route('profil') : route('login') }}">
     <div class="profile-icon">
         @if(Auth::check() && Auth::user()->foto_profil)
-            <img src="{{ asset('storage/images/profiles/' . Auth::user()->foto_profil) }}" alt="Foto Profil">
+            <img src="{{ \App\Support\MediaUrl::avatar(Auth::user()->foto_profil, Auth::user()->name) }}" alt="Foto Profil">
         @else
             <i class="fas fa-user"></i>
         @endif
@@ -47,7 +47,7 @@
     
     <div class="sidebar">
         <img id="profile-pic-preview" 
-             src="{{ asset('storage/images/profiles/' . ($user->foto_profil ?? 'default.png')) }}" 
+             src="{{ \App\Support\MediaUrl::avatar($user->foto_profil ?? null, $user->name ?? 'User', 200) }}" 
              alt="Foto Profil" 
              class="profile-pic">
         

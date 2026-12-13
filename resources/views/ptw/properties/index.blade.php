@@ -66,7 +66,7 @@
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-4">
                                 <div class="w-16 h-16 rounded-xl overflow-hidden border border-gray-200 flex-shrink-0 bg-gray-100">
-                                    <img src="{{ $item->foto_utama ? asset('storage/'.$item->foto_utama) : asset('images/placeholder.jpg') }}"
+                                    <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}"
                                          alt="{{ $item->nama_tempat }}"
                                          class="w-full h-full object-cover">
                                 </div>

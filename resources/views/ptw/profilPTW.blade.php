@@ -12,7 +12,7 @@
         <div class="flex flex-col md:flex-row items-center gap-8">
             <div class="relative">
                 <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-primary-light shadow-lg">
-                    <img src="{{ $user->foto_profil ? asset('storage/'.$user->foto_profil) : asset('images/logos/default_logo.png') }}" class="w-full h-full object-cover">
+                    <img src="{{ \App\Support\MediaUrl::avatar($user->foto_profil, $user->name, 200) }}" class="w-full h-full object-cover">
                 </div>
                 <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center shadow-md">
                     <i class="fas fa-user-check"></i>
@@ -62,14 +62,17 @@
                 <div>
                     <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-3 block">Organization Logo</label>
                     <div class="w-24 h-24 rounded-2xl overflow-hidden border border-gray-200 p-2 bg-gray-50 shadow-inner">
-                        <img src="{{ $ptw->foto_organisasi ? asset($ptw->foto_organisasi) : asset('images/logos/default_logo.png') }}" class="w-full h-full object-contain">
+                        <img src="{{ \App\Support\MediaUrl::logo($ptw->foto_organisasi) ?? asset('images/Logos/Wanderlust Logo Circle.png') }}" class="w-full h-full object-contain">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2 block">SIU Document</label>
-                        @if($ptw->siu)
-                            <a href="{{ asset($ptw->siu) }}" target="_blank" class="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-600 rounded-xl font-bold text-xs hover:bg-emerald-100 transition-colors">
+                        @php
+                            $siuUrl = \App\Support\MediaUrl::document($ptw->siu);
+                        @endphp
+                        @if($siuUrl)
+                            <a href="{{ $siuUrl }}" target="_blank" class="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-600 rounded-xl font-bold text-xs hover:bg-emerald-100 transition-colors">
                                 <i class="fas fa-file-pdf"></i> View File
                             </a>
                         @else
@@ -78,8 +81,11 @@
                     </div>
                     <div>
                         <label class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2 block">NPWP Document</label>
-                        @if($ptw->npwp)
-                            <a href="{{ asset($ptw->npwp) }}" target="_blank" class="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-600 rounded-xl font-bold text-xs hover:bg-emerald-100 transition-colors">
+                        @php
+                            $npwpUrl = \App\Support\MediaUrl::document($ptw->npwp);
+                        @endphp
+                        @if($npwpUrl)
+                            <a href="{{ $npwpUrl }}" target="_blank" class="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-600 rounded-xl font-bold text-xs hover:bg-emerald-100 transition-colors">
                                 <i class="fas fa-file-pdf"></i> View File
                             </a>
                         @else

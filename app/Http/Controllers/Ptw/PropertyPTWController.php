@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\TempatWisata;
 use App\Models\PemilikTempatWisata;
 use App\Models\FotoTempatWisata;
+use App\Support\MediaUrl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Storage;
 
 class PropertyPTWController extends Controller
 {
@@ -104,7 +104,7 @@ class PropertyPTWController extends Controller
         // Handle photo uploads
         if ($request->hasFile('foto')) {
             foreach ($request->file('foto') as $index => $image) {
-                $path = $image->store('images/attractions', 'public');
+                $path = MediaUrl::storePublicFile($image, 'images/attractions');
 
                 if ($index === 0) {
                     $property->update(['foto_utama' => $path]);
@@ -194,7 +194,7 @@ class PropertyPTWController extends Controller
         // Append new photos if uploaded
         if ($request->hasFile('foto')) {
             foreach ($request->file('foto') as $index => $image) {
-                $path = $image->store('images/attractions', 'public');
+                $path = MediaUrl::storePublicFile($image, 'images/attractions');
 
                 if (empty($property->foto_utama)) {
                     $property->update(['foto_utama' => $path]);
@@ -226,11 +226,11 @@ class PropertyPTWController extends Controller
 
         // Delete files from storage
         if ($property->foto_utama) {
-            Storage::disk('public')->delete($property->foto_utama);
+            MediaUrl::deletePublicFile($property->foto_utama, ['images/attractions']);
         }
 
         foreach ($property->fotos as $foto) {
-            Storage::disk('public')->delete($foto->foto_wisata);
+            MediaUrl::deletePublicFile($foto->foto_wisata, ['images/attractions']);
         }
 
         $property->delete();

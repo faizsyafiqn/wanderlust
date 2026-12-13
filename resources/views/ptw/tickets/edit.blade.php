@@ -140,12 +140,15 @@
                 <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-1">Foto / Brosur Tiket <span class="text-gray-400 text-xs font-normal">— opsional</span></label>
                     <div class="flex items-center gap-4 p-4 border-2 border-dashed border-gray-300 rounded-xl hover:border-[#076F82] transition-colors">
+                        @php
+                            $ticketPhotoUrl = \App\Support\MediaUrl::resolve($ticket->foto_tiket, ['images/tickets']);
+                        @endphp
                         <div class="w-16 h-16 bg-gray-50 rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center flex-shrink-0">
                             <img id="ticket-preview"
-                                 src="{{ $ticket->foto_tiket ? asset('storage/'.$ticket->foto_tiket) : '' }}"
-                                 class="w-full h-full object-cover {{ $ticket->foto_tiket ? '' : 'hidden' }}"
+                                 src="{{ $ticketPhotoUrl ?? '' }}"
+                                 class="w-full h-full object-cover {{ $ticketPhotoUrl ? '' : 'hidden' }}"
                                  alt="Preview">
-                            <i id="ticket-icon" class="fas fa-image text-gray-300 text-2xl {{ $ticket->foto_tiket ? 'hidden' : '' }}"></i>
+                            <i id="ticket-icon" class="fas fa-image text-gray-300 text-2xl {{ $ticketPhotoUrl ? 'hidden' : '' }}"></i>
                         </div>
                         <div>
                             <input type="file" name="foto_tiket" accept="image/jpeg,image/png,image/jpg,image/webp"

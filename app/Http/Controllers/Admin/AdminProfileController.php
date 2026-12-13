@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Administrator;
+use App\Support\MediaUrl;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -83,13 +85,16 @@ class AdminProfileController extends Controller
         // Handle upload foto profil
         if ($request->hasFile('foto_profil')) {
             // Hapus foto lama jika ada
-            if ($user->foto_profil && file_exists(public_path('uploads/profile/' . $user->foto_profil))) {
-                @unlink(public_path('uploads/profile/' . $user->foto_profil));
+            if ($user->foto_profil) {
+                MediaUrl::deletePublicFile($user->foto_profil, ['uploads/profile', 'profile_photos', 'foto_profil']);
             }
+
+            $uploadDir = public_path('uploads/profile');
+            File::ensureDirectoryExists($uploadDir);
 
             $file = $request->file('foto_profil');
             $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/profile'), $filename);
+            $file->move($uploadDir, $filename);
             $user->foto_profil = $filename;
         }
 

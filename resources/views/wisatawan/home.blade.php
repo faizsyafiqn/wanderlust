@@ -71,79 +71,6 @@
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased font-sans">
 
-    @php
-        $resolvePublicImage = function (?string $rawPath, string $defaultFolder = 'images/attractions') {
-            if (!empty($rawPath) && !str_contains($rawPath, 'placehold.co')) {
-                if (str_starts_with($rawPath, 'http://') || str_starts_with($rawPath, 'https://')) {
-                    return $rawPath;
-                }
-
-                $clean = ltrim($rawPath, '/');
-                $withoutStorage = preg_replace('#^storage/#', '', $clean);
-                $candidates = [
-                    $clean,
-                    $withoutStorage,
-                    $defaultFolder . '/' . basename($withoutStorage),
-                ];
-
-                foreach (array_unique(array_filter($candidates)) as $candidate) {
-                    if (file_exists(public_path($candidate))) {
-                        return asset($candidate);
-                    }
-                }
-            }
-
-            return null;
-        };
-
-        $getPlaceholderImage = function($item) use ($resolvePublicImage) {
-            $resolved = $resolvePublicImage($item->foto_utama ?? null, 'images/attractions');
-            if ($resolved) {
-                return $resolved;
-            }
-
-            // Fallbacks based on name
-            $name = strtolower($item->nama_tempat ?? '');
-            if (str_contains($name, 'bromo')) {
-                return 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c26e?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'borobudur')) {
-                return 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'komodo') || str_contains($name, 'bajo')) {
-                return 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'prambanan')) {
-                return 'https://images.unsplash.com/photo-1625724338274-122e23b817c1?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'kawah putih')) {
-                return 'https://images.unsplash.com/photo-1542856391-010fb87dcfed?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'raja ampat')) {
-                return 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'museum')) {
-                return 'https://images.unsplash.com/photo-1582555762489-77a5be513ad5?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'braga') || str_contains($name, 'kuliner')) {
-                return 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'dufan') || str_contains($name, 'trans studio')) {
-                return 'https://images.unsplash.com/photo-1513885045260-6b358ae178c7?auto=format&fit=crop&w=600&q=80';
-            }
-            if (str_contains($name, 'pantai') || str_contains($name, 'laut') || str_contains($name, 'beach')) {
-                return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80';
-            }
-            if (($item->kategori ?? '') == 'Alam') {
-                return 'https://images.unsplash.com/photo-1472214222541-d510753a8707?auto=format&fit=crop&w=600&q=80';
-            }
-            if (($item->kategori ?? '') == 'Budaya') {
-                return 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80';
-            }
-            return 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=600&q=80';
-        };
-    @endphp
-
     <!-- HEADER / NAVBAR -->
     <nav class="bg-brand shadow-sm sticky top-0 z-50 text-white font-sans">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -185,12 +112,7 @@
                         <div x-data="{ open: false }" @click.away="open = false" class="relative">
                             <button @click="open = !open" class="flex items-center gap-2 focus:outline-none group">
                                 <div class="w-8 h-8 rounded-full border border-white/50 overflow-hidden bg-gray-100 transition group-hover:scale-105">
-                                    @php
-                                        $avatarUrl = $resolvePublicImage(Auth::user()->foto_profil ?? null, 'profile_photos')
-                                            ?? $resolvePublicImage(Auth::user()->foto_profil ?? null, 'foto_profil')
-                                            ?? 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name) . '&background=076F82&color=fff';
-                                    @endphp
-                                    <img src="{{ $avatarUrl }}" alt="Profile" class="w-full h-full object-cover">
+                                    <img src="{{ \App\Support\MediaUrl::avatar(Auth::user()->foto_profil, Auth::user()->name) }}" alt="Profile" class="w-full h-full object-cover">
                                 </div>
                                 <span class="text-[9px] text-white/80 select-none">▼</span>
                             </button>
@@ -470,7 +392,7 @@
                     @foreach($destinasi as $index => $item)
                     <div class="destination-card bg-white rounded-[16px] overflow-hidden border border-gray-150 flex flex-col relative group">
                         <div class="relative h-44 w-full overflow-hidden bg-gray-100">
-                            <img src="{{ $getPlaceholderImage($item) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
+                            <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
                             <!-- Rating top-left -->
                             <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-gray-800 flex items-center gap-0.5 shadow-sm">
                                 <span class="text-amber-500">★</span> {{ number_format($item->rating_rata_rata, 1) }}
@@ -531,7 +453,7 @@
                 @foreach($populer as $item)
                 <div class="destination-card bg-white rounded-[16px] overflow-hidden border border-gray-200 flex flex-col relative group">
                     <div class="relative h-44 w-full overflow-hidden bg-gray-100">
-                        <img src="{{ $getPlaceholderImage($item) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
+                        <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
                         <!-- Rating top-left -->
                         <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-gray-800 flex items-center gap-0.5 shadow-sm">
                             <span class="text-amber-500">★</span> {{ number_format($item->rating_rata_rata, 1) }}
@@ -584,7 +506,7 @@
                 @foreach($rekomendasi as $item)
                 <div class="destination-card bg-white rounded-[16px] overflow-hidden border border-gray-200 flex flex-col relative group">
                     <div class="relative h-44 w-full overflow-hidden bg-gray-100">
-                        <img src="{{ $getPlaceholderImage($item) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
+                        <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
                         <!-- Rating top-left -->
                         <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-gray-800 flex items-center gap-0.5 shadow-sm">
                             <span class="text-amber-500">★</span> {{ number_format($item->rating_rata_rata, 1) }}

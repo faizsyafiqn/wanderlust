@@ -29,6 +29,7 @@ class ProfilPTWController extends Controller {
         if ($request->filled('nomor_telepon')) $user->nomor_telepon = $request->nomor_telepon;
 
         if ($request->hasFile('foto_profil')) {            
+            File::ensureDirectoryExists(public_path('images/logos'));
             $file = $request->file('foto_profil');
             $filename = time() . '_profil.' . $file->getClientOriginalExtension();
             $file->move(public_path('images/logos'), $filename);
@@ -42,6 +43,7 @@ class ProfilPTWController extends Controller {
         if ($request->filled('alamat_bisnis')) $ptw->alamat_bisnis = $request->alamat_bisnis;
 
         if ($request->hasFile('foto_organisasi')) {
+            File::ensureDirectoryExists(public_path('images/logos'));
             $file = $request->file('foto_organisasi');
             $filename = time() . '_org.' . $file->getClientOriginalExtension();
             $file->move(public_path('images/logos'), $filename);
@@ -49,6 +51,7 @@ class ProfilPTWController extends Controller {
         }
 
         if ($request->hasFile('siu')) {
+            File::ensureDirectoryExists(public_path('documents'));
             $file = $request->file('siu');
             $filename = time() . '_SIUP.' . $file->getClientOriginalExtension();
             $file->move(public_path('documents'), $filename);
@@ -56,6 +59,7 @@ class ProfilPTWController extends Controller {
         }
 
         if ($request->hasFile('npwp')) {
+            File::ensureDirectoryExists(public_path('documents'));
             $file = $request->file('npwp');
             $filename = time() . '_NPWP.' . $file->getClientOriginalExtension();
             $file->move(public_path('documents'), $filename);

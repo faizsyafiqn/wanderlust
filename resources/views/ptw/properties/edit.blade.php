@@ -51,7 +51,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
                     @foreach($property->fotos as $foto)
                     <div class="relative rounded-lg overflow-hidden border border-gray-200 aspect-square bg-gray-50 group">
-                        <img src="{{ asset('storage/'.$foto->foto_wisata) }}" alt="Foto Destinasi" class="w-full h-full object-cover">
+                        <img src="{{ \App\Support\MediaUrl::gallery($foto->foto_wisata) ?? \App\Support\MediaUrl::destination($property->foto_utama, $property->nama_tempat, $property->kategori) }}" alt="Foto Destinasi" class="w-full h-full object-cover">
                     </div>
                     @endforeach
                 </div>

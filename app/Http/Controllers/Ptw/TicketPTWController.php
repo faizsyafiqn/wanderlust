@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TempatWisata;
 use App\Models\TiketTempatWisata;
-use Illuminate\Support\Facades\Storage;
+use App\Support\MediaUrl;
 
 class TicketPTWController extends Controller {
     
@@ -60,7 +60,7 @@ class TicketPTWController extends Controller {
 
         $path = null;
         if ($request->hasFile('foto_tiket')) {
-            $path = $request->file('foto_tiket')->store('images/tickets', 'public');
+            $path = MediaUrl::storePublicFile($request->file('foto_tiket'), 'images/tickets');
         }
 
         TiketTempatWisata::create([
@@ -132,9 +132,9 @@ class TicketPTWController extends Controller {
 
         if ($request->hasFile('foto_tiket')) {
             if ($ticket->foto_tiket) {
-                Storage::disk('public')->delete($ticket->foto_tiket);
+                MediaUrl::deletePublicFile($ticket->foto_tiket, ['images/tickets']);
             }
-            $data['foto_tiket'] = $request->file('foto_tiket')->store('images/tickets', 'public');
+            $data['foto_tiket'] = MediaUrl::storePublicFile($request->file('foto_tiket'), 'images/tickets');
         }
 
         $ticket->update($data);
@@ -155,7 +155,7 @@ class TicketPTWController extends Controller {
         }
 
         if ($ticket->foto_tiket) {
-            Storage::disk('public')->delete($ticket->foto_tiket);
+            MediaUrl::deletePublicFile($ticket->foto_tiket, ['images/tickets']);
         }
 
         $propertyId = $ticket->tempat_wisata_id;

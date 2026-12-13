@@ -25,6 +25,7 @@ class DestinasiController extends Controller
         // Hanya tampilkan jika statusnya 'approved'
         // Hanya muat tiket yang aktif (status_aktif = 1) agar tiket nonaktif tidak muncul
         $wisata = TempatWisata::with([
+            'fotos' => fn($q) => $q->orderBy('urutan'),
             'tikets' => fn($q) => $q->where('status_aktif', 1),
             'ulasans.wisatawan.user',
         ])->where('id', $id)->where('status', 'approved')->firstOrFail();

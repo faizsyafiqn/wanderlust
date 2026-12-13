@@ -280,9 +280,12 @@
     </div>
 
     <!-- MAIN PHOTO + TITLE OVERLAY -->
-    @if($wisata->foto_utama)
+    @php
+        $pdfPhotoSrc = \App\Support\MediaUrl::dataUri($wisata->foto_utama, ['images/attractions', 'images/Images', 'images/wisata', 'images/Properties']);
+    @endphp
+    @if($pdfPhotoSrc)
     <div class="photo-container">
-        <img src="{{ public_path('storage/' . $wisata->foto_utama) }}" alt="{{ $wisata->nama_tempat }}">
+        <img src="{{ $pdfPhotoSrc }}" alt="{{ $wisata->nama_tempat }}">
         <div class="photo-overlay">
             <div class="category-badge">{{ $wisata->kategori }}</div>
             <h1>{{ $wisata->nama_tempat }}</h1>

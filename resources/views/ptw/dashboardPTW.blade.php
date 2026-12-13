@@ -98,7 +98,7 @@
                 <div class="relative inline-block text-left">
                     <button id="profileDropdownBtn" class="focus:outline-none flex items-center gap-3 cursor-pointer">
                         <span class="text-sm font-semibold text-gray-700">{{ $user->name }}</span>
-                        <img src="{{ $user->foto_profil ? asset('storage/' . $user->foto_profil) : 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=076F82&color=fff&bold=true' }}"
+                        <img src="{{ \App\Support\MediaUrl::avatar($user->foto_profil, $user->name) }}"
                              class="h-8 w-8 rounded-full object-cover border border-gray-200" alt="Avatar">
                         <i class="fas fa-chevron-down text-gray-500 text-xs ml-1"></i>
                     </button>

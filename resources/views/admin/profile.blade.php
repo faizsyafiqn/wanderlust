@@ -37,11 +37,7 @@
                 <div class="flex flex-col md:flex-row gap-8 items-start">
                     <div class="w-full md:w-1/3 flex flex-col items-center">
                         <div class="relative">
-                            @if(auth()->user()->foto)
-                                <img src="{{ asset('uploads/profile/' . auth()->user()->foto) }}" class="w-40 h-40 rounded-full border-4 border-white shadow-lg object-cover">
-                            @else
-                                <img src="https://i.pravatar.cc/150?u={{ auth()->user()->id }}" class="w-40 h-40 rounded-full border-4 border-white shadow-lg object-cover">
-                            @endif
+                            <img src="{{ \App\Support\MediaUrl::avatar(auth()->user()->foto ?? auth()->user()->foto_profil, auth()->user()->name ?? 'Admin', 200) }}" class="w-40 h-40 rounded-full border-4 border-white shadow-lg object-cover">
                             <label for="foto" class="absolute bottom-2 right-2 bg-blue-500 text-white p-2 rounded-full cursor-pointer shadow-md hover:bg-blue-600 transition">
                                 <i class="fas fa-camera"></i>
                             </label>

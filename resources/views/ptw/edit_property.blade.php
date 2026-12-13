@@ -82,9 +82,7 @@
                 <div class="image-grid">
                     @for($i = 0; $i < 6; $i++)
                         @php
-                            // Sembunyikan relasi foto yang kompleks sementara untuk mencegah error jika tabel anak blm siap
-                            // Menggunakan foto_utama pada grid index 0
-                            $imgUrl = ($i == 0 && $property->foto_utama) ? asset('storage/' . $property->foto_utama) : null;
+                            $imgUrl = ($i == 0 && $property->foto_utama) ? \App\Support\MediaUrl::gallery($property->foto_utama) : null;
                         @endphp
 
                         <div class="image-box" onclick="document.getElementById('file-{{ $i }}').click()">

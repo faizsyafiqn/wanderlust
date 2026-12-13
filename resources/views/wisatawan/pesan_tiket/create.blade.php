@@ -241,7 +241,7 @@
         {{-- Ticket Info --}}
         <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
             <div class="ticket-thumb">
-                <img src="{{ $tiket->foto_tiket ? asset('storage/' . $tiket->foto_tiket) : asset('images/Logos/Wanderlust Logo Circle.png') }}"
+                <img src="{{ \App\Support\MediaUrl::ticket($tiket->foto_tiket) }}"
                      alt="{{ $tiket->nama_tiket }}">
             </div>
             <div style="flex:1; min-width:200px;">

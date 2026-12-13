@@ -176,13 +176,7 @@
                         </td>
                         <td class="px-6 py-4 text-right">
                             @php
-                                $dokumenUrl = null;
-                                if (!empty($mitra->dokumen_legalitas)) {
-                                    $raw = $mitra->dokumen_legalitas;
-                                    $dokumenUrl = (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://'))
-                                        ? $raw
-                                        : asset('storage/' . $raw);
-                                }
+                                $dokumenUrl = \App\Support\MediaUrl::document($mitra->dokumen_legalitas ?? null);
                             @endphp
                             <button
                                 onclick="openMitraModal(

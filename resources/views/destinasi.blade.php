@@ -29,7 +29,7 @@
         <div class="grid-container">
             @foreach ($destinasi as $item)
                 <div class="card">
-                    <img src="{{ asset('images/' . $item['foto']) }}" alt="{{ $item['nama'] }}">
+                    <img src="{{ \App\Support\MediaUrl::destination($item['foto'] ?? null, $item['nama'] ?? null) }}" alt="{{ $item['nama'] }}">
                     <h3>{{ $item['nama'] }}</h3>
                     <p>📍 {{ $item['lokasi'] }}</p>
                     <p>⭐ {{ $item['rating'] }}</p>

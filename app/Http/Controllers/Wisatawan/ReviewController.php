@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Ulasan;
 use App\Models\TempatWisata;
 use App\Models\Wisatawan;
+use App\Support\MediaUrl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -61,10 +62,10 @@ class ReviewController extends Controller
         $fotoPath = $existing ? $existing->foto : null;
         if ($request->hasFile('foto')) {
             // Optionally, delete the old photo if it exists to clean storage
-            if ($existing && $existing->foto && \Storage::disk('public')->exists($existing->foto)) {
-                \Storage::disk('public')->delete($existing->foto);
+            if ($existing && $existing->foto) {
+                MediaUrl::deletePublicFile($existing->foto, ['images/ulasan']);
             }
-            $fotoPath = $request->file('foto')->store('images/ulasan', 'public');
+            $fotoPath = MediaUrl::storePublicFile($request->file('foto'), 'images/ulasan');
         }
 
         // Create or update review
@@ -102,8 +103,8 @@ class ReviewController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        if ($ulasan->foto && \Storage::disk('public')->exists($ulasan->foto)) {
-            \Storage::disk('public')->delete($ulasan->foto);
+        if ($ulasan->foto) {
+            MediaUrl::deletePublicFile($ulasan->foto, ['images/ulasan']);
         }
         
         $tempatWisataId = $ulasan->tempat_wisata_id;

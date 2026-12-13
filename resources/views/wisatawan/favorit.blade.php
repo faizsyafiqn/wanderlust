@@ -42,15 +42,7 @@
             @if($item)
                 <div class="destination-card bg-white rounded-[16px] overflow-hidden border border-gray-200 flex flex-col relative group">
                     <div class="relative h-44 w-full overflow-hidden bg-gray-100">
-                        @php
-                            $imageUrl = '';
-                            if ($item->foto_utama && !str_contains($item->foto_utama, 'placehold.co')) {
-                                $imageUrl = str_starts_with($item->foto_utama, 'http') ? $item->foto_utama : asset('storage/' . $item->foto_utama);
-                            } else {
-                                $imageUrl = 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80';
-                            }
-                        @endphp
-                        <img src="{{ $imageUrl }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
+                        <img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-full h-full object-cover transition duration-700 ease-in-out group-hover:scale-105" alt="{{ $item->nama_tempat }}">
                         
                         <!-- Rating top-left -->
                         <div class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-gray-800 flex items-center gap-0.5 shadow-sm">

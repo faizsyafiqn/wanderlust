@@ -49,11 +49,7 @@
             {{-- Avatar Card --}}
             <div class="bg-white border border-gray-200 rounded-xl p-6 text-center">
                 <div class="w-28 h-28 rounded-full overflow-hidden mx-auto mb-4 border-2 border-gray-200">
-                    @if($user->foto_profil)
-                        <img src="{{ asset('storage/' . $user->foto_profil) }}" alt="Avatar" class="w-full h-full object-cover">
-                    @else
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&size=200&background=076F82&color=fff" alt="Avatar" class="w-full h-full object-cover">
-                    @endif
+                    <img src="{{ \App\Support\MediaUrl::avatar($user->foto_profil, $user->name, 200) }}" alt="Avatar" class="w-full h-full object-cover">
                 </div>
                 <h2 class="text-lg font-extrabold text-gray-900 tracking-tight">{{ $user->name }}</h2>
                 <p class="text-xs text-[#076F82] font-bold uppercase tracking-wider mt-1">{{ $user->peran ?? 'Wisatawan' }} · Wanderlust</p>

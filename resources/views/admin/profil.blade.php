@@ -23,8 +23,11 @@
             <!-- Upload Avatar Circle Placeholder -->
             <div class="flex items-center gap-6">
                 <div class="relative w-24 h-24 rounded-full overflow-hidden border border-gray-200 bg-[#054454] flex items-center justify-center group flex-shrink-0">
-                    @if($user->foto_profil && file_exists(public_path('uploads/profile/' . $user->foto_profil)))
-                        <img id="avatar-preview" src="{{ asset('uploads/profile/' . $user->foto_profil) }}" alt="Avatar" class="w-full h-full object-cover">
+                    @php
+                        $adminAvatarUrl = \App\Support\MediaUrl::resolveAvatar($user->foto_profil);
+                    @endphp
+                    @if($adminAvatarUrl)
+                        <img id="avatar-preview" src="{{ $adminAvatarUrl }}" alt="Avatar" class="w-full h-full object-cover">
                     @else
                         <div id="avatar-fallback" class="w-full h-full bg-[#054454] text-white flex items-center justify-center font-bold text-2xl">
                             @php

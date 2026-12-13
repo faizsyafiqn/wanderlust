@@ -136,13 +136,16 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 text-sm font-medium text-gray-700" id="wisataTableBody">
                     @forelse($wisatas as $wisata)
+                    @php
+                        $thumbUrl = \App\Support\MediaUrl::gallery($wisata->foto_utama);
+                    @endphp
                     <tr class="wisata-row hover:bg-gray-50/50 transition-colors"
                         data-status="{{ strtolower($wisata->status) }}"
                         data-search="{{ strtolower(($wisata->nama_tempat ?? '') . ' ' . ($wisata->lokasi_kota ?? '') . ' ' . ($wisata->pemilik->nama_organisasi ?? '')) }}">
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                @if($wisata->foto_utama)
-                                    <img src="{{ asset('storage/' . $wisata->foto_utama) }}"
+                                @if($thumbUrl)
+                                    <img src="{{ $thumbUrl }}"
                                          class="w-12 h-12 rounded-xl object-cover border border-gray-200 shrink-0"
                                          alt="Thumbnail">
                                 @else
@@ -185,7 +188,7 @@
                         <td class="px-6 py-4 text-right">
                             <button
                                 onclick="openWisataModal(
-                                    '{{ $wisata->foto_utama ? asset('storage/' . $wisata->foto_utama) : '' }}',
+                                    '{{ $thumbUrl ?? '' }}',
                                     '{{ addslashes($wisata->nama_tempat) }}',
                                     '{{ addslashes($wisata->kategori) }}',
                                     '{{ addslashes($wisata->lokasi_kota ?? '') }}',

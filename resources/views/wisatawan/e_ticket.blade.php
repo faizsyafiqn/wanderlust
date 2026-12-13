@@ -87,7 +87,7 @@
             <!-- Header: Logo and Title -->
             <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-5">
                 <div class="flex items-center gap-2">
-                    <img src="{{ asset('/images/Logos/Wanderlust Logo Circle.png') }}" class="h-8 w-8 border border-gray-200 rounded-none bg-white p-0.5" alt="Wanderlust Logo">
+                    <img src="{{ asset('images/Logos/Wanderlust Logo Circle.png') }}" class="h-8 w-8 border border-gray-200 rounded-none bg-white p-0.5" alt="Wanderlust Logo">
                     <span class="text-lg font-extrabold tracking-tight text-brand">Wanderlust</span>
                 </div>
                 <div class="text-right">

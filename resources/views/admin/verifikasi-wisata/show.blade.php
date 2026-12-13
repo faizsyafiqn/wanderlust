@@ -115,9 +115,12 @@
             
             <div class="space-y-4">
                 {{-- Foto Utama --}}
+                @php
+                    $mainGalleryUrl = \App\Support\MediaUrl::gallery($wisata->foto_utama);
+                @endphp
                 <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 relative group">
-                    @if($wisata->foto_utama)
-                        <img src="{{ asset('storage/' . $wisata->foto_utama) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    @if($mainGalleryUrl)
+                        <img src="{{ $mainGalleryUrl }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-[10px] font-black tracking-widest text-brand">Foto Utama</div>
                     @else
                         <div class="w-full h-full flex flex-col items-center justify-center text-gray-400">
@@ -131,12 +134,17 @@
                 @if($wisata->fotos->count() > 0)
                     <div class="grid grid-cols-3 gap-3">
                         @foreach($wisata->fotos as $foto)
-                            <a href="{{ asset('storage/' . $foto->path_foto) }}" target="_blank" class="aspect-square rounded-xl overflow-hidden border border-gray-200 bg-gray-50 group hover:border-brand/30 transition-colors relative">
-                                <img src="{{ asset('storage/' . $foto->path_foto) }}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                            @php
+                                $extraUrl = \App\Support\MediaUrl::gallery($foto->foto_wisata ?? $foto->path_foto ?? null);
+                            @endphp
+                            @if($extraUrl)
+                            <a href="{{ $extraUrl }}" target="_blank" class="aspect-square rounded-xl overflow-hidden border border-gray-200 bg-gray-50 group hover:border-brand/30 transition-colors relative">
+                                <img src="{{ $extraUrl }}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
                                 <div class="absolute inset-0 bg-brand/0 group-hover:bg-brand/10 transition-colors flex items-center justify-center">
                                     <i class="fas fa-search-plus text-white opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300"></i>
                                 </div>
                             </a>
+                            @endif
                         @endforeach
                     </div>
                 @else

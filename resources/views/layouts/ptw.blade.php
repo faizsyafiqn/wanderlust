@@ -105,14 +105,7 @@
             <div class="p-4 border-t border-white/10 bg-black/10 space-y-3">
                 {{-- User identity block --}}
                 @php
-                    $sidebarAvatar = Auth::user()->foto_profil;
-                    if ($sidebarAvatar && \Illuminate\Support\Facades\Storage::disk('public')->exists($sidebarAvatar)) {
-                        $sidebarAvatarUrl = asset('storage/' . ltrim($sidebarAvatar, '/'));
-                    } elseif ($sidebarAvatar && file_exists(public_path($sidebarAvatar))) {
-                        $sidebarAvatarUrl = asset(ltrim($sidebarAvatar, '/'));
-                    } else {
-                        $sidebarAvatarUrl = 'https://ui-avatars.com/api/?name=' . urlencode(Auth::user()->name) . '&background=0a8ca3&color=fff&bold=true';
-                    }
+                    $sidebarAvatarUrl = \App\Support\MediaUrl::avatar(Auth::user()->foto_profil, Auth::user()->name, 128, '0a8ca3');
                 @endphp
                 <div class="flex items-center gap-3 px-2 py-2">
                     <img src="{{ $sidebarAvatarUrl }}"

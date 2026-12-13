@@ -79,11 +79,7 @@
                         <div x-data="{ open: false }" @click.away="open = false" class="relative">
                             <button @click="open = !open" class="flex items-center gap-3 focus:outline-none group">
                                 <div class="w-11 h-11 rounded-full border-2 border-white overflow-hidden bg-gray-100 shadow-md transition group-hover:scale-105">
-                                    @if(Auth::user()->foto_profil)
-                                        <img src="{{ asset('storage/' . Auth::user()->foto_profil) }}" alt="Profile" class="w-full h-full object-cover">
-                                    @else
-                                        <img src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}&background=076F82&color=fff" alt="Profile" class="w-full h-full object-cover">
-                                    @endif
+                                    <img src="{{ \App\Support\MediaUrl::avatar(Auth::user()->foto_profil, Auth::user()->name) }}" alt="Profile" class="w-full h-full object-cover">
                                 </div>
                                 <i class="fas fa-chevron-down text-[10px] transition-transform duration-300" :class="open ? 'rotate-180' : ''"></i>
                             </button>

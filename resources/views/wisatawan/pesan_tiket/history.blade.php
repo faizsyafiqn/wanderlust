@@ -74,7 +74,7 @@
                     <div class="p-6 md:w-3/4 flex flex-col sm:flex-row gap-6">
                         
                         <div class="w-full sm:w-28 aspect-video sm:aspect-square rounded-none overflow-hidden border border-gray-200 flex-shrink-0 bg-gray-50">
-                            <img src="{{ $trx->tiket->foto_tiket ? asset('storage/' . $trx->tiket->foto_tiket) : asset('images/Logos/Wanderlust Logo Circle.png') }}" 
+                            <img src="{{ \App\Support\MediaUrl::ticket($trx->tiket?->foto_tiket) }}" 
                                  class="w-full h-full object-cover">
                         </div>
                         

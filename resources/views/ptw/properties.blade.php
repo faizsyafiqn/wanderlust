@@ -35,11 +35,7 @@
                         $imgSrc = $thumbnail ? $thumbnail->foto_wisata : ($prop->fotoTempatWisata->first()->foto_wisata ?? null);
                     @endphp
 
-                    @if($imgSrc)
-                        <img src="{{ Str::startsWith($imgSrc, 'http') ? $imgSrc : asset($imgSrc) }}" alt="{{ $prop->nama_wisata }}">
-                    @else
-                        <img src="{{ asset('images/default_venue.jpg') }}" alt="No Image">
-                    @endif
+                    <img src="{{ \App\Support\MediaUrl::destination($imgSrc, $prop->nama_wisata ?? $prop->nama_tempat ?? null) }}" alt="{{ $prop->nama_wisata }}">
                 </div>
 
                 <div class="card-info">

@@ -511,12 +511,23 @@
     {{-- ================================================================
          TASK 2 — TOP GALLERY (no overlapping widgets or cards)
          ================================================================ --}}
+    @php
+        $mainPhoto = \App\Support\MediaUrl::destination($wisata->foto_utama, $wisata->nama_tempat, $wisata->kategori);
+        $fallbackPhoto = \App\Support\MediaUrl::destination(null, $wisata->nama_tempat, $wisata->kategori);
+        $extraGallery = ($wisata->fotos ?? collect())
+            ->map(fn($foto) => \App\Support\MediaUrl::gallery($foto->foto_wisata ?? $foto->path_foto ?? null))
+            ->filter(fn($url) => !empty($url) && $url !== $mainPhoto)
+            ->unique()
+            ->values();
+        $gallery2 = $extraGallery->get(0) ?? $mainPhoto;
+        $gallery3 = $extraGallery->get(1) ?? $extraGallery->get(0) ?? $mainPhoto;
+    @endphp
     <div class="gallery-grid" style="margin-bottom: 28px;">
         {{-- Main large image --}}
         <div class="gallery-main" style="position: relative;">
-            <img src="{{ $wisata->foto_utama ? asset('storage/' . $wisata->foto_utama) : 'https://via.placeholder.com/1200x800' }}"
+            <img src="{{ $mainPhoto }}"
                  alt="{{ $wisata->nama_tempat }}"
-                 onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x800';">
+                 onerror="this.onerror=null;this.src='{{ $fallbackPhoto }}';">
             
             {{-- Share Button positioned at top-right corner --}}
             <button onclick="shareDestinasi()" class="absolute top-4 right-4 bg-white shadow-md text-gray-800 hover:text-[#076F82] w-10 h-10 flex items-center justify-center rounded-full transition z-10" type="button" title="Bagikan">
@@ -534,13 +545,15 @@
         </div>
         {{-- Thumb 1 --}}
         <div class="gallery-thumb">
-            <img src="{{ $wisata->foto_utama ? asset('storage/' . $wisata->foto_utama) : 'https://via.placeholder.com/800x800' }}"
-                 alt="Galeri 2 – {{ $wisata->nama_tempat }}">
+            <img src="{{ $gallery2 }}"
+                 alt="Galeri 2 – {{ $wisata->nama_tempat }}"
+                 onerror="this.onerror=null;this.src='{{ $fallbackPhoto }}';">
         </div>
         {{-- Thumb 2 --}}
         <div class="gallery-thumb">
-            <img src="{{ $wisata->foto_utama ? asset('storage/' . $wisata->foto_utama) : 'https://via.placeholder.com/800x800' }}"
-                 alt="Galeri 3 – {{ $wisata->nama_tempat }}">
+            <img src="{{ $gallery3 }}"
+                 alt="Galeri 3 – {{ $wisata->nama_tempat }}"
+                 onerror="this.onerror=null;this.src='{{ $fallbackPhoto }}';">
         </div>
     </div>
 
@@ -677,9 +690,12 @@
                             @if($ulasan->komentar)
                                 <p class="review-text" style="font-size:13px; color:#4b5563; line-height:1.6; margin:0 0 8px 0;">{{ $ulasan->komentar }}</p>
                             @endif
-                            @if($ulasan->foto)
+                            @php
+                                $ulasanFotoUrl = \App\Support\MediaUrl::review($ulasan->foto);
+                            @endphp
+                            @if($ulasanFotoUrl)
                                 <div style="margin-top:8px;">
-                                    <img src="{{ asset('storage/' . $ulasan->foto) }}" alt="Foto ulasan" style="width:120px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #e5e7eb;">
+                                    <img src="{{ $ulasanFotoUrl }}" alt="Foto ulasan" style="width:120px; height:80px; object-fit:cover; border-radius:8px; border:1px solid #e5e7eb;">
                                 </div>
                             @endif
                         </div>

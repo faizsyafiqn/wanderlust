@@ -82,7 +82,7 @@
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-4">
                                 <div class="w-14 h-14 rounded-xl overflow-hidden border border-gray-200 flex-shrink-0 bg-gray-100">
-                                    <img src="{{ $ticket->foto_tiket ? asset('storage/'.$ticket->foto_tiket) : asset('images/placeholder.jpg') }}"
+                                    <img src="{{ \App\Support\MediaUrl::ticket($ticket->foto_tiket) }}"
                                          class="w-full h-full object-cover"
                                          alt="{{ $ticket->nama_tiket }}">
                                 </div>

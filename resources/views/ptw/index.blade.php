@@ -20,7 +20,7 @@
             <tbody>
                 @foreach($properties as $item)
                 <tr class="border-b hover:bg-gray-50">
-                    <td class="p-4"><img src="{{ asset('storage/'.$item->foto_utama) }}" class="w-20 h-12 object-cover rounded-lg shadow-sm"></td>
+                    <td class="p-4"><img src="{{ \App\Support\MediaUrl::destination($item->foto_utama, $item->nama_tempat, $item->kategori) }}" class="w-20 h-12 object-cover rounded-lg shadow-sm"></td>
                     <td class="p-4 font-bold">{{ $item->nama_tempat }}</td>
                     <td class="p-4">{{ $item->lokasi_kota }}</td>
                     <td class="p-4">

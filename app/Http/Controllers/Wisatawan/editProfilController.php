@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User; 
+use App\Support\MediaUrl;
 use Illuminate\Support\Facades\Storage; 
 
 class editProfilController extends Controller
@@ -41,7 +42,7 @@ class editProfilController extends Controller
         // Aksi: Jika user klik tombol Hapus Foto (Tong Sampah)
         if ($request->input('aksi') == 'hapus_foto') {
             if ($user->foto_profil) {
-                Storage::disk('public')->delete($user->foto_profil);
+                MediaUrl::deletePublicFile($user->foto_profil, ['profile_photos', 'foto_profil']);
                 $user->update(['foto_profil' => null]);
             }
             return redirect()->back()->with('success', 'Foto profil berhasil dihapus.');
@@ -69,10 +70,9 @@ class editProfilController extends Controller
             // Logika Upload Foto Baru
             if ($request->hasFile('foto')) {
                 if ($user->foto_profil) {
-                    Storage::disk('public')->delete($user->foto_profil);
+                    MediaUrl::deletePublicFile($user->foto_profil, ['profile_photos', 'foto_profil']);
                 }
-                $path = $request->file('foto')->store('profile_photos', 'public');
-                $user->foto_profil = $path;
+                $user->foto_profil = MediaUrl::storePublicFile($request->file('foto'), 'profile_photos');
             }
 
             // Update Tabel Users
@@ -117,7 +117,7 @@ class editProfilController extends Controller
         DB::beginTransaction();
         try {
             if ($user->foto_profil) {
-                Storage::disk('public')->delete($user->foto_profil);
+                MediaUrl::deletePublicFile($user->foto_profil, ['profile_photos', 'foto_profil']);
             }
             
             // Logout dulu sebelum hapus data

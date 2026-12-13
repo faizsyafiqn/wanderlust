@@ -91,11 +91,14 @@
                     </div>
 
                     {{-- Organization Photo --}}
-                    @if($mitra->foto_organisasi)
+                    @php
+                        $orgPhotoUrl = \App\Support\MediaUrl::logo($mitra->foto_organisasi) ?? \App\Support\MediaUrl::document($mitra->foto_organisasi);
+                    @endphp
+                    @if($orgPhotoUrl)
                     <div class="mt-6 pt-6 border-t border-gray-200">
                         <p class="text-[9px] font-black text-gray-400 uppercase tracking-wider mb-3">Foto Organisasi</p>
                         <div class="w-full max-w-md h-48 rounded-xl overflow-hidden bg-gray-50 border border-gray-200">
-                            <img src="{{ asset($mitra->foto_organisasi) }}" alt="Foto Organisasi" class="w-full h-full object-cover">
+                            <img src="{{ $orgPhotoUrl }}" alt="Foto Organisasi" class="w-full h-full object-cover">
                         </div>
                     </div>
                     @endif
@@ -113,14 +116,18 @@
                     </h2>
                 </div>
                 <div class="p-6">
+                    @php
+                        $npwpUrl = \App\Support\MediaUrl::document($mitra->npwp);
+                        $siuUrl = \App\Support\MediaUrl::document($mitra->siu);
+                    @endphp
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {{-- NPWP Document --}}
                         <div class="group relative rounded-xl border border-gray-200 overflow-hidden bg-gray-50 hover:border-[#076F82]/40 transition duration-150 cursor-pointer flex flex-col justify-between"
-                             @click="docSrc='{{ $mitra->npwp ? asset($mitra->npwp) : '' }}'; docTitle='Dokumen NPWP'; showDocModal=true">
-                            @if($mitra->npwp)
+                             @click="docSrc='{{ $npwpUrl ?? '' }}'; docTitle='Dokumen NPWP'; showDocModal=true">
+                            @if($npwpUrl)
                                 <div class="h-44 w-full overflow-hidden flex items-center justify-center bg-gray-100">
                                     @if(in_array(strtolower(pathinfo($mitra->npwp, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
-                                        <img src="{{ asset($mitra->npwp) }}" alt="NPWP" class="w-full h-full object-cover">
+                                        <img src="{{ $npwpUrl }}" alt="NPWP" class="w-full h-full object-cover">
                                     @else
                                         <div class="w-full h-full flex flex-col items-center justify-center text-[#076F82] gap-1.5 p-4">
                                             <i class="fas fa-file-pdf text-4xl opacity-50"></i>
@@ -136,7 +143,7 @@
                             @endif
                             <div class="px-4 py-3 bg-white border-t border-gray-200 flex items-center justify-between">
                                 <p class="text-[10px] font-black text-gray-500 uppercase tracking-wider">NPWP</p>
-                                @if($mitra->npwp)
+                                @if($npwpUrl)
                                     <span class="text-[10px] font-black text-[#076F82] uppercase hover:underline">
                                         <i class="fas fa-eye"></i> Pratinjau
                                     </span>
@@ -146,11 +153,11 @@
 
                         {{-- SIU / SIUP Document --}}
                         <div class="group relative rounded-xl border border-gray-200 overflow-hidden bg-gray-50 hover:border-[#076F82]/40 transition duration-150 cursor-pointer flex flex-col justify-between"
-                             @click="docSrc='{{ $mitra->siu ? asset($mitra->siu) : '' }}'; docTitle='Dokumen SIUP / NIB'; showDocModal=true">
-                            @if($mitra->siu)
+                             @click="docSrc='{{ $siuUrl ?? '' }}'; docTitle='Dokumen SIUP / NIB'; showDocModal=true">
+                            @if($siuUrl)
                                 <div class="h-44 w-full overflow-hidden flex items-center justify-center bg-gray-100">
                                     @if(in_array(strtolower(pathinfo($mitra->siu, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'gif', 'webp']))
-                                        <img src="{{ asset($mitra->siu) }}" alt="SIUP" class="w-full h-full object-cover">
+                                        <img src="{{ $siuUrl }}" alt="SIUP" class="w-full h-full object-cover">
                                     @else
                                         <div class="w-full h-full flex flex-col items-center justify-center text-[#076F82] gap-1.5 p-4">
                                             <i class="fas fa-file-pdf text-4xl opacity-50"></i>
@@ -166,7 +173,7 @@
                             @endif
                             <div class="px-4 py-3 bg-white border-t border-gray-200 flex items-center justify-between">
                                 <p class="text-[10px] font-black text-gray-500 uppercase tracking-wider">SIUP / NIB</p>
-                                @if($mitra->siu)
+                                @if($siuUrl)
                                     <span class="text-[10px] font-black text-[#076F82] uppercase hover:underline">
                                         <i class="fas fa-eye"></i> Pratinjau
                                     </span>
