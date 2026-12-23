@@ -1,0 +1,336 @@
+<mxfile host="app.diagrams.net" agent="draw.io" version="24.0.0">
+  <diagram id="class-diagram-wanderlust-revisi" name="Class Diagram Wanderlust">
+    <mxGraphModel dx="2800" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2260" pageHeight="1930" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Frame -->
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;connectable=0;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2220" height="1890" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BARIS 1 (ATAS): ProfilMitra | User | TopUpSaldo ==================== -->
+
+        <!-- 1. ProfilMitra (Baris 1, Kiri) -->
+        <mxCell id="cls_ProfilMitra" value="ProfilMitra" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="132" width="450" height="448" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ProfilMitra_attr" value="- id_mitra : int&lt;br&gt;- user_id : int&lt;br&gt;- nama_usaha : string&lt;br&gt;- alamat_bisnis : text&lt;br&gt;- foto_organisasi : string&lt;br&gt;- dokumen_siu : string&lt;br&gt;- dokumen_npwp : string&lt;br&gt;- status_verifikasi : enum&lt;br&gt;- alasan_penolakan : text&lt;br&gt;- verified_by : int&lt;br&gt;- verified_at : datetime" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_ProfilMitra">
+          <mxGeometry y="48" width="450" height="284" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ProfilMitra_meth" value="+ updateProfilMitra()&lt;br&gt;+ ajukanVerifikasi()&lt;br&gt;+ setujuiMitra()&lt;br&gt;+ tolakMitra()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_ProfilMitra">
+          <mxGeometry y="332" width="450" height="116" as="geometry" />
+        </mxCell>
+
+        <!-- 2. User (Baris 1, Tengah) -->
+        <mxCell id="cls_User" value="User" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="120" width="490" height="472" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_User_attr" value="- id_user : int&lt;br&gt;- nama_lengkap : string&lt;br&gt;- email : string&lt;br&gt;- password : string&lt;br&gt;- no_telepon : string&lt;br&gt;- role : enum&lt;br&gt;- saldo : decimal&lt;br&gt;- pin_pay : string&lt;br&gt;- status_akun : enum&lt;br&gt;- alasan_blokir : text&lt;br&gt;- foto_profil : string" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_User">
+          <mxGeometry y="48" width="490" height="284" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_User_meth" value="+ register()&lt;br&gt;+ login()&lt;br&gt;+ resetPassword()&lt;br&gt;+ updateProfil()&lt;br&gt;+ kelolaStatusAkun()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_User">
+          <mxGeometry y="332" width="490" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- 3. TopUpSaldo (Baris 1, Kanan) -->
+        <mxCell id="cls_TopUpSaldo" value="TopUpSaldo" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="180" width="450" height="352" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_TopUpSaldo_attr" value="- id_topup : int&lt;br&gt;- user_id : int&lt;br&gt;- nominal : decimal&lt;br&gt;- metode_bayar : string&lt;br&gt;- kode_va : string&lt;br&gt;- status : enum&lt;br&gt;- alasan_penolakan : text&lt;br&gt;- tanggal_topup : datetime" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_TopUpSaldo">
+          <mxGeometry y="48" width="450" height="212" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_TopUpSaldo_meth" value="+ ajukanTopUp()&lt;br&gt;+ setujuiTopUp()&lt;br&gt;+ tolakTopUp()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_TopUpSaldo">
+          <mxGeometry y="260" width="450" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BARIS 2 (TENGAH): Favorit | DestinasiWisata | Transaksi ==================== -->
+
+        <!-- 4. Favorit (Baris 2, Kiri) -->
+        <mxCell id="cls_Favorit" value="Favorit" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="860" width="450" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Favorit_attr" value="- id_favorit : int&lt;br&gt;- user_id : int&lt;br&gt;- destinasi_id : int&lt;br&gt;- created_at : datetime" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Favorit">
+          <mxGeometry y="48" width="450" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Favorit_meth" value="+ tambahFavorit()&lt;br&gt;+ hapusFavorit()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Favorit">
+          <mxGeometry y="164" width="450" height="68" as="geometry" />
+        </mxCell>
+
+        <!-- 5. DestinasiWisata (Baris 2, Tengah) -->
+        <mxCell id="cls_DestinasiWisata" value="DestinasiWisata" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="704" width="490" height="544" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DestinasiWisata_attr" value="- id_destinasi : int&lt;br&gt;- user_id : int&lt;br&gt;- nama_destinasi : string&lt;br&gt;- kategori : string&lt;br&gt;- lokasi_kota : string&lt;br&gt;- deskripsi : text&lt;br&gt;- fasilitas : text&lt;br&gt;- jam_operasional : string&lt;br&gt;- alamat : text&lt;br&gt;- koordinat : string&lt;br&gt;- galeri_foto : string&lt;br&gt;- status_verifikasi : enum&lt;br&gt;- alasan_penolakan : text&lt;br&gt;- verified_by : int&lt;br&gt;- verified_at : datetime" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_DestinasiWisata">
+          <mxGeometry y="48" width="490" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_DestinasiWisata_meth" value="+ kelolaDestinasi()&lt;br&gt;+ cariDanFilter()&lt;br&gt;+ verifikasiDestinasi()&lt;br&gt;+ unduhInfoPDF()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_DestinasiWisata">
+          <mxGeometry y="428" width="490" height="116" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Transaksi (Baris 2, Kanan) -->
+        <mxCell id="cls_Transaksi" value="Transaksi" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="704" width="470" height="568" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Transaksi_attr" value="- id_transaksi : int&lt;br&gt;- kode_booking : string&lt;br&gt;- user_id : int&lt;br&gt;- tiket_id : int&lt;br&gt;- tanggal_kunjungan : date&lt;br&gt;- jumlah_tiket : int&lt;br&gt;- total_harga : decimal&lt;br&gt;- qr_code : string&lt;br&gt;- status : enum&lt;br&gt;- alasan_penolakan : text&lt;br&gt;- is_used : boolean&lt;br&gt;- scanned_at : datetime&lt;br&gt;- scanned_by : int" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Transaksi">
+          <mxGeometry y="48" width="470" height="332" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Transaksi_meth" value="+ buatReservasi()&lt;br&gt;+ verifikasiTransaksi()&lt;br&gt;+ tolakTransaksi()&lt;br&gt;+ scanCheckInQR()&lt;br&gt;+ generateETicket()&lt;br&gt;+ monitoringGlobal()&lt;br&gt;+ eksporLaporan()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Transaksi">
+          <mxGeometry y="380" width="470" height="188" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BARIS 3 (BAWAH): Ulasan | PaketTiket | Pembayaran ==================== -->
+
+        <!-- 7. Ulasan (Baris 3, Kiri) -->
+        <mxCell id="cls_Ulasan" value="Ulasan" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1384" width="450" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ulasan_attr" value="- id_ulasan : int&lt;br&gt;- user_id : int&lt;br&gt;- destinasi_id : int&lt;br&gt;- transaksi_id : int&lt;br&gt;- rating : int&lt;br&gt;- komentar : text&lt;br&gt;- foto_ulasan : string" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Ulasan">
+          <mxGeometry y="48" width="450" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Ulasan_meth" value="+ kirimUlasan()&lt;br&gt;+ editUlasan()&lt;br&gt;+ hapusUlasan()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Ulasan">
+          <mxGeometry y="236" width="450" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- 8. PaketTiket (Baris 3, Tengah) -->
+        <mxCell id="cls_PaketTiket" value="PaketTiket" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="870" y="1384" width="490" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PaketTiket_attr" value="- id_tiket : int&lt;br&gt;- destinasi_id : int&lt;br&gt;- nama_paket : string&lt;br&gt;- kategori_pengunjung : string&lt;br&gt;- harga : decimal&lt;br&gt;- kuota_harian : int&lt;br&gt;- status_aktif : boolean" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_PaketTiket">
+          <mxGeometry y="48" width="490" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PaketTiket_meth" value="+ tambahTiket()&lt;br&gt;+ editTiket()&lt;br&gt;+ hapusTiket()&lt;br&gt;+ cekSisaKuota()&lt;br&gt;+ kurangiKuota()&lt;br&gt;+ pulihkanKuota()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_PaketTiket">
+          <mxGeometry y="236" width="490" height="164" as="geometry" />
+        </mxCell>
+
+        <!-- 9. Pembayaran (Baris 3, Kanan) -->
+        <mxCell id="cls_Pembayaran" value="Pembayaran" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=48;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=24;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="1384" width="470" height="328" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Pembayaran_attr" value="- id_pembayaran : int&lt;br&gt;- transaksi_id : int&lt;br&gt;- metode_pembayaran : string&lt;br&gt;- jumlah_pembayaran : decimal&lt;br&gt;- bukti_pembayaran : string&lt;br&gt;- tanggal_bayar : datetime&lt;br&gt;- status_pembayaran : enum" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Pembayaran">
+          <mxGeometry y="48" width="470" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_Pembayaran_meth" value="+ prosesPembayaran()&lt;br&gt;+ unggahBukti()&lt;br&gt;+ perbaruiStatusPembayaran()" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;spacingTop=8;spacingBottom=8;fontFamily=Arial;fontSize=19;fontColor=#000000;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;connectable=0;" vertex="1" parent="cls_Pembayaran">
+          <mxGeometry y="236" width="470" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 12 RELASI ASOSIASI ORTOGONAL ==================== -->
+
+        <!-- R1: User (1) — memiliki — (0..1) ProfilMitra (lurus horizontal ke kiri) -->
+        <mxCell id="r1" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_ProfilMitra" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r1">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r1_t" value="0..1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r1">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R2: User (1) — mengajukan — (0..*) TopUpSaldo (lurus horizontal ke kanan) -->
+        <mxCell id="r2" value="mengajukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_TopUpSaldo" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r2">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r2">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R3: User (1) — menyimpan — (0..*) Favorit (koridor antara Baris 1 & 2) -->
+        <mxCell id="r3" value="menyimpan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_Favorit" parent="1">
+          <mxGeometry x="-0.08" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="968" y="648" />
+              <mxPoint x="375" y="648" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r3">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r3_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r3">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R4: User (1) — mengelola — (0..*) DestinasiWisata (lurus vertikal ke bawah) -->
+        <mxCell id="r4" value="mengelola" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_DestinasiWisata" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r4">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r4">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R5: User (1) — melakukan — (0..*) Transaksi (koridor antara Baris 1 & 2) -->
+        <mxCell id="r5" value="melakukan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_Transaksi" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1262" y="648" />
+              <mxPoint x="1875" y="648" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r5">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r5_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r5">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R6: User (1) — menulis — (0..*) Ulasan (koridor luar atas & kiri) -->
+        <mxCell id="r6" value="menulis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_User" target="cls_Ulasan" parent="1">
+          <mxGeometry x="-0.48" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="968" y="66" />
+              <mxPoint x="80" y="66" />
+              <mxPoint x="80" y="1548" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r6">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r6">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R7: DestinasiWisata (1) — difavoritkan — (0..*) Favorit (lurus horizontal ke kiri) -->
+        <mxCell id="r7" value="difavoritkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_DestinasiWisata" target="cls_Favorit" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r7">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r7_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r7">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R8: DestinasiWisata (1) — memiliki — (0..*) Ulasan (koridor antara Baris 2 & 3) -->
+        <mxCell id="r8" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_DestinasiWisata" target="cls_Ulasan" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="968" y="1316" />
+              <mxPoint x="375" y="1316" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r8">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r8">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-28" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R9: DestinasiWisata (1) — memiliki — (1..*) PaketTiket (lurus vertikal ke bawah) -->
+        <mxCell id="r9" value="memiliki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_DestinasiWisata" target="cls_PaketTiket" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r9">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r9_t" value="1..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r9">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R10: PaketTiket (1) — dipesan pada — (0..*) Transaksi (koridor antara kolom 2 & 3) -->
+        <mxCell id="r10" value="dipesan pada" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_PaketTiket" target="cls_Transaksi" parent="1">
+          <mxGeometry x="-0.26" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="1544" />
+              <mxPoint x="1500" y="1330" />
+              <mxPoint x="1734" y="1330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r10_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r10">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r10_t" value="0..*" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r10">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="-28" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R11: Transaksi (1) — dibayar melalui — (1) Pembayaran (lurus vertikal ke bawah) -->
+        <mxCell id="r11" value="dibayar melalui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_Transaksi" target="cls_Pembayaran" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r11">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r11_t" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r11">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="18" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- R12: Transaksi (1) — menghasilkan — (0..1) Ulasan (koridor luar kanan & bawah) -->
+        <mxCell id="r12" value="menghasilkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#000000;endArrow=none;startArrow=none;endFill=0;fontFamily=Arial;fontSize=18;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.875;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="cls_Transaksi" target="cls_Ulasan" parent="1">
+          <mxGeometry x="0.34" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2180" y="1201" />
+              <mxPoint x="2180" y="1850" />
+              <mxPoint x="375" y="1850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r12_s" value="1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r12">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <mxPoint x="18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r12_t" value="0..1" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="r12">
+          <mxGeometry x="1" relative="1" as="geometry">
+            <mxPoint x="30" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

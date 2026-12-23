@@ -14,7 +14,8 @@ class Administrator extends Model {
 
     protected $fillable = [
         'id_user',
-        'jabatan'
+        'nip',
+        'jabatan',
     ];
 
     public function user() {

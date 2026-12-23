@@ -1,0 +1,317 @@
+<mxfile host="app.diagrams.net" agent="draw.io" version="24.0.0">
+  <diagram id="scan-tiket-qrcode-wanderlust" name="Activity Diagram Scan Tiket (Check-In QR Code)">
+    <mxGraphModel dx="2205" dy="1279" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1900" pageHeight="2680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Frame -->
+        <mxCell id="outer" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1860" height="2640" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane Header Kiri: Pemilik Tempat Wisata (PTW) -->
+        <mxCell id="hdr_l" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Pemilik Tempat Wisata (PTW)&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="600" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Swimlane Header Kanan: Sistem -->
+        <mxCell id="hdr_r" value="&lt;b&gt;&lt;font style=&quot;font-size: 30px;&quot;&gt;Sistem&lt;/font&gt;&lt;/b&gt;" style="text;html=1;strokeColor=#000000;fillColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontFamily=Arial;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="1260" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Horizontal Header Divider -->
+        <mxCell id="hdiv" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="110" as="sourcePoint" />
+            <mxPoint x="1880" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Vertical Swimlane Divider (tepat di x=620 dari y=110 hingga garis bawah outer) -->
+        <mxCell id="vdiv" value="" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=2.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="110" as="sourcePoint" />
+            <mxPoint x="620" y="2660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== TAHAP 1: AKSES MENU & METODE PEMINDAIAN / INPUT KODE ==================== -->
+
+        <!-- Initial Node (PTW, cx=330) -->
+        <mxCell id="initial" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="312" y="128" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Act 1 (PTW, cx=330): Membuka menu Scan Tiket -->
+        <mxCell id="act1" value="Membuka menu &#39;Scan Tiket&#39; pada bilah navigasi Partner Portal" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="100" y="194" width="460" height="108" as="geometry" />
+        </mxCell>
+
+        <!-- Act 2 (Sistem, cx=960): Menampilkan halaman validasi E-Ticket -->
+        <mxCell id="act2" value="Menampilkan halaman validasi E-Ticket (kolom input manual Kode Transaksi / Booking, opsi &#39;Mode Auto Check-In (1 Langkah)&#39;, tombol &#39;Cek / Validasi Tiket&#39;, tombol &#39;Aktifkan Kamera QR&#39;, serta daftar cakupan destinasi milik PTW)" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="660" y="236" width="600" height="228" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 1 (PTW, cx=330): Gunakan kamera QR Code? -->
+        <mxCell id="dec1" value="Gunakan kamera&lt;br&gt;QR Code?" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="160" y="524" width="340" height="176" as="geometry" />
+        </mxCell>
+
+        <!-- Act 3 (PTW - Cabang Ya Kamera QR, cx=330): Mengklik tombol Aktifkan Kamera QR -->
+        <mxCell id="act3" value="Mengklik tombol &#39;Aktifkan Kamera QR&#39; untuk memindai QR Code E-Ticket pengunjung" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="100" y="752" width="460" height="132" as="geometry" />
+        </mxCell>
+
+        <!-- Act 4 (Sistem, cx=960): Memeriksa ketersediaan perangkat kamera & izin akses -->
+        <mxCell id="act4" value="Memeriksa ketersediaan perangkat kamera dan izin akses kamera peramban (html5-qrcode)" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="660" y="860" width="600" height="132" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 2 (Sistem, cx=960): Kamera tersedia & izin diberikan? -->
+        <mxCell id="dec2" value="Kamera tersedia &amp;amp;&lt;br&gt;izin diberikan?" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="770" y="1036" width="380" height="192" as="geometry" />
+        </mxCell>
+
+        <!-- Act 5 (Sistem - Cabang Tidak Kamera, x=1270..1710, cy=1132): Peringatan izin kamera ditolak -->
+        <mxCell id="act5" value="Menampilkan pesan peringatan izin akses kamera ditolak dan mengarahkan PTW mengizinkan kamera pada pengaturan peramban atau menggunakan input manual Kode Transaksi / Booking" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1006" width="440" height="252" as="geometry" />
+        </mxCell>
+
+        <!-- Act 6 (PTW - Cabang Tidak Manual, cx=330): Input kode_transaksi manual -->
+        <mxCell id="act6" value="Mengetikkan kode_transaksi secara manual (serta mengatur opsi &#39;Mode Auto Check-In&#39; bila diperlukan), lalu mengklik &#39;Cek / Validasi Tiket&#39;" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1134" width="460" height="196" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TAHAP 2: NORMALISASI & VALIDASI TIKET ==================== -->
+
+        <!-- Act 7 (Sistem, cx=960): Normalisasi & cek kepemilikan, status bayar & is_used -->
+        <mxCell id="act7" value="Menerima kode_transaksi (hasil scan QR atau input manual), menormalisasi spasi &amp;amp; kapitalisasi kode, serta memeriksa kepemilikan destinasi PTW, status pembayaran &#39;berhasil&#39;, dan status pemakaian (is_used)" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1282" width="600" height="224" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 3 (Sistem, cx=960): Tiket valid, milik PTW & status 'berhasil'? -->
+        <mxCell id="dec3" value="Tiket valid, milik PTW&lt;br&gt;&amp;amp; status &#39;berhasil&#39;?" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="755" y="1544" width="410" height="204" as="geometry" />
+        </mxCell>
+
+        <!-- Act 8 (Sistem - Cabang Tidak Valid, x=1270..1710, cy=1646): Menolak akses masuk -->
+        <mxCell id="act8" value="Menolak akses masuk dan menampilkan pesan peringatan bahwa tiket tidak valid, bukan milik destinasi PTW, atau belum berstatus lunas" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1548" width="440" height="196" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 4 (Sistem, cx=960): Tiket belum dipakai (is_used = false)? -->
+        <mxCell id="dec4" value="Tiket belum dipakai&lt;br&gt;(is_used = false)?" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="775" y="1804" width="370" height="196" as="geometry" />
+        </mxCell>
+
+        <!-- Act 9 (Sistem - Cabang Tidak Sudah Dipakai, x=1270..1710, cy=1902): Menolak check-in ulang -->
+        <mxCell id="act9" value="Menolak check-in ulang untuk mencegah penyalahgunaan tiket dan menampilkan informasi bahwa tiket sudah terpakai beserta waktu check-in sebelumnya" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="1792" width="440" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TAHAP 3: MODE AUTO CHECK-IN / KONFIRMASI & PENCATATAN ATOMIK ==================== -->
+
+        <!-- Decision 5 (Sistem, cx=960): Mode Auto Check-In aktif? -->
+        <mxCell id="dec5" value="Mode Auto Check-In&lt;br&gt;aktif?" style="rhombus;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="775" y="2056" width="370" height="184" as="geometry" />
+        </mxCell>
+
+        <!-- Act 10 (PTW - Cabang Tidak Auto Check-In, cx=330): Meninjau hasil & konfirmasi check-in -->
+        <mxCell id="act10" value="Meninjau hasil validasi tiket dan mengonfirmasi check-in kunjungan" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="100" y="2196" width="460" height="132" as="geometry" />
+        </mxCell>
+
+        <!-- Act 11 (Sistem, cx=960): Pencatatan atomik 1x kunjungan & notifikasi sukses -->
+        <mxCell id="act11" value="Mencatat check-in 1x kunjungan secara atomik (is_used = true, scanned_at, dan scanned_by) ke database Transaksi serta menampilkan notifikasi check-in berhasil" style="rounded=1;arcSize=20;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=24;align=center;verticalAlign=middle;whiteSpace=wrap;spacing=10;spacingLeft=16;spacingRight=16;" vertex="1" parent="1">
+          <mxGeometry x="660" y="2296" width="600" height="164" as="geometry" />
+        </mxCell>
+
+        <!-- Activity Final Node (Sistem, cx=960, cy=2542) -->
+        <mxCell id="final_o" value="" style="ellipse;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;" vertex="1" parent="1">
+          <mxGeometry x="930" y="2512" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="final_i" value="" style="ellipse;aspect=fixed;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="942" y="2524" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES (ALUR ORTOGONAL — 0 PERSILANGAN) ==================== -->
+
+        <!-- E1: initial -> act1 -->
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="initial" target="act1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E2: act1 -> act2 -->
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act1" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E3: act2 -> dec1 -->
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act2" target="dec1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="494" />
+              <mxPoint x="330" y="494" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E4: dec1 -> act3 (Ya (Kamera QR), lurus vertikal di x=330) -->
+        <mxCell id="e4" value="Ya (Kamera QR)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec1" target="act3" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E5: act3 -> act4 -->
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act3" target="act4" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="926" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E6: act4 -> dec2 (lurus vertikal di x=960) -->
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act4" target="dec2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E7: dec2 -> act5 (Tidak) -->
+        <mxCell id="e7" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=center;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec2" target="act5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E8: act5 -> act2 (Koridor KANAN DALAM x=1755 naik lurus ke y=350 masuk sisi kanan act2) -->
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act5" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1755" y="1132" />
+              <mxPoint x="1755" y="350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E9: dec2 -> act7 (Ya, lurus vertikal di x=960) -->
+        <mxCell id="e9" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec2" target="act7" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E10: dec1 -> act6 (Tidak (Manual), Koridor KIRI x=56 turun melewati act3 masuk sisi kiri act6) -->
+        <mxCell id="e10" value="Tidak&lt;br&gt;(Manual)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=center;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec1" target="act6" parent="1">
+          <mxGeometry x="-0.85" relative="1" as="geometry">
+            <mxPoint x="2" y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="56" y="612" />
+              <mxPoint x="56" y="1232" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E11: act6 -> act7 -->
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act6" target="act7" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="1394" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E12: act7 -> dec3 (lurus vertikal di x=960) -->
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act7" target="dec3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- E13: dec3 -> act8 (Tidak) -->
+        <mxCell id="e13" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=center;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec3" target="act8" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E14: act8 -> final_o (Koridor KANAN LUAR x=1840 turun melewati final_o ke y=2608 masuk sisi bawah final_o) -->
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="act8" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1840" y="1646" />
+              <mxPoint x="1840" y="2608" />
+              <mxPoint x="960" y="2608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E15: dec3 -> dec4 (Ya, lurus vertikal di x=960) -->
+        <mxCell id="e15" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec3" target="dec4" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E16: dec4 -> act9 (Tidak (Sudah Dipakai)) -->
+        <mxCell id="e16" value="Tidak&lt;br&gt;(Sudah&lt;br&gt;Dipakai)" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=center;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec4" target="act9" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E17: act9 -> final_o (Koridor KANAN TENGAH x=1795 turun lurus sejajar final_o masuk sisi kanan final_o) -->
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act9" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1795" y="1902" />
+              <mxPoint x="1795" y="2542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E18: dec4 -> dec5 (Ya, lurus vertikal di x=960) -->
+        <mxCell id="e18" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec4" target="dec5" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E19: dec5 -> act10 (Tidak: lurus ke kiri ke x=330 lalu turun masuk sisi atas act10) -->
+        <mxCell id="e19" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=center;verticalAlign=bottom;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec5" target="act10" parent="1">
+          <mxGeometry x="-0.74" relative="1" as="geometry">
+            <mxPoint x="0" y="-10" as="offset" />
+            <Array as="points">
+              <mxPoint x="330" y="2148" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E20: act10 -> act11 -->
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="act10" target="act11" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="330" y="2378" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E21: dec5 -> act11 (Ya, lurus vertikal di x=960) -->
+        <mxCell id="e21" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=Arial;fontSize=20;align=left;verticalAlign=middle;labelBackgroundColor=#FFFFFF;spacingLeft=4;spacingRight=4;" edge="1" source="dec5" target="act11" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- E22: act11 -> final_o (lurus vertikal di x=960) -->
+        <mxCell id="e22" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="act11" target="final_o" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

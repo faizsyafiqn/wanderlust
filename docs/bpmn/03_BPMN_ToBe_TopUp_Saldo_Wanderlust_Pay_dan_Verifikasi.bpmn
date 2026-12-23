@@ -1,14 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Process_Topup_Saldo_Wanderlust_Pay" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.20.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
   <bpmn:collaboration id="Collab_Wanderlust_Topup">
-    <bpmn:participant id="Participant_Wanderlust_Topup" name="Sistem Informasi Pariwisata Wanderlust — Top-Up Saldo Wanderlust Pay &amp; Verifikasi Top-Up (To-Be)" processRef="Process_Topup_Saldo" />
+    <bpmn:participant id="Participant_Wanderlust_Topup" name="Top-Up Saldo Wanderlust Pay &amp; Verifikasi Top-Up (To-Be)" processRef="Process_Topup_Saldo" />
   </bpmn:collaboration>
   <bpmn:process id="Process_Topup_Saldo" isExecutable="false">
     <bpmn:laneSet id="LaneSet_Process_Topup_Saldo">
       <bpmn:lane id="Lane_Wisatawan" name="Wisatawan">
         <bpmn:flowNodeRef>Start_3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_BukaMenuTopup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_AkunAktif</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_AkunSuspended</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_InputTopup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_InputValid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_AjukanTopup</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_BayarCekStatus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_MilikPending</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_BukanPemilik</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_SudahDiproses</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_LihatSaldoBaru</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_TopupOK</bpmn:flowNodeRef>
@@ -18,88 +25,17 @@
       <bpmn:lane id="Lane_Admin" name="Administrator">
         <bpmn:flowNodeRef>UT_VerifTopup</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_KeputusanAdmin</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>UT_AlasanTolak</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_Sistem" name="Sistem Wanderlust (Aplikasi Laravel)">
-        <bpmn:flowNodeRef>ST_CekSesiAkses</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>GW_AkunAktif</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_AkunSuspended</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_MuatHalamanTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_ValidasiTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>GW_InputValid</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_BuatTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_MuatDetailTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>GW_OwnerValid</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_Forbidden403</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_CekStatusVerify</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>GW_StatusVerify</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_Verify403</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_InfoMenungguAdmin</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_MuatPendingTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_ApproveTopup</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_RejectTopup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_SetujuiTopup</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_TolakTopup</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_3" name="Mulai Pengajuan&#10;Top-Up Saldo">
       <bpmn:outgoing>SF3_01</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:userTask id="UT_InputTopup" name="Lihat Saldo &amp; Riwayat,&#10;lalu Isi Nominal &amp; Pilih&#10;Metode Pembayaran">
-      <bpmn:incoming>SF3_05</bpmn:incoming>
-      <bpmn:incoming>SF3_08</bpmn:incoming>
-      <bpmn:outgoing>SF3_06</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:userTask id="UT_BayarCekStatus" name="Lihat Instruksi Pembayaran,&#10;Lakukan Pembayaran &amp;&#10;Cek Status Pembayaran">
-      <bpmn:incoming>SF3_13</bpmn:incoming>
-      <bpmn:outgoing>SF3_14</bpmn:outgoing>
-      <bpmn:property id="Property_UT_BayarCekStatus" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_UT_BayarCekStatus_va">
-        <bpmn:sourceRef>DOR_va_code</bpmn:sourceRef>
-        <bpmn:targetRef>Property_UT_BayarCekStatus</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:userTask>
-    <bpmn:endEvent id="End_SudahDiproses" name="Diarahkan ke Riwayat&#10;Top-Up (Sudah Diproses)">
-      <bpmn:incoming>SF3_17</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:userTask id="UT_LihatSaldoBaru" name="Lihat Saldo Bertambah &amp;&#10;Status 'Berhasil' pada&#10;Riwayat Top-Up">
-      <bpmn:incoming>SF3_25</bpmn:incoming>
-      <bpmn:outgoing>SF3_27</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:endEvent id="End_TopupOK" name="Top-Up Berhasil&#10;(Saldo Bertambah)">
-      <bpmn:incoming>SF3_27</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:userTask id="UT_LihatTolak" name="Lihat Status 'Ditolak' &amp;&#10;Alasan Penolakan pada&#10;Riwayat Top-Up">
-      <bpmn:incoming>SF3_26</bpmn:incoming>
-      <bpmn:outgoing>SF3_28</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:endEvent id="End_TopupTolak" name="Top-Up Ditolak&#10;(Saldo Tetap)">
-      <bpmn:incoming>SF3_28</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:userTask id="UT_VerifTopup" name="Tinjau Antrean Top-Up&#10;Menunggu (Nominal, Metode&#10;&amp; Kode Pembayaran)">
-      <bpmn:incoming>SF3_20</bpmn:incoming>
-      <bpmn:outgoing>SF3_21</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:exclusiveGateway id="GW_KeputusanAdmin" name="Top-Up&#10;Disetujui?">
-      <bpmn:incoming>SF3_21</bpmn:incoming>
-      <bpmn:outgoing>SF3_22</bpmn:outgoing>
-      <bpmn:outgoing>SF3_23</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:userTask id="UT_AlasanTolak" name="Isi Alasan Penolakan&#10;Pengajuan Top-Up">
-      <bpmn:incoming>SF3_23</bpmn:incoming>
-      <bpmn:outgoing>SF3_24</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:serviceTask id="ST_CekSesiAkses" name="Periksa Sesi Login, Peran&#10;Wisatawan &amp; Status Akun Aktif">
+    <bpmn:userTask id="UT_BukaMenuTopup" name="Buka Menu&#10;Top-Up Saldo">
       <bpmn:incoming>SF3_01</bpmn:incoming>
       <bpmn:outgoing>SF3_02</bpmn:outgoing>
-      <bpmn:property id="Property_ST_CekSesiAkses" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_CekSesiAkses_wisatawan">
-        <bpmn:sourceRef>DSR_wisatawan</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_CekSesiAkses</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_CekSesiAkses_users">
-        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_CekSesiAkses</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
+    </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_AkunAktif" name="Akun Aktif &amp;&#10;Peran Wisatawan?">
       <bpmn:incoming>SF3_02</bpmn:incoming>
       <bpmn:outgoing>SF3_03</bpmn:outgoing>
@@ -108,576 +44,379 @@
     <bpmn:endEvent id="End_AkunSuspended" name="Akses Ditolak&#10;(Akun Ditangguhkan /&#10;Bukan Wisatawan)">
       <bpmn:incoming>SF3_03</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="ST_MuatHalamanTopup" name="Muat Saldo Saat Ini, Daftar&#10;Top-Up Menunggu &amp; Riwayat">
+    <bpmn:userTask id="UT_InputTopup" name="Lihat Saldo &amp; Riwayat,&#10;Isi Nominal (&gt;= Rp 10.000)&#10;&amp; Pilih Metode Pembayaran">
       <bpmn:incoming>SF3_04</bpmn:incoming>
-      <bpmn:outgoing>SF3_05</bpmn:outgoing>
-      <bpmn:property id="Property_ST_MuatHalamanTopup" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_MuatHalamanTopup_users">
-        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatHalamanTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatHalamanTopup_topups">
-        <bpmn:sourceRef>DSR_topups</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatHalamanTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_ValidasiTopup" name="Validasi Nominal Bulat&#10;(&gt;= Rp 10.000) &amp; Metode&#10;Pembayaran Wajib Diisi">
       <bpmn:incoming>SF3_06</bpmn:incoming>
-      <bpmn:outgoing>SF3_07</bpmn:outgoing>
-    </bpmn:serviceTask>
+      <bpmn:outgoing>SF3_05</bpmn:outgoing>
+    </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_InputValid" name="Data Pengajuan&#10;Valid?">
+      <bpmn:incoming>SF3_05</bpmn:incoming>
+      <bpmn:outgoing>SF3_06</bpmn:outgoing>
+      <bpmn:outgoing>SF3_07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_AjukanTopup" name="Ajukan Top-Up &amp;&#10;Terima Kode Bayar / VA&#10;(Status 'pending')">
       <bpmn:incoming>SF3_07</bpmn:incoming>
       <bpmn:outgoing>SF3_08</bpmn:outgoing>
-      <bpmn:outgoing>SF3_09</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="ST_BuatTopup" name="Buat Kode Bayar (8807 +&#10;ID Akun + 6 Digit Acak) &amp;&#10;Simpan Top-Up ('pending')">
-      <bpmn:incoming>SF3_09</bpmn:incoming>
-      <bpmn:outgoing>SF3_10</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_BuatTopup_va">
+      <bpmn:dataOutputAssociation id="DOA_UT_AjukanTopup_DSR_topups_buat">
+        <bpmn:targetRef>DSR_topups_buat</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_AjukanTopup_DOR_va_code">
         <bpmn:targetRef>DOR_va_code</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_BuatTopup_topups">
-        <bpmn:targetRef>DSR_topups</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_MuatDetailTopup" name="Periksa Kepemilikan Akun &amp;&#10;Muat Detail Pembayaran Top-Up">
-      <bpmn:incoming>SF3_10</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:userTask id="UT_BayarCekStatus" name="Lihat Instruksi Pembayaran,&#10;Lakukan Pembayaran &amp;&#10;Cek Status Pembayaran">
+      <bpmn:incoming>SF3_08</bpmn:incoming>
+      <bpmn:outgoing>SF3_09</bpmn:outgoing>
+      <bpmn:property id="Property_UT_BayarCekStatus" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_UT_BayarCekStatus_DOR_va_code">
+        <bpmn:sourceRef>DOR_va_code</bpmn:sourceRef>
+        <bpmn:targetRef>Property_UT_BayarCekStatus</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_MilikPending" name="Milik Sendiri &amp;&#10;Masih 'pending'?">
+      <bpmn:incoming>SF3_09</bpmn:incoming>
+      <bpmn:outgoing>SF3_10</bpmn:outgoing>
       <bpmn:outgoing>SF3_11</bpmn:outgoing>
-      <bpmn:property id="Property_ST_MuatDetailTopup" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_MuatDetailTopup_topups">
-        <bpmn:sourceRef>DSR_topups</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatDetailTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="GW_OwnerValid" name="Top-Up Milik&#10;Akun Ini?">
-      <bpmn:incoming>SF3_11</bpmn:incoming>
       <bpmn:outgoing>SF3_12</bpmn:outgoing>
-      <bpmn:outgoing>SF3_13</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="End_Forbidden403" name="Akses Ditolak&#10;(Bukan Pemilik)">
-      <bpmn:incoming>SF3_12</bpmn:incoming>
+    <bpmn:endEvent id="End_BukanPemilik" name="Akses Ditolak&#10;(Bukan Pemilik)">
+      <bpmn:incoming>SF3_10</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="ST_CekStatusVerify" name="Periksa Kepemilikan Akun &amp;&#10;Status Transaksi Top-Up">
-      <bpmn:incoming>SF3_14</bpmn:incoming>
-      <bpmn:outgoing>SF3_15</bpmn:outgoing>
-      <bpmn:property id="Property_ST_CekStatusVerify" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_CekStatusVerify_topups">
-        <bpmn:sourceRef>DSR_topups</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_CekStatusVerify</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:exclusiveGateway id="GW_StatusVerify" name="Kepemilikan &amp;&#10;Status Top-Up?">
+    <bpmn:endEvent id="End_SudahDiproses" name="Diarahkan ke Riwayat&#10;Top-Up (Sudah Diproses)">
+      <bpmn:incoming>SF3_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_LihatSaldoBaru" name="Lihat Saldo Bertambah &amp;&#10;Status 'Berhasil' pada&#10;Riwayat Top-Up">
       <bpmn:incoming>SF3_15</bpmn:incoming>
       <bpmn:outgoing>SF3_16</bpmn:outgoing>
-      <bpmn:outgoing>SF3_17</bpmn:outgoing>
-      <bpmn:outgoing>SF3_18</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="End_Verify403" name="Akses Ditolak&#10;(Bukan Pemilik)">
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_TopupOK" name="Top-Up Berhasil&#10;(Saldo Bertambah)">
       <bpmn:incoming>SF3_16</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:serviceTask id="ST_InfoMenungguAdmin" name="Tampilkan Info Menunggu&#10;Verifikasi Administrator&#10;(Tanpa Persetujuan Otomatis)">
+    <bpmn:userTask id="UT_LihatTolak" name="Lihat Status 'Ditolak' &amp;&#10;Alasan Penolakan pada&#10;Riwayat Top-Up">
       <bpmn:incoming>SF3_18</bpmn:incoming>
       <bpmn:outgoing>SF3_19</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_MuatPendingTopup" name="Muat Antrean Top-Up ('pending')&#10;&amp; Data Akun Wisatawan">
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_TopupTolak" name="Top-Up Ditolak&#10;(Saldo Tetap)">
       <bpmn:incoming>SF3_19</bpmn:incoming>
-      <bpmn:outgoing>SF3_20</bpmn:outgoing>
-      <bpmn:property id="Property_ST_MuatPendingTopup" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_MuatPendingTopup_users">
-        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatPendingTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatPendingTopup_topups">
-        <bpmn:sourceRef>DSR_topups</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatPendingTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_ApproveTopup" name="Pastikan 'pending', Ubah Status&#10;'success' &amp; Tambah Saldo&#10;Akun (+Nominal)">
-      <bpmn:incoming>SF3_22</bpmn:incoming>
-      <bpmn:outgoing>SF3_25</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_ApproveTopup_users">
-        <bpmn:targetRef>DSR_users</bpmn:targetRef>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_VerifTopup" name="Tinjau Antrean Top-Up&#10;Menunggu (Nominal, Metode&#10;&amp; Kode Pembayaran)">
+      <bpmn:incoming>SF3_12</bpmn:incoming>
+      <bpmn:outgoing>SF3_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_KeputusanAdmin" name="Top-Up&#10;Disetujui?">
+      <bpmn:incoming>SF3_13</bpmn:incoming>
+      <bpmn:outgoing>SF3_14</bpmn:outgoing>
+      <bpmn:outgoing>SF3_17</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_SetujuiTopup" name="Setujui Top-Up&#10;(Status 'success') &amp;&#10;Tambah Saldo (+Nominal)">
+      <bpmn:incoming>SF3_14</bpmn:incoming>
+      <bpmn:outgoing>SF3_15</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_SetujuiTopup_DSR_topups_setuju">
+        <bpmn:targetRef>DSR_topups_setuju</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_ApproveTopup_topups">
-        <bpmn:targetRef>DSR_topups</bpmn:targetRef>
+      <bpmn:dataOutputAssociation id="DOA_UT_SetujuiTopup_DSR_users_setuju">
+        <bpmn:targetRef>DSR_users_setuju</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_RejectTopup" name="Pastikan 'pending', Ubah Status&#10;'failed' &amp; Simpan Alasan&#10;Penolakan">
-      <bpmn:incoming>SF3_24</bpmn:incoming>
-      <bpmn:outgoing>SF3_26</bpmn:outgoing>
-      <bpmn:property id="Property_ST_RejectTopup" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_RejectTopup_users">
-        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_RejectTopup</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_RejectTopup_topups">
-        <bpmn:targetRef>DSR_topups</bpmn:targetRef>
+    </bpmn:userTask>
+    <bpmn:userTask id="UT_TolakTopup" name="Isi Alasan Penolakan &amp;&#10;Tolak Top-Up&#10;(Status 'failed')">
+      <bpmn:incoming>SF3_17</bpmn:incoming>
+      <bpmn:outgoing>SF3_18</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_TolakTopup_DSR_topups_tolak">
+        <bpmn:targetRef>DSR_topups_tolak</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
+    </bpmn:userTask>
     <bpmn:dataObject id="DO_va_code" />
-    <bpmn:dataObjectReference id="DOR_va_code" name="Kode Pembayaran / VA&#10;(8807 + ID Akun + 6 Digit Acak)" dataObjectRef="DO_va_code" />
-    <bpmn:dataStoreReference id="DSR_wisatawan" name="db_wanderlust:&#10;wisatawan" dataStoreRef="DS_wisatawan" />
-    <bpmn:dataStoreReference id="DSR_users" name="db_wanderlust:&#10;users" dataStoreRef="DS_users" />
-    <bpmn:dataStoreReference id="DSR_topups" name="db_wanderlust:&#10;topups" dataStoreRef="DS_topups" />
-    <bpmn:sequenceFlow id="SF3_01" sourceRef="Start_3" targetRef="ST_CekSesiAkses" />
-    <bpmn:sequenceFlow id="SF3_02" sourceRef="ST_CekSesiAkses" targetRef="GW_AkunAktif" />
-    <bpmn:sequenceFlow id="SF3_03" sourceRef="GW_AkunAktif" targetRef="End_AkunSuspended" name="Ditangguhkan /&#10;Bukan Wisatawan" />
-    <bpmn:sequenceFlow id="SF3_04" sourceRef="GW_AkunAktif" targetRef="ST_MuatHalamanTopup" name="Ya (Aktif)" />
-    <bpmn:sequenceFlow id="SF3_05" sourceRef="ST_MuatHalamanTopup" targetRef="UT_InputTopup" />
-    <bpmn:sequenceFlow id="SF3_06" sourceRef="UT_InputTopup" targetRef="ST_ValidasiTopup" />
-    <bpmn:sequenceFlow id="SF3_07" sourceRef="ST_ValidasiTopup" targetRef="GW_InputValid" />
-    <bpmn:sequenceFlow id="SF3_08" sourceRef="GW_InputValid" targetRef="UT_InputTopup" name="Tidak Valid&#10;(Perbaiki Data)" />
-    <bpmn:sequenceFlow id="SF3_09" sourceRef="GW_InputValid" targetRef="ST_BuatTopup" name="Ya (Valid)" />
-    <bpmn:sequenceFlow id="SF3_10" sourceRef="ST_BuatTopup" targetRef="ST_MuatDetailTopup" />
-    <bpmn:sequenceFlow id="SF3_11" sourceRef="ST_MuatDetailTopup" targetRef="GW_OwnerValid" />
-    <bpmn:sequenceFlow id="SF3_12" sourceRef="GW_OwnerValid" targetRef="End_Forbidden403" name="Bukan Milik Akun" />
-    <bpmn:sequenceFlow id="SF3_13" sourceRef="GW_OwnerValid" targetRef="UT_BayarCekStatus" name="Ya (Milik Sendiri)" />
-    <bpmn:sequenceFlow id="SF3_14" sourceRef="UT_BayarCekStatus" targetRef="ST_CekStatusVerify" />
-    <bpmn:sequenceFlow id="SF3_15" sourceRef="ST_CekStatusVerify" targetRef="GW_StatusVerify" />
-    <bpmn:sequenceFlow id="SF3_16" sourceRef="GW_StatusVerify" targetRef="End_Verify403" name="Bukan Milik Akun" />
-    <bpmn:sequenceFlow id="SF3_17" sourceRef="GW_StatusVerify" targetRef="End_SudahDiproses" name="Sudah Diproses&#10;(Bukan 'pending')" />
-    <bpmn:sequenceFlow id="SF3_18" sourceRef="GW_StatusVerify" targetRef="ST_InfoMenungguAdmin" name="Milik Sendiri &amp;&#10;Masih 'pending'" />
-    <bpmn:sequenceFlow id="SF3_19" sourceRef="ST_InfoMenungguAdmin" targetRef="ST_MuatPendingTopup" />
-    <bpmn:sequenceFlow id="SF3_20" sourceRef="ST_MuatPendingTopup" targetRef="UT_VerifTopup" />
-    <bpmn:sequenceFlow id="SF3_21" sourceRef="UT_VerifTopup" targetRef="GW_KeputusanAdmin" />
-    <bpmn:sequenceFlow id="SF3_22" sourceRef="GW_KeputusanAdmin" targetRef="ST_ApproveTopup" name="Disetujui" />
-    <bpmn:sequenceFlow id="SF3_23" sourceRef="GW_KeputusanAdmin" targetRef="UT_AlasanTolak" name="Ditolak" />
-    <bpmn:sequenceFlow id="SF3_24" sourceRef="UT_AlasanTolak" targetRef="ST_RejectTopup" />
-    <bpmn:sequenceFlow id="SF3_25" sourceRef="ST_ApproveTopup" targetRef="UT_LihatSaldoBaru" />
-    <bpmn:sequenceFlow id="SF3_26" sourceRef="ST_RejectTopup" targetRef="UT_LihatTolak" />
-    <bpmn:sequenceFlow id="SF3_27" sourceRef="UT_LihatSaldoBaru" targetRef="End_TopupOK" />
-    <bpmn:sequenceFlow id="SF3_28" sourceRef="UT_LihatTolak" targetRef="End_TopupTolak" />
-    <bpmn:textAnnotation id="Ann_Scope">
-      <bpmn:text>Aturan Bisnis &amp; Referensi Codebase (To-Be):
-• Akses Wisatawan (/topup, /topup/{id}, /topup/{id}/verify): dilindungi auth, peran 'wisatawan', dan cek akun tidak 'suspended' (CheckSuspendedAccount).
-• Pengajuan (TopupController::store): nominal bilangan bulat &gt;= Rp 10.000 &amp; metode wajib; kode bayar 8807 + ID akun (3 digit) + 6 digit acak; status awal 'pending'.
-• Kepemilikan &amp; Cek Status (show/verify): hanya milik akun (id_user, HTTP 403 bila bukan pemilik); verify tidak menyetujui otomatis status 'pending', dan mengarahkan ke riwayat /topup bila sudah diproses.
-• Verifikasi Admin (/admin/verifikasi-topup, AdminTopupController): hanya memproses 'pending'; setujui -&gt; 'success' + tambah users.saldo; tolak -&gt; 'failed' + simpan alasan_penolakan.</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="Assoc_Ann_Scope" sourceRef="UT_VerifTopup" targetRef="Ann_Scope" />
+    <bpmn:dataObjectReference id="DOR_va_code" name="Kode Pembayaran / VA&#10;(8807 + ID Akun +&#10;6 Digit Acak)" dataObjectRef="DO_va_code" />
+    <bpmn:dataStoreReference id="DSR_topups_buat" name="DB: Topups" dataStoreRef="DS_topups" />
+    <bpmn:dataStoreReference id="DSR_topups_setuju" name="DB: Topups" dataStoreRef="DS_topups" />
+    <bpmn:dataStoreReference id="DSR_users_setuju" name="DB: Users" dataStoreRef="DS_users" />
+    <bpmn:dataStoreReference id="DSR_topups_tolak" name="DB: Topups" dataStoreRef="DS_topups" />
+    <bpmn:sequenceFlow id="SF3_01" sourceRef="Start_3" targetRef="UT_BukaMenuTopup" />
+    <bpmn:sequenceFlow id="SF3_02" sourceRef="UT_BukaMenuTopup" targetRef="GW_AkunAktif" />
+    <bpmn:sequenceFlow id="SF3_03" name="Ditangguhkan /&#10;Bukan Wisatawan" sourceRef="GW_AkunAktif" targetRef="End_AkunSuspended" />
+    <bpmn:sequenceFlow id="SF3_04" name="Ya (Aktif)" sourceRef="GW_AkunAktif" targetRef="UT_InputTopup" />
+    <bpmn:sequenceFlow id="SF3_05" sourceRef="UT_InputTopup" targetRef="GW_InputValid" />
+    <bpmn:sequenceFlow id="SF3_06" name="Tidak Valid (Perbaiki Data)" sourceRef="GW_InputValid" targetRef="UT_InputTopup" />
+    <bpmn:sequenceFlow id="SF3_07" name="Ya (Valid)" sourceRef="GW_InputValid" targetRef="UT_AjukanTopup" />
+    <bpmn:sequenceFlow id="SF3_08" sourceRef="UT_AjukanTopup" targetRef="UT_BayarCekStatus" />
+    <bpmn:sequenceFlow id="SF3_09" sourceRef="UT_BayarCekStatus" targetRef="GW_MilikPending" />
+    <bpmn:sequenceFlow id="SF3_10" name="Bukan Milik Akun" sourceRef="GW_MilikPending" targetRef="End_BukanPemilik" />
+    <bpmn:sequenceFlow id="SF3_11" name="Sudah Diproses&#10;(Bukan 'pending')" sourceRef="GW_MilikPending" targetRef="End_SudahDiproses" />
+    <bpmn:sequenceFlow id="SF3_12" name="Ya (Menunggu&#10;Verifikasi Admin)" sourceRef="GW_MilikPending" targetRef="UT_VerifTopup" />
+    <bpmn:sequenceFlow id="SF3_13" sourceRef="UT_VerifTopup" targetRef="GW_KeputusanAdmin" />
+    <bpmn:sequenceFlow id="SF3_14" name="Disetujui" sourceRef="GW_KeputusanAdmin" targetRef="UT_SetujuiTopup" />
+    <bpmn:sequenceFlow id="SF3_15" sourceRef="UT_SetujuiTopup" targetRef="UT_LihatSaldoBaru" />
+    <bpmn:sequenceFlow id="SF3_16" sourceRef="UT_LihatSaldoBaru" targetRef="End_TopupOK" />
+    <bpmn:sequenceFlow id="SF3_17" name="Ditolak" sourceRef="GW_KeputusanAdmin" targetRef="UT_TolakTopup" />
+    <bpmn:sequenceFlow id="SF3_18" sourceRef="UT_TolakTopup" targetRef="UT_LihatTolak" />
+    <bpmn:sequenceFlow id="SF3_19" sourceRef="UT_LihatTolak" targetRef="End_TopupTolak" />
   </bpmn:process>
-  <bpmn:dataStore id="DS_wisatawan" name="db_wanderlust:&#10;wisatawan" />
-  <bpmn:dataStore id="DS_users" name="db_wanderlust:&#10;users" />
-  <bpmn:dataStore id="DS_topups" name="db_wanderlust:&#10;topups" />
+  <bpmn:dataStore id="DS_topups" name="DB: Topups" />
+  <bpmn:dataStore id="DS_users" name="DB: Users" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_Process_Topup_Saldo">
     <bpmndi:BPMNPlane id="BPMNPlane_Process_Topup_Saldo" bpmnElement="Collab_Wanderlust_Topup">
       <bpmndi:BPMNShape id="Participant_Wanderlust_Topup_di" bpmnElement="Participant_Wanderlust_Topup" isHorizontal="true">
-        <dc:Bounds x="40" y="40" width="3810" height="1070" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="44" y="52" width="22" height="1046" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="40" y="40" width="2320" height="680" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Wisatawan_di" bpmnElement="Lane_Wisatawan" isHorizontal="true">
-        <dc:Bounds x="70" y="40" width="3780" height="320" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="52" width="22" height="296" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="70" y="40" width="2290" height="382" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
-        <dc:Bounds x="70" y="360" width="3780" height="180" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="372" width="22" height="156" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Sistem_di" bpmnElement="Lane_Sistem" isHorizontal="true">
-        <dc:Bounds x="70" y="540" width="3780" height="570" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="552" width="22" height="546" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="70" y="422" width="2290" height="298" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_3_di" bpmnElement="Start_3">
-        <dc:Bounds x="152" y="147" width="36" height="36" />
+        <dc:Bounds x="136" y="222" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="114" y="189" width="112" height="34" />
+          <dc:Bounds x="106" y="264" width="96" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_InputTopup_di" bpmnElement="UT_InputTopup">
-        <dc:Bounds x="910" y="123" width="212" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DOR_va_code_di" bpmnElement="DOR_va_code">
-        <dc:Bounds x="1394" y="56" width="36" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1182" y="62" width="202" height="38" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_BayarCekStatus_di" bpmnElement="UT_BayarCekStatus">
-        <dc:Bounds x="1940" y="123" width="214" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_SudahDiproses_di" bpmnElement="End_SudahDiproses">
-        <dc:Bounds x="2209" y="147" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2255" y="146" width="162" height="38" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Ann_Scope_di" bpmnElement="Ann_Scope">
-        <dc:Bounds x="2460" y="60" width="620" height="206" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_LihatSaldoBaru_di" bpmnElement="UT_LihatSaldoBaru">
-        <dc:Bounds x="3184" y="123" width="206" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_TopupOK_di" bpmnElement="End_TopupOK">
-        <dc:Bounds x="3442" y="147" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3394" y="189" width="132" height="36" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_LihatTolak_di" bpmnElement="UT_LihatTolak">
-        <dc:Bounds x="3466" y="243" width="206" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_TopupTolak_di" bpmnElement="End_TopupTolak">
-        <dc:Bounds x="3722" y="267" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3678" y="309" width="124" height="36" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_VerifTopup_di" bpmnElement="UT_VerifTopup">
-        <dc:Bounds x="2646" y="408" width="224" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="GW_KeputusanAdmin_di" bpmnElement="GW_KeputusanAdmin" isMarkerVisible="true">
-        <dc:Bounds x="2970" y="425" width="50" height="50" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2951" y="378" width="88" height="36" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="UT_AlasanTolak_di" bpmnElement="UT_AlasanTolak">
-        <dc:Bounds x="3184" y="408" width="208" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_CekSesiAkses_di" bpmnElement="ST_CekSesiAkses">
-        <dc:Bounds x="260" y="598" width="216" height="84" />
+      <bpmndi:BPMNShape id="UT_BukaMenuTopup_di" bpmnElement="UT_BukaMenuTopup">
+        <dc:Bounds x="216" y="200" width="128" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_AkunAktif_di" bpmnElement="GW_AkunAktif" isMarkerVisible="true">
-        <dc:Bounds x="512" y="615" width="50" height="50" />
+        <dc:Bounds x="380" y="215" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="480" y="558" width="114" height="36" />
+          <dc:Bounds x="348" y="175" width="114" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_AkunSuspended_di" bpmnElement="End_AkunSuspended">
-        <dc:Bounds x="519" y="736" width="36" height="36" />
+        <dc:Bounds x="387" y="336" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="462" y="778" width="150" height="52" />
+          <dc:Bounds x="236" y="330" width="142" height="48" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_MuatHalamanTopup_di" bpmnElement="ST_MuatHalamanTopup">
-        <dc:Bounds x="646" y="598" width="212" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_ValidasiTopup_di" bpmnElement="ST_ValidasiTopup">
-        <dc:Bounds x="910" y="598" width="212" height="84" />
+      <bpmndi:BPMNShape id="UT_InputTopup_di" bpmnElement="UT_InputTopup">
+        <dc:Bounds x="536" y="200" width="184" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_InputValid_di" bpmnElement="GW_InputValid" isMarkerVisible="true">
-        <dc:Bounds x="1170" y="615" width="50" height="50" />
+        <dc:Bounds x="756" y="215" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1139" y="672" width="112" height="36" />
+          <dc:Bounds x="732" y="272" width="98" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_BuatTopup_di" bpmnElement="ST_BuatTopup">
-        <dc:Bounds x="1304" y="598" width="216" height="84" />
+      <bpmndi:BPMNShape id="UT_AjukanTopup_di" bpmnElement="UT_AjukanTopup">
+        <dc:Bounds x="902" y="200" width="168" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_MuatDetailTopup_di" bpmnElement="ST_MuatDetailTopup">
-        <dc:Bounds x="1568" y="598" width="216" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="GW_OwnerValid_di" bpmnElement="GW_OwnerValid" isMarkerVisible="true">
-        <dc:Bounds x="1832" y="615" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_topups_buat_di" bpmnElement="DSR_topups_buat">
+        <dc:Bounds x="961" y="110" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1804" y="558" width="106" height="36" />
+          <dc:Bounds x="949" y="86" width="74" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_Forbidden403_di" bpmnElement="End_Forbidden403">
-        <dc:Bounds x="1839" y="736" width="36" height="36" />
+      <bpmndi:BPMNShape id="DOR_va_code_di" bpmnElement="DOR_va_code">
+        <dc:Bounds x="1092" y="304" width="36" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1795" y="778" width="124" height="36" />
+          <dc:Bounds x="1036" y="360" width="148" height="48" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_CekStatusVerify_di" bpmnElement="ST_CekStatusVerify">
-        <dc:Bounds x="1940" y="598" width="214" height="84" />
+      <bpmndi:BPMNShape id="UT_BayarCekStatus_di" bpmnElement="UT_BayarCekStatus">
+        <dc:Bounds x="1146" y="200" width="188" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="GW_StatusVerify_di" bpmnElement="GW_StatusVerify" isMarkerVisible="true">
-        <dc:Bounds x="2202" y="615" width="50" height="50" />
+      <bpmndi:BPMNShape id="GW_MilikPending_di" bpmnElement="GW_MilikPending" isMarkerVisible="true">
+        <dc:Bounds x="1380" y="215" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2244" y="558" width="116" height="36" />
+          <dc:Bounds x="1278" y="290" width="112" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_Verify403_di" bpmnElement="End_Verify403">
-        <dc:Bounds x="2209" y="736" width="36" height="36" />
+      <bpmndi:BPMNShape id="End_BukanPemilik_di" bpmnElement="End_BukanPemilik">
+        <dc:Bounds x="1387" y="100" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2165" y="778" width="124" height="36" />
+          <dc:Bounds x="1354" y="60" width="102" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_InfoMenungguAdmin_di" bpmnElement="ST_InfoMenungguAdmin">
-        <dc:Bounds x="2386" y="598" width="216" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_MuatPendingTopup_di" bpmnElement="ST_MuatPendingTopup">
-        <dc:Bounds x="2646" y="598" width="224" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_ApproveTopup_di" bpmnElement="ST_ApproveTopup">
-        <dc:Bounds x="2883" y="598" width="224" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_RejectTopup_di" bpmnElement="ST_RejectTopup">
-        <dc:Bounds x="3176" y="598" width="224" height="84" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_wisatawan_di" bpmnElement="DSR_wisatawan">
-        <dc:Bounds x="304" y="988" width="50" height="50" />
+      <bpmndi:BPMNShape id="End_SudahDiproses_di" bpmnElement="End_SudahDiproses">
+        <dc:Bounds x="1582" y="222" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="271" y="1044" width="116" height="36" />
+          <dc:Bounds x="1524" y="264" width="152" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_users_di" bpmnElement="DSR_users">
-        <dc:Bounds x="677" y="988" width="50" height="50" />
+      <bpmndi:BPMNShape id="UT_LihatSaldoBaru_di" bpmnElement="UT_LihatSaldoBaru">
+        <dc:Bounds x="1702" y="100" width="176" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_TopupOK_di" bpmnElement="End_TopupOK">
+        <dc:Bounds x="1926" y="122" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="644" y="1044" width="116" height="36" />
+          <dc:Bounds x="1886" y="164" width="116" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_topups_di" bpmnElement="DSR_topups">
-        <dc:Bounds x="2022" y="988" width="50" height="50" />
+      <bpmndi:BPMNShape id="UT_LihatTolak_di" bpmnElement="UT_LihatTolak">
+        <dc:Bounds x="2002" y="236" width="178" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_TopupTolak_di" bpmnElement="End_TopupTolak">
+        <dc:Bounds x="2234" y="258" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1989" y="1044" width="116" height="36" />
+          <dc:Bounds x="2204" y="300" width="96" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_VerifTopup_di" bpmnElement="UT_VerifTopup">
+        <dc:Bounds x="1315" y="460" width="180" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_KeputusanAdmin_di" bpmnElement="GW_KeputusanAdmin" isMarkerVisible="true">
+        <dc:Bounds x="1546" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1533" y="437" width="76" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_SetujuiTopup_di" bpmnElement="UT_SetujuiTopup">
+        <dc:Bounds x="1702" y="460" width="176" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_topups_setuju_di" bpmnElement="DSR_topups_setuju">
+        <dc:Bounds x="1718" y="578" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1706" y="632" width="74" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_users_setuju_di" bpmnElement="DSR_users_setuju">
+        <dc:Bounds x="1812" y="578" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1804" y="632" width="66" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_TolakTopup_di" bpmnElement="UT_TolakTopup">
+        <dc:Bounds x="2005" y="460" width="172" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_topups_tolak_di" bpmnElement="DSR_topups_tolak">
+        <dc:Bounds x="2066" y="578" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2054" y="632" width="74" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SF3_01_di" bpmnElement="SF3_01">
-        <di:waypoint x="188" y="165" />
-        <di:waypoint x="238" y="165" />
-        <di:waypoint x="238" y="640" />
-        <di:waypoint x="260" y="640" />
+        <di:waypoint x="172" y="240" />
+        <di:waypoint x="216" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_02_di" bpmnElement="SF3_02">
-        <di:waypoint x="476" y="640" />
-        <di:waypoint x="512" y="640" />
+        <di:waypoint x="344" y="240" />
+        <di:waypoint x="380" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_03_di" bpmnElement="SF3_03">
-        <di:waypoint x="537" y="665" />
-        <di:waypoint x="537" y="736" />
+        <di:waypoint x="405" y="265" />
+        <di:waypoint x="405" y="336" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="546" y="682" width="118" height="36" />
+          <dc:Bounds x="414" y="282" width="108" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_04_di" bpmnElement="SF3_04">
-        <di:waypoint x="562" y="640" />
-        <di:waypoint x="646" y="640" />
+        <di:waypoint x="430" y="240" />
+        <di:waypoint x="536" y="240" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="574" y="615" width="60" height="20" />
+          <dc:Bounds x="450" y="218" width="66" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_05_di" bpmnElement="SF3_05">
-        <di:waypoint x="858" y="640" />
-        <di:waypoint x="884" y="640" />
-        <di:waypoint x="884" y="165" />
-        <di:waypoint x="910" y="165" />
+        <di:waypoint x="720" y="240" />
+        <di:waypoint x="756" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_06_di" bpmnElement="SF3_06">
-        <di:waypoint x="1016" y="207" />
-        <di:waypoint x="1016" y="598" />
+        <di:waypoint x="781" y="215" />
+        <di:waypoint x="781" y="146" />
+        <di:waypoint x="628" y="146" />
+        <di:waypoint x="628" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="617" y="122" width="176" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_07_di" bpmnElement="SF3_07">
-        <di:waypoint x="1122" y="640" />
-        <di:waypoint x="1170" y="640" />
+        <di:waypoint x="806" y="240" />
+        <di:waypoint x="902" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="821" y="218" width="66" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_08_di" bpmnElement="SF3_08">
-        <di:waypoint x="1195" y="615" />
-        <di:waypoint x="1195" y="165" />
-        <di:waypoint x="1122" y="165" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1205" y="256" width="110" height="36" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="1070" y="240" />
+        <di:waypoint x="1146" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_09_di" bpmnElement="SF3_09">
-        <di:waypoint x="1220" y="640" />
-        <di:waypoint x="1304" y="640" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1232" y="615" width="60" height="20" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="1334" y="240" />
+        <di:waypoint x="1380" y="240" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_10_di" bpmnElement="SF3_10">
-        <di:waypoint x="1520" y="640" />
-        <di:waypoint x="1568" y="640" />
+        <di:waypoint x="1405" y="215" />
+        <di:waypoint x="1405" y="136" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1414" y="166" width="108" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_11_di" bpmnElement="SF3_11">
-        <di:waypoint x="1784" y="640" />
-        <di:waypoint x="1832" y="640" />
+        <di:waypoint x="1430" y="240" />
+        <di:waypoint x="1582" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1448" y="202" width="116" height="32" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_12_di" bpmnElement="SF3_12">
-        <di:waypoint x="1857" y="665" />
-        <di:waypoint x="1857" y="736" />
+        <di:waypoint x="1405" y="265" />
+        <di:waypoint x="1405" y="460" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1866" y="689" width="114" height="20" />
+          <dc:Bounds x="1414" y="344" width="110" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_13_di" bpmnElement="SF3_13">
-        <di:waypoint x="1882" y="640" />
-        <di:waypoint x="1912" y="640" />
-        <di:waypoint x="1912" y="165" />
-        <di:waypoint x="1940" y="165" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1792" y="398" width="112" height="22" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="1495" y="500" />
+        <di:waypoint x="1546" y="500" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_14_di" bpmnElement="SF3_14">
-        <di:waypoint x="2047" y="207" />
-        <di:waypoint x="2047" y="598" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_15_di" bpmnElement="SF3_15">
-        <di:waypoint x="2154" y="640" />
-        <di:waypoint x="2202" y="640" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_16_di" bpmnElement="SF3_16">
-        <di:waypoint x="2227" y="665" />
-        <di:waypoint x="2227" y="736" />
+        <di:waypoint x="1596" y="500" />
+        <di:waypoint x="1702" y="500" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2236" y="689" width="114" height="20" />
+          <dc:Bounds x="1619" y="478" width="60" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF3_15_di" bpmnElement="SF3_15">
+        <di:waypoint x="1790" y="460" />
+        <di:waypoint x="1790" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF3_16_di" bpmnElement="SF3_16">
+        <di:waypoint x="1878" y="140" />
+        <di:waypoint x="1926" y="140" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_17_di" bpmnElement="SF3_17">
-        <di:waypoint x="2227" y="615" />
-        <di:waypoint x="2227" y="183" />
+        <di:waypoint x="1571" y="525" />
+        <di:waypoint x="1571" y="686" />
+        <di:waypoint x="1946" y="686" />
+        <di:waypoint x="1946" y="500" />
+        <di:waypoint x="2005" y="500" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2238" y="256" width="120" height="36" />
+          <dc:Bounds x="1580" y="560" width="48" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_18_di" bpmnElement="SF3_18">
-        <di:waypoint x="2252" y="640" />
-        <di:waypoint x="2386" y="640" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2264" y="602" width="112" height="34" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="2091" y="460" />
+        <di:waypoint x="2091" y="316" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF3_19_di" bpmnElement="SF3_19">
-        <di:waypoint x="2602" y="640" />
-        <di:waypoint x="2646" y="640" />
+        <di:waypoint x="2180" y="276" />
+        <di:waypoint x="2234" y="276" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_20_di" bpmnElement="SF3_20">
-        <di:waypoint x="2758" y="598" />
-        <di:waypoint x="2758" y="492" />
+      <bpmndi:BPMNEdge id="DOA_UT_AjukanTopup_DSR_topups_buat_di" bpmnElement="DOA_UT_AjukanTopup_DSR_topups_buat">
+        <di:waypoint x="986" y="200" />
+        <di:waypoint x="986" y="160" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_21_di" bpmnElement="SF3_21">
-        <di:waypoint x="2870" y="450" />
-        <di:waypoint x="2970" y="450" />
+      <bpmndi:BPMNEdge id="DOA_UT_SetujuiTopup_DSR_topups_setuju_di" bpmnElement="DOA_UT_SetujuiTopup_DSR_topups_setuju">
+        <di:waypoint x="1743" y="540" />
+        <di:waypoint x="1743" y="578" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_22_di" bpmnElement="SF3_22">
-        <di:waypoint x="2995" y="475" />
-        <di:waypoint x="2995" y="598" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3004" y="507" width="64" height="20" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="DOA_UT_SetujuiTopup_DSR_users_setuju_di" bpmnElement="DOA_UT_SetujuiTopup_DSR_users_setuju">
+        <di:waypoint x="1837" y="540" />
+        <di:waypoint x="1837" y="578" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_23_di" bpmnElement="SF3_23">
-        <di:waypoint x="3020" y="450" />
-        <di:waypoint x="3184" y="450" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3036" y="425" width="56" height="20" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="DOA_UT_TolakTopup_DSR_topups_tolak_di" bpmnElement="DOA_UT_TolakTopup_DSR_topups_tolak">
+        <di:waypoint x="2091" y="540" />
+        <di:waypoint x="2091" y="578" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_24_di" bpmnElement="SF3_24">
-        <di:waypoint x="3288" y="492" />
-        <di:waypoint x="3288" y="598" />
+      <bpmndi:BPMNEdge id="DOA_UT_AjukanTopup_DOR_va_code_di" bpmnElement="DOA_UT_AjukanTopup_DOR_va_code">
+        <di:waypoint x="986" y="280" />
+        <di:waypoint x="986" y="329" />
+        <di:waypoint x="1092" y="329" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_25_di" bpmnElement="SF3_25">
-        <di:waypoint x="3107" y="640" />
-        <di:waypoint x="3144" y="640" />
-        <di:waypoint x="3144" y="165" />
-        <di:waypoint x="3184" y="165" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_26_di" bpmnElement="SF3_26">
-        <di:waypoint x="3400" y="640" />
-        <di:waypoint x="3432" y="640" />
-        <di:waypoint x="3432" y="285" />
-        <di:waypoint x="3466" y="285" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_27_di" bpmnElement="SF3_27">
-        <di:waypoint x="3390" y="165" />
-        <di:waypoint x="3442" y="165" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF3_28_di" bpmnElement="SF3_28">
-        <di:waypoint x="3672" y="285" />
-        <di:waypoint x="3722" y="285" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_BuatTopup_va_di" bpmnElement="DOA_ST_BuatTopup_va">
-        <di:waypoint x="1412" y="598" />
-        <di:waypoint x="1412" y="106" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_UT_BayarCekStatus_va_di" bpmnElement="DIA_UT_BayarCekStatus_va">
-        <di:waypoint x="1430" y="81" />
-        <di:waypoint x="2047" y="81" />
-        <di:waypoint x="2047" y="123" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_CekSesiAkses_wisatawan_di" bpmnElement="DIA_ST_CekSesiAkses_wisatawan">
-        <di:waypoint x="329" y="988" />
-        <di:waypoint x="329" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_CekSesiAkses_users_di" bpmnElement="DIA_ST_CekSesiAkses_users">
-        <di:waypoint x="688" y="988" />
-        <di:waypoint x="688" y="858" />
-        <di:waypoint x="410" y="858" />
-        <di:waypoint x="410" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatHalamanTopup_users_di" bpmnElement="DIA_ST_MuatHalamanTopup_users">
-        <di:waypoint x="702" y="988" />
-        <di:waypoint x="702" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatHalamanTopup_topups_di" bpmnElement="DIA_ST_MuatHalamanTopup_topups">
-        <di:waypoint x="2022" y="1022" />
-        <di:waypoint x="1986" y="1022" />
-        <di:waypoint x="1986" y="946" />
-        <di:waypoint x="814" y="946" />
-        <di:waypoint x="814" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_BuatTopup_topups_di" bpmnElement="DOA_ST_BuatTopup_topups">
-        <di:waypoint x="1412" y="682" />
-        <di:waypoint x="1412" y="930" />
-        <di:waypoint x="2004" y="930" />
-        <di:waypoint x="2004" y="1004" />
-        <di:waypoint x="2022" y="1004" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatDetailTopup_topups_di" bpmnElement="DIA_ST_MuatDetailTopup_topups">
-        <di:waypoint x="2033" y="988" />
-        <di:waypoint x="2033" y="914" />
-        <di:waypoint x="1676" y="914" />
-        <di:waypoint x="1676" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_CekStatusVerify_topups_di" bpmnElement="DIA_ST_CekStatusVerify_topups">
-        <di:waypoint x="2047" y="988" />
-        <di:waypoint x="2047" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatPendingTopup_users_di" bpmnElement="DIA_ST_MuatPendingTopup_users">
-        <di:waypoint x="716" y="988" />
-        <di:waypoint x="716" y="858" />
-        <di:waypoint x="2702" y="858" />
-        <di:waypoint x="2702" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatPendingTopup_topups_di" bpmnElement="DIA_ST_MuatPendingTopup_topups">
-        <di:waypoint x="2061" y="988" />
-        <di:waypoint x="2061" y="914" />
-        <di:waypoint x="2814" y="914" />
-        <di:waypoint x="2814" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_ApproveTopup_users_di" bpmnElement="DOA_ST_ApproveTopup_users">
-        <di:waypoint x="2939" y="682" />
-        <di:waypoint x="2939" y="874" />
-        <di:waypoint x="745" y="874" />
-        <di:waypoint x="745" y="1004" />
-        <di:waypoint x="727" y="1004" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_ApproveTopup_topups_di" bpmnElement="DOA_ST_ApproveTopup_topups">
-        <di:waypoint x="3051" y="682" />
-        <di:waypoint x="3051" y="930" />
-        <di:waypoint x="2090" y="930" />
-        <di:waypoint x="2090" y="1004" />
-        <di:waypoint x="2072" y="1004" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_RejectTopup_users_di" bpmnElement="DIA_ST_RejectTopup_users">
-        <di:waypoint x="727" y="1022" />
-        <di:waypoint x="763" y="1022" />
-        <di:waypoint x="763" y="890" />
-        <di:waypoint x="3232" y="890" />
-        <di:waypoint x="3232" y="682" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_RejectTopup_topups_di" bpmnElement="DOA_ST_RejectTopup_topups">
-        <di:waypoint x="3344" y="682" />
-        <di:waypoint x="3344" y="946" />
-        <di:waypoint x="2108" y="946" />
-        <di:waypoint x="2108" y="1022" />
-        <di:waypoint x="2072" y="1022" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Assoc_Ann_Scope_di" bpmnElement="Assoc_Ann_Scope">
-        <di:waypoint x="2758" y="408" />
-        <di:waypoint x="2758" y="266" />
+      <bpmndi:BPMNEdge id="DIA_UT_BayarCekStatus_DOR_va_code_di" bpmnElement="DIA_UT_BayarCekStatus_DOR_va_code">
+        <di:waypoint x="1128" y="329" />
+        <di:waypoint x="1240" y="329" />
+        <di:waypoint x="1240" y="280" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

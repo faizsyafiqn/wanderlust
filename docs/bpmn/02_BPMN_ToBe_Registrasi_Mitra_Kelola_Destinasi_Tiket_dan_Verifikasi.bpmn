@@ -1,971 +1,712 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_Process_Mitra_Destinasi_Tiket" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.20.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
   <bpmn:collaboration id="Collab_Wanderlust_Mitra_Destinasi">
-    <bpmn:participant id="Participant_Wanderlust_Mitra_Destinasi" name="Sistem Informasi Pariwisata Wanderlust — Registrasi Mitra PTW, Pengelolaan Destinasi &amp; Tiket, serta Verifikasi Admin (To-Be)" processRef="Process_Mitra_Destinasi_Tiket" />
+    <bpmn:participant id="Participant_Wanderlust_Mitra_Destinasi" name="Registrasi Mitra PTW, Pengelolaan Destinasi &amp; Tiket, serta Verifikasi Admin (To-Be)" processRef="Process_Mitra_Destinasi_Tiket" />
   </bpmn:collaboration>
   <bpmn:process id="Process_Mitra_Destinasi_Tiket" isExecutable="false">
     <bpmn:laneSet id="LaneSet_Process_Mitra_Destinasi_Tiket">
-      <bpmn:lane id="Lane_CalonMitra" name="Wisatawan / Calon Mitra PTW">
+      <bpmn:lane id="Lane_PTW" name="Pemilik Tempat Wisata">
         <bpmn:flowNodeRef>Start_2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_DaftarAkun</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_PTW" name="Pemilik Tempat Wisata (PTW)">
         <bpmn:flowNodeRef>UT_LengkapiProfil</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_RevisiMitra</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_MitraTolak</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_KelolaDest</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_AksiDest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_HapusDest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_DestHapus</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_InputDest</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_RevisiDest</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_DestTolak</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_KelolaTiket</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_AksiTiket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_SimpanTiket</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_SiapJual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_HapusTiket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_TiketHapus</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_Admin" name="Administrator">
         <bpmn:flowNodeRef>UT_AuditMitra</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_MitraOK</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_TolakMitra</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_SetujuMitra</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_AuditDest</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>GW_DestOK</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>UT_TolakDest</bpmn:flowNodeRef>
-      </bpmn:lane>
-      <bpmn:lane id="Lane_Sistem" name="Sistem Wanderlust (Aplikasi Laravel)">
-        <bpmn:flowNodeRef>ST_SimpanAkun</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_SimpanProfil</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_MuatMitra</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_SetujuMitra</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_TolakMitra</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_HapusDest</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_DestHapus</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_SimpanDest</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_MuatDest</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_SetujuDest</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_TolakDest</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_HapusTiket</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>End_TiketHapus</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>ST_SimpanTiket</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>UT_SetujuDest</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="Start_2" name="Mulai Pengajuan&#10;Mitra PTW">
       <bpmn:outgoing>SF2_01</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:userTask id="UT_DaftarAkun" name="Daftar Akun Mitra PTW&#10;(Isi Data Registrasi &amp;&#10;Pilih Peran 'pemilik')">
+    <bpmn:userTask id="UT_DaftarAkun" name="Daftar Akun&#10;Mitra PTW (Peran 'pemilik',&#10;Status 'pending')">
       <bpmn:incoming>SF2_01</bpmn:incoming>
       <bpmn:outgoing>SF2_02</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_DaftarAkun_DSR_users_daftar">
+        <bpmn:targetRef>DSR_users_daftar</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_DaftarAkun_DSR_ptw_daftar">
+        <bpmn:targetRef>DSR_ptw_daftar</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
     </bpmn:userTask>
-    <bpmn:userTask id="UT_LengkapiProfil" name="Lengkapi atau Perbarui&#10;Profil &amp; Dokumen Mitra&#10;(SIU, NPWP, Logo, Foto)">
-      <bpmn:incoming>SF2_03</bpmn:incoming>
-      <bpmn:incoming>SF2_11</bpmn:incoming>
-      <bpmn:outgoing>SF2_04</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_UT_LengkapiProfil_1">
+    <bpmn:userTask id="UT_LengkapiProfil" name="Lengkapi / Perbarui&#10;Profil &amp; Dokumen Mitra&#10;(SIU, NPWP, Logo, Foto)">
+      <bpmn:incoming>SF2_02</bpmn:incoming>
+      <bpmn:incoming>SF2_07</bpmn:incoming>
+      <bpmn:outgoing>SF2_03</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_LengkapiProfil_DSR_users_profil">
+        <bpmn:targetRef>DSR_users_profil</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_LengkapiProfil_DSR_ptw_profil">
+        <bpmn:targetRef>DSR_ptw_profil</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_LengkapiProfil_DOR_dok_mitra">
         <bpmn:targetRef>DOR_dok_mitra</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_RevisiMitra" name="Revisi Profil &amp;&#10;Dokumen?">
-      <bpmn:incoming>SF2_10</bpmn:incoming>
-      <bpmn:outgoing>SF2_11</bpmn:outgoing>
-      <bpmn:outgoing>SF2_12</bpmn:outgoing>
+      <bpmn:incoming>SF2_06</bpmn:incoming>
+      <bpmn:outgoing>SF2_07</bpmn:outgoing>
+      <bpmn:outgoing>SF2_08</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="End_MitraTolak" name="Pengajuan Mitra&#10;Ditolak">
-      <bpmn:incoming>SF2_12</bpmn:incoming>
+      <bpmn:incoming>SF2_08</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="UT_KelolaDest" name="Kelola Daftar Destinasi&#10;Milik PTW (Tambah,&#10;Ubah, atau Hapus)">
-      <bpmn:incoming>SF2_14</bpmn:incoming>
-      <bpmn:incoming>SF2_26</bpmn:incoming>
-      <bpmn:outgoing>SF2_15</bpmn:outgoing>
+    <bpmn:userTask id="UT_KelolaDest" name="Kelola Daftar&#10;Destinasi Milik PTW&#10;(Tambah, Ubah,&#10;atau Hapus)">
+      <bpmn:incoming>SF2_10</bpmn:incoming>
+      <bpmn:incoming>SF2_19</bpmn:incoming>
+      <bpmn:outgoing>SF2_11</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_AksiDest" name="Aksi&#10;Destinasi?">
-      <bpmn:incoming>SF2_15</bpmn:incoming>
-      <bpmn:outgoing>SF2_16</bpmn:outgoing>
-      <bpmn:outgoing>SF2_18</bpmn:outgoing>
+      <bpmn:incoming>SF2_11</bpmn:incoming>
+      <bpmn:outgoing>SF2_12</bpmn:outgoing>
+      <bpmn:outgoing>SF2_14</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:userTask id="UT_InputDest" name="Isi / Ubah Destinasi,&#10;Fasilitas, Jam Buka,&#10;Koordinat &amp; Galeri Foto">
-      <bpmn:incoming>SF2_18</bpmn:incoming>
-      <bpmn:outgoing>SF2_19</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_UT_InputDest_4">
+    <bpmn:userTask id="UT_HapusDest" name="Hapus Destinasi&#10;beserta Foto Utama&#10;&amp; Galeri">
+      <bpmn:incoming>SF2_12</bpmn:incoming>
+      <bpmn:outgoing>SF2_13</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_HapusDest_DSR_wisata_hapus">
+        <bpmn:targetRef>DSR_wisata_hapus</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_HapusDest_DSR_foto_hapus">
+        <bpmn:targetRef>DSR_foto_hapus</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_DestHapus" name="Destinasi &amp;&#10;Foto Dihapus">
+      <bpmn:incoming>SF2_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_InputDest" name="Isi / Ubah Destinasi,&#10;Fasilitas, Jam Buka,&#10;Koordinat &amp; Galeri Foto&#10;(Status 'pending')">
+      <bpmn:incoming>SF2_14</bpmn:incoming>
+      <bpmn:outgoing>SF2_15</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_InputDest_DSR_wisata_simpan">
+        <bpmn:targetRef>DSR_wisata_simpan</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_InputDest_DSR_foto_simpan">
+        <bpmn:targetRef>DSR_foto_simpan</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_UT_InputDest_DOR_konten_dest">
         <bpmn:targetRef>DOR_konten_dest</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_RevisiDest" name="Revisi&#10;Destinasi?">
-      <bpmn:incoming>SF2_25</bpmn:incoming>
-      <bpmn:outgoing>SF2_26</bpmn:outgoing>
-      <bpmn:outgoing>SF2_27</bpmn:outgoing>
+      <bpmn:incoming>SF2_18</bpmn:incoming>
+      <bpmn:outgoing>SF2_19</bpmn:outgoing>
+      <bpmn:outgoing>SF2_20</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="End_DestTolak" name="Destinasi Ditolak&#10;(Tidak Dipublikasikan)">
-      <bpmn:incoming>SF2_27</bpmn:incoming>
+      <bpmn:incoming>SF2_20</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:userTask id="UT_KelolaTiket" name="Kelola Paket Tiket PTW&#10;(Tambah, Ubah, Hapus:&#10;Harga, Stok &amp; Status)">
-      <bpmn:incoming>SF2_29</bpmn:incoming>
-      <bpmn:outgoing>SF2_30</bpmn:outgoing>
+    <bpmn:userTask id="UT_KelolaTiket" name="Kelola Paket Tiket PTW&#10;(Tambah, Ubah, Hapus)">
+      <bpmn:incoming>SF2_22</bpmn:incoming>
+      <bpmn:outgoing>SF2_23</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_AksiTiket" name="Aksi Paket&#10;Tiket?">
-      <bpmn:incoming>SF2_30</bpmn:incoming>
-      <bpmn:outgoing>SF2_31</bpmn:outgoing>
-      <bpmn:outgoing>SF2_33</bpmn:outgoing>
+      <bpmn:incoming>SF2_23</bpmn:incoming>
+      <bpmn:outgoing>SF2_24</bpmn:outgoing>
+      <bpmn:outgoing>SF2_26</bpmn:outgoing>
     </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_SimpanTiket" name="Simpan Paket Tiket&#10;(Harga, Akhir Pekan,&#10;Stok &amp; Status Aktif)">
+      <bpmn:incoming>SF2_24</bpmn:incoming>
+      <bpmn:outgoing>SF2_25</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_SimpanTiket_DSR_tiket_simpan">
+        <bpmn:targetRef>DSR_tiket_simpan</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
     <bpmn:endEvent id="End_SiapJual" name="Destinasi Disetujui &amp;&#10;Paket Tiket Siap Dijual">
-      <bpmn:incoming>SF2_32</bpmn:incoming>
+      <bpmn:incoming>SF2_25</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="UT_HapusTiket" name="Hapus Paket Tiket&#10;beserta Foto Tiket">
+      <bpmn:incoming>SF2_26</bpmn:incoming>
+      <bpmn:outgoing>SF2_27</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_HapusTiket_DSR_tiket_hapus">
+        <bpmn:targetRef>DSR_tiket_hapus</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_TiketHapus" name="Paket Tiket&#10;Dihapus">
+      <bpmn:incoming>SF2_27</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="UT_AuditMitra" name="Tinjau &amp; Verifikasi&#10;Profil serta Dokumen&#10;Legalitas Mitra PTW">
-      <bpmn:incoming>SF2_06</bpmn:incoming>
-      <bpmn:outgoing>SF2_07</bpmn:outgoing>
+      <bpmn:incoming>SF2_03</bpmn:incoming>
+      <bpmn:outgoing>SF2_04</bpmn:outgoing>
       <bpmn:property id="Property_UT_AuditMitra" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_UT_AuditMitra_3">
+      <bpmn:dataInputAssociation id="DIA_UT_AuditMitra_DOR_dok_mitra">
         <bpmn:sourceRef>DOR_dok_mitra</bpmn:sourceRef>
         <bpmn:targetRef>Property_UT_AuditMitra</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_MitraOK" name="Pengajuan Mitra&#10;Disetujui?">
-      <bpmn:incoming>SF2_07</bpmn:incoming>
-      <bpmn:outgoing>SF2_08</bpmn:outgoing>
-      <bpmn:outgoing>SF2_13</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:userTask id="UT_TolakMitra" name="Isi Alasan Penolakan&#10;Pengajuan Mitra (wajib,&#10;minimal 10 karakter)">
-      <bpmn:incoming>SF2_08</bpmn:incoming>
+      <bpmn:incoming>SF2_04</bpmn:incoming>
+      <bpmn:outgoing>SF2_05</bpmn:outgoing>
       <bpmn:outgoing>SF2_09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_TolakMitra" name="Isi Alasan Penolakan&#10;(min. 10 karakter) &amp;&#10;Tolak Mitra&#10;(Status 'ditolak')">
+      <bpmn:incoming>SF2_05</bpmn:incoming>
+      <bpmn:outgoing>SF2_06</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_TolakMitra_DSR_ptw_tolak">
+        <bpmn:targetRef>DSR_ptw_tolak</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
     </bpmn:userTask>
-    <bpmn:userTask id="UT_AuditDest" name="Tinjau Kelayakan Konten&#10;&amp; Verifikasi Pengajuan&#10;Destinasi Wisata">
-      <bpmn:incoming>SF2_21</bpmn:incoming>
-      <bpmn:outgoing>SF2_22</bpmn:outgoing>
+    <bpmn:userTask id="UT_SetujuMitra" name="Setujui Pengajuan Mitra&#10;(Status 'disetujui')">
+      <bpmn:incoming>SF2_09</bpmn:incoming>
+      <bpmn:outgoing>SF2_10</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_SetujuMitra_DSR_ptw_setuju">
+        <bpmn:targetRef>DSR_ptw_setuju</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="UT_AuditDest" name="Tinjau Kelayakan&#10;Konten &amp; Verifikasi&#10;Pengajuan Destinasi&#10;Wisata">
+      <bpmn:incoming>SF2_15</bpmn:incoming>
+      <bpmn:outgoing>SF2_16</bpmn:outgoing>
       <bpmn:property id="Property_UT_AuditDest" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_UT_AuditDest_6">
+      <bpmn:dataInputAssociation id="DIA_UT_AuditDest_DOR_konten_dest">
         <bpmn:sourceRef>DOR_konten_dest</bpmn:sourceRef>
         <bpmn:targetRef>Property_UT_AuditDest</bpmn:targetRef>
       </bpmn:dataInputAssociation>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="GW_DestOK" name="Destinasi&#10;Disetujui?">
-      <bpmn:incoming>SF2_22</bpmn:incoming>
-      <bpmn:outgoing>SF2_23</bpmn:outgoing>
-      <bpmn:outgoing>SF2_28</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:userTask id="UT_TolakDest" name="Isi Alasan Penolakan&#10;Destinasi (wajib,&#10;minimal 10 karakter)">
-      <bpmn:incoming>SF2_23</bpmn:incoming>
-      <bpmn:outgoing>SF2_24</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:serviceTask id="ST_SimpanAkun" name="Validasi &amp; Buat Akun&#10;Mitra (role='pemilik',&#10;status_akun='pending')">
-      <bpmn:incoming>SF2_02</bpmn:incoming>
-      <bpmn:outgoing>SF2_03</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanAkun_10">
-        <bpmn:targetRef>DSR_users</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanAkun_11">
-        <bpmn:targetRef>DSR_pemilik_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_SimpanProfil" name="Validasi &amp; Simpan Data&#10;Profil PTW, Foto Profil &amp;&#10;Berkas SIU, NPWP, Logo">
-      <bpmn:incoming>SF2_04</bpmn:incoming>
-      <bpmn:outgoing>SF2_05</bpmn:outgoing>
-      <bpmn:property id="Property_ST_SimpanProfil" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_SimpanProfil_2">
-        <bpmn:sourceRef>DOR_dok_mitra</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_SimpanProfil</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanProfil_12">
-        <bpmn:targetRef>DSR_users</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanProfil_13">
-        <bpmn:targetRef>DSR_pemilik_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_MuatMitra" name="Muat Daftar &amp; Detail&#10;Pengajuan Mitra PTW&#10;untuk Verifikasi Admin">
-      <bpmn:incoming>SF2_05</bpmn:incoming>
-      <bpmn:outgoing>SF2_06</bpmn:outgoing>
-      <bpmn:property id="Property_ST_MuatMitra" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_MuatMitra_14">
-        <bpmn:sourceRef>DSR_users</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatMitra</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatMitra_15">
-        <bpmn:sourceRef>DSR_administrator</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatMitra</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatMitra_16">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatMitra</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_SetujuMitra" name="Ubah Status 'disetujui',&#10;Kosongkan Alasan, Catat&#10;verified_by &amp; verified_at">
-      <bpmn:incoming>SF2_13</bpmn:incoming>
-      <bpmn:outgoing>SF2_14</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_SetujuMitra_17">
-        <bpmn:targetRef>DSR_pemilik_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_TolakMitra" name="Ubah Status 'ditolak',&#10;Simpan Alasan, Catat&#10;verified_by &amp; verified_at">
-      <bpmn:incoming>SF2_09</bpmn:incoming>
-      <bpmn:outgoing>SF2_10</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_TolakMitra_18">
-        <bpmn:targetRef>DSR_pemilik_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_HapusDest" name="Periksa Milik PTW &amp;&#10;Hapus Destinasi beserta&#10;Foto Utama &amp; Galeri">
       <bpmn:incoming>SF2_16</bpmn:incoming>
       <bpmn:outgoing>SF2_17</bpmn:outgoing>
-      <bpmn:property id="Property_ST_HapusDest" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_HapusDest_19">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_HapusDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_HapusDest_20">
-        <bpmn:targetRef>DSR_foto_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_HapusDest_21">
-        <bpmn:targetRef>DSR_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:endEvent id="End_DestHapus" name="Destinasi &amp;&#10;Foto Dihapus">
-      <bpmn:incoming>SF2_17</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="ST_SimpanDest" name="Cek Milik PTW, Simpan&#10;Destinasi, Foto Utama &amp;&#10;Galeri (status='pending')">
-      <bpmn:incoming>SF2_19</bpmn:incoming>
-      <bpmn:outgoing>SF2_20</bpmn:outgoing>
-      <bpmn:property id="Property_ST_SimpanDest" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_SimpanDest_5">
-        <bpmn:sourceRef>DOR_konten_dest</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_SimpanDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_SimpanDest_22">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_SimpanDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanDest_23">
-        <bpmn:targetRef>DSR_foto_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanDest_24">
-        <bpmn:targetRef>DSR_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_MuatDest" name="Muat Daftar Pengajuan&#10;Destinasi ('pending') &amp;&#10;Galeri Foto untuk Admin">
-      <bpmn:incoming>SF2_20</bpmn:incoming>
       <bpmn:outgoing>SF2_21</bpmn:outgoing>
-      <bpmn:property id="Property_ST_MuatDest" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_MuatDest_25">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatDest_26">
-        <bpmn:sourceRef>DSR_foto_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatDest_27">
-        <bpmn:sourceRef>DSR_administrator</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_MuatDest_28">
-        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_MuatDest</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_SetujuDest" name="Ubah Status 'approved',&#10;Kosongkan Alasan, Catat&#10;verified_by &amp; verified_at">
-      <bpmn:incoming>SF2_28</bpmn:incoming>
-      <bpmn:outgoing>SF2_29</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_SetujuDest_29">
-        <bpmn:targetRef>DSR_tempat_wisata</bpmn:targetRef>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="UT_TolakDest" name="Isi Alasan Penolakan&#10;(min. 10 karakter) &amp;&#10;Tolak Destinasi&#10;(Status 'rejected')">
+      <bpmn:incoming>SF2_17</bpmn:incoming>
+      <bpmn:outgoing>SF2_18</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_TolakDest_DSR_wisata_tolak">
+        <bpmn:targetRef>DSR_wisata_tolak</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_TolakDest" name="Ubah Status 'rejected',&#10;Simpan Alasan, Catat&#10;verified_by &amp; verified_at">
-      <bpmn:incoming>SF2_24</bpmn:incoming>
-      <bpmn:outgoing>SF2_25</bpmn:outgoing>
-      <bpmn:dataOutputAssociation id="DOA_ST_TolakDest_30">
-        <bpmn:targetRef>DSR_tempat_wisata</bpmn:targetRef>
+    </bpmn:userTask>
+    <bpmn:userTask id="UT_SetujuDest" name="Setujui Destinasi Wisata&#10;(Status 'approved')">
+      <bpmn:incoming>SF2_21</bpmn:incoming>
+      <bpmn:outgoing>SF2_22</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_UT_SetujuDest_DSR_wisata_setuju">
+        <bpmn:targetRef>DSR_wisata_setuju</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="ST_HapusTiket" name="Periksa Milik PTW &amp;&#10;Hapus Paket Tiket&#10;beserta Foto Tiket">
-      <bpmn:incoming>SF2_33</bpmn:incoming>
-      <bpmn:outgoing>SF2_34</bpmn:outgoing>
-      <bpmn:property id="Property_ST_HapusTiket" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_HapusTiket_31">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_HapusTiket</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_HapusTiket_32">
-        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_HapusTiket</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_HapusTiket_33">
-        <bpmn:targetRef>DSR_tiket_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
-    <bpmn:endEvent id="End_TiketHapus" name="Paket Tiket&#10;Dihapus">
-      <bpmn:incoming>SF2_34</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="ST_SimpanTiket" name="Periksa Milik PTW &amp;&#10;Simpan Tiket (Harga,&#10;Akhir Pekan, Stok &amp; Aktif)">
-      <bpmn:incoming>SF2_31</bpmn:incoming>
-      <bpmn:outgoing>SF2_32</bpmn:outgoing>
-      <bpmn:property id="Property_ST_SimpanTiket" name="__targetRef_placeholder" />
-      <bpmn:dataInputAssociation id="DIA_ST_SimpanTiket_34">
-        <bpmn:sourceRef>DSR_pemilik_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_SimpanTiket</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataInputAssociation id="DIA_ST_SimpanTiket_35">
-        <bpmn:sourceRef>DSR_tempat_wisata</bpmn:sourceRef>
-        <bpmn:targetRef>Property_ST_SimpanTiket</bpmn:targetRef>
-      </bpmn:dataInputAssociation>
-      <bpmn:dataOutputAssociation id="DOA_ST_SimpanTiket_36">
-        <bpmn:targetRef>DSR_tiket_tempat_wisata</bpmn:targetRef>
-      </bpmn:dataOutputAssociation>
-    </bpmn:serviceTask>
+    </bpmn:userTask>
     <bpmn:dataObject id="DO_dok_mitra" />
     <bpmn:dataObjectReference id="DOR_dok_mitra" name="Profil Bisnis &amp; Dokumen&#10;Legalitas (SIU, NPWP,&#10;Logo, Foto Profil)" dataObjectRef="DO_dok_mitra" />
     <bpmn:dataObject id="DO_konten_dest" />
     <bpmn:dataObjectReference id="DOR_konten_dest" name="Konten Destinasi &amp;&#10;Galeri Foto&#10;(JPG/PNG, maks. 10 MB)" dataObjectRef="DO_konten_dest" />
-    <bpmn:dataStoreReference id="DSR_users" name="db_wanderlust:&#10;users" dataStoreRef="DS_users" />
-    <bpmn:dataStoreReference id="DSR_administrator" name="db_wanderlust:&#10;administrator" dataStoreRef="DS_administrator" />
-    <bpmn:dataStoreReference id="DSR_pemilik_tempat_wisata" name="db_wanderlust:&#10;pemilik_tempat_wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
-    <bpmn:dataStoreReference id="DSR_foto_tempat_wisata" name="db_wanderlust:&#10;foto_tempat_wisata" dataStoreRef="DS_foto_tempat_wisata" />
-    <bpmn:dataStoreReference id="DSR_tempat_wisata" name="db_wanderlust:&#10;tempat_wisata" dataStoreRef="DS_tempat_wisata" />
-    <bpmn:dataStoreReference id="DSR_tiket_tempat_wisata" name="db_wanderlust:&#10;tiket_tempat_wisata" dataStoreRef="DS_tiket_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_users_daftar" name="DB: Users" dataStoreRef="DS_users" />
+    <bpmn:dataStoreReference id="DSR_ptw_daftar" name="DB: Pemilik&#10;Tempat Wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_users_profil" name="DB: Users" dataStoreRef="DS_users" />
+    <bpmn:dataStoreReference id="DSR_ptw_profil" name="DB: Pemilik&#10;Tempat Wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_ptw_tolak" name="DB: Pemilik&#10;Tempat Wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_ptw_setuju" name="DB: Pemilik&#10;Tempat Wisata" dataStoreRef="DS_pemilik_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_wisata_hapus" name="DB: Tempat&#10;Wisata" dataStoreRef="DS_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_foto_hapus" name="DB: Foto&#10;Tempat Wisata" dataStoreRef="DS_foto_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_wisata_simpan" name="DB: Tempat&#10;Wisata" dataStoreRef="DS_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_foto_simpan" name="DB: Foto&#10;Tempat Wisata" dataStoreRef="DS_foto_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_wisata_tolak" name="DB: Tempat&#10;Wisata" dataStoreRef="DS_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_wisata_setuju" name="DB: Tempat&#10;Wisata" dataStoreRef="DS_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_tiket_simpan" name="DB: Tiket&#10;Tempat Wisata" dataStoreRef="DS_tiket_tempat_wisata" />
+    <bpmn:dataStoreReference id="DSR_tiket_hapus" name="DB: Tiket&#10;Tempat Wisata" dataStoreRef="DS_tiket_tempat_wisata" />
     <bpmn:sequenceFlow id="SF2_01" sourceRef="Start_2" targetRef="UT_DaftarAkun" />
-    <bpmn:sequenceFlow id="SF2_02" sourceRef="UT_DaftarAkun" targetRef="ST_SimpanAkun" />
-    <bpmn:sequenceFlow id="SF2_03" sourceRef="ST_SimpanAkun" targetRef="UT_LengkapiProfil" />
-    <bpmn:sequenceFlow id="SF2_04" sourceRef="UT_LengkapiProfil" targetRef="ST_SimpanProfil" />
-    <bpmn:sequenceFlow id="SF2_05" sourceRef="ST_SimpanProfil" targetRef="ST_MuatMitra" />
-    <bpmn:sequenceFlow id="SF2_06" sourceRef="ST_MuatMitra" targetRef="UT_AuditMitra" />
-    <bpmn:sequenceFlow id="SF2_07" sourceRef="UT_AuditMitra" targetRef="GW_MitraOK" />
-    <bpmn:sequenceFlow id="SF2_08" sourceRef="GW_MitraOK" targetRef="UT_TolakMitra" name="Ditolak" />
-    <bpmn:sequenceFlow id="SF2_09" sourceRef="UT_TolakMitra" targetRef="ST_TolakMitra" />
-    <bpmn:sequenceFlow id="SF2_10" sourceRef="ST_TolakMitra" targetRef="GW_RevisiMitra" />
-    <bpmn:sequenceFlow id="SF2_11" sourceRef="GW_RevisiMitra" targetRef="UT_LengkapiProfil" name="Ya (Revisi)" />
-    <bpmn:sequenceFlow id="SF2_12" sourceRef="GW_RevisiMitra" targetRef="End_MitraTolak" name="Tidak" />
-    <bpmn:sequenceFlow id="SF2_13" sourceRef="GW_MitraOK" targetRef="ST_SetujuMitra" name="Disetujui" />
-    <bpmn:sequenceFlow id="SF2_14" sourceRef="ST_SetujuMitra" targetRef="UT_KelolaDest" />
-    <bpmn:sequenceFlow id="SF2_15" sourceRef="UT_KelolaDest" targetRef="GW_AksiDest" />
-    <bpmn:sequenceFlow id="SF2_16" sourceRef="GW_AksiDest" targetRef="ST_HapusDest" name="Hapus" />
-    <bpmn:sequenceFlow id="SF2_17" sourceRef="ST_HapusDest" targetRef="End_DestHapus" />
-    <bpmn:sequenceFlow id="SF2_18" sourceRef="GW_AksiDest" targetRef="UT_InputDest" name="Tambah / Ubah" />
-    <bpmn:sequenceFlow id="SF2_19" sourceRef="UT_InputDest" targetRef="ST_SimpanDest" />
-    <bpmn:sequenceFlow id="SF2_20" sourceRef="ST_SimpanDest" targetRef="ST_MuatDest" />
-    <bpmn:sequenceFlow id="SF2_21" sourceRef="ST_MuatDest" targetRef="UT_AuditDest" />
-    <bpmn:sequenceFlow id="SF2_22" sourceRef="UT_AuditDest" targetRef="GW_DestOK" />
-    <bpmn:sequenceFlow id="SF2_23" sourceRef="GW_DestOK" targetRef="UT_TolakDest" name="Ditolak" />
-    <bpmn:sequenceFlow id="SF2_24" sourceRef="UT_TolakDest" targetRef="ST_TolakDest" />
-    <bpmn:sequenceFlow id="SF2_25" sourceRef="ST_TolakDest" targetRef="GW_RevisiDest" />
-    <bpmn:sequenceFlow id="SF2_26" sourceRef="GW_RevisiDest" targetRef="UT_KelolaDest" name="Ya (Revisi)" />
-    <bpmn:sequenceFlow id="SF2_27" sourceRef="GW_RevisiDest" targetRef="End_DestTolak" name="Tidak" />
-    <bpmn:sequenceFlow id="SF2_28" sourceRef="GW_DestOK" targetRef="ST_SetujuDest" name="Disetujui" />
-    <bpmn:sequenceFlow id="SF2_29" sourceRef="ST_SetujuDest" targetRef="UT_KelolaTiket" />
-    <bpmn:sequenceFlow id="SF2_30" sourceRef="UT_KelolaTiket" targetRef="GW_AksiTiket" />
-    <bpmn:sequenceFlow id="SF2_31" sourceRef="GW_AksiTiket" targetRef="ST_SimpanTiket" name="Tambah / Ubah" />
-    <bpmn:sequenceFlow id="SF2_32" sourceRef="ST_SimpanTiket" targetRef="End_SiapJual" />
-    <bpmn:sequenceFlow id="SF2_33" sourceRef="GW_AksiTiket" targetRef="ST_HapusTiket" name="Hapus" />
-    <bpmn:sequenceFlow id="SF2_34" sourceRef="ST_HapusTiket" targetRef="End_TiketHapus" />
-    <bpmn:textAnnotation id="Ann_Scope">
-      <bpmn:text>Aturan Bisnis &amp; Referensi Aplikasi (To-Be):
-• Registrasi &amp; Profil Mitra: pendaftaran di /register menetapkan role='pemilik' dan status_akun='pending'; pembaruan profil bisnis serta dokumen legalitas (SIU, NPWP, logo, foto profil) dikelola melalui PtwProfileController (/profile-ptw/update) dan ProfilPTWController::update (jabatan, email, siu, npwp).
-• Destinasi &amp; Galeri Foto: dikelola melalui PropertyPTWController (/properties-ptw/*, beserta controller warisan Add/EditPropertyPTWController) dengan data foto_utama, fasilitas, jam operasional, koordinat, dan foto_tempat_wisata; setiap penambahan atau pembaruan menetapkan status='pending'.
-• Verifikasi Admin: MitraVerificationController (/admin/verification/* -&gt; 'disetujui'/'ditolak') dan WisataVerificationController (/admin/verifikasi-wisata/* -&gt; 'approved'/'rejected', bersama panel warisan WisataController); penolakan wajib disertai alasan minimal 10 karakter serta mencatat verified_by dan verified_at.
-• Paket Tiket &amp; Keterkaitan Proses: TicketPTWController (/properties-ptw/{id}/tickets, /tickets-ptw/*, beserta warisan Add/EditTicketPTWController) mengelola tiket_tempat_wisata (nama_tiket, kategori, harga, harga_weekend, jumlah, deskripsi, foto_tiket, is_active, status_aktif). Destinasi 'approved' dan tiket aktif tampil pada Katalog &amp; Reservasi (-&gt; Diagram 01) serta Analitik PTW &amp; Pemantauan Admin (-&gt; Diagram 04).</bpmn:text>
-    </bpmn:textAnnotation>
-    <bpmn:association id="Assoc_Ann_Scope" sourceRef="UT_KelolaTiket" targetRef="Ann_Scope" />
+    <bpmn:sequenceFlow id="SF2_02" sourceRef="UT_DaftarAkun" targetRef="UT_LengkapiProfil" />
+    <bpmn:sequenceFlow id="SF2_03" sourceRef="UT_LengkapiProfil" targetRef="UT_AuditMitra" />
+    <bpmn:sequenceFlow id="SF2_04" sourceRef="UT_AuditMitra" targetRef="GW_MitraOK" />
+    <bpmn:sequenceFlow id="SF2_05" name="Ditolak" sourceRef="GW_MitraOK" targetRef="UT_TolakMitra" />
+    <bpmn:sequenceFlow id="SF2_06" sourceRef="UT_TolakMitra" targetRef="GW_RevisiMitra" />
+    <bpmn:sequenceFlow id="SF2_07" name="Ya (Revisi)" sourceRef="GW_RevisiMitra" targetRef="UT_LengkapiProfil" />
+    <bpmn:sequenceFlow id="SF2_08" name="Tidak" sourceRef="GW_RevisiMitra" targetRef="End_MitraTolak" />
+    <bpmn:sequenceFlow id="SF2_09" name="Disetujui" sourceRef="GW_MitraOK" targetRef="UT_SetujuMitra" />
+    <bpmn:sequenceFlow id="SF2_10" sourceRef="UT_SetujuMitra" targetRef="UT_KelolaDest" />
+    <bpmn:sequenceFlow id="SF2_11" sourceRef="UT_KelolaDest" targetRef="GW_AksiDest" />
+    <bpmn:sequenceFlow id="SF2_12" name="Hapus" sourceRef="GW_AksiDest" targetRef="UT_HapusDest" />
+    <bpmn:sequenceFlow id="SF2_13" sourceRef="UT_HapusDest" targetRef="End_DestHapus" />
+    <bpmn:sequenceFlow id="SF2_14" name="Tambah / Ubah" sourceRef="GW_AksiDest" targetRef="UT_InputDest" />
+    <bpmn:sequenceFlow id="SF2_15" sourceRef="UT_InputDest" targetRef="UT_AuditDest" />
+    <bpmn:sequenceFlow id="SF2_16" sourceRef="UT_AuditDest" targetRef="GW_DestOK" />
+    <bpmn:sequenceFlow id="SF2_17" name="Ditolak" sourceRef="GW_DestOK" targetRef="UT_TolakDest" />
+    <bpmn:sequenceFlow id="SF2_18" sourceRef="UT_TolakDest" targetRef="GW_RevisiDest" />
+    <bpmn:sequenceFlow id="SF2_19" name="Ya (Revisi)" sourceRef="GW_RevisiDest" targetRef="UT_KelolaDest" />
+    <bpmn:sequenceFlow id="SF2_20" name="Tidak" sourceRef="GW_RevisiDest" targetRef="End_DestTolak" />
+    <bpmn:sequenceFlow id="SF2_21" name="Disetujui" sourceRef="GW_DestOK" targetRef="UT_SetujuDest" />
+    <bpmn:sequenceFlow id="SF2_22" sourceRef="UT_SetujuDest" targetRef="UT_KelolaTiket" />
+    <bpmn:sequenceFlow id="SF2_23" sourceRef="UT_KelolaTiket" targetRef="GW_AksiTiket" />
+    <bpmn:sequenceFlow id="SF2_24" name="Tambah / Ubah" sourceRef="GW_AksiTiket" targetRef="UT_SimpanTiket" />
+    <bpmn:sequenceFlow id="SF2_25" sourceRef="UT_SimpanTiket" targetRef="End_SiapJual" />
+    <bpmn:sequenceFlow id="SF2_26" name="Hapus" sourceRef="GW_AksiTiket" targetRef="UT_HapusTiket" />
+    <bpmn:sequenceFlow id="SF2_27" sourceRef="UT_HapusTiket" targetRef="End_TiketHapus" />
   </bpmn:process>
-  <bpmn:dataStore id="DS_users" name="db_wanderlust:&#10;users" />
-  <bpmn:dataStore id="DS_pemilik_tempat_wisata" name="db_wanderlust:&#10;pemilik_tempat_wisata" />
-  <bpmn:dataStore id="DS_administrator" name="db_wanderlust:&#10;administrator" />
-  <bpmn:dataStore id="DS_foto_tempat_wisata" name="db_wanderlust:&#10;foto_tempat_wisata" />
-  <bpmn:dataStore id="DS_tempat_wisata" name="db_wanderlust:&#10;tempat_wisata" />
-  <bpmn:dataStore id="DS_tiket_tempat_wisata" name="db_wanderlust:&#10;tiket_tempat_wisata" />
+  <bpmn:dataStore id="DS_users" name="DB: Users" />
+  <bpmn:dataStore id="DS_pemilik_tempat_wisata" name="DB: Pemilik Tempat Wisata" />
+  <bpmn:dataStore id="DS_tempat_wisata" name="DB: Tempat Wisata" />
+  <bpmn:dataStore id="DS_foto_tempat_wisata" name="DB: Foto Tempat Wisata" />
+  <bpmn:dataStore id="DS_tiket_tempat_wisata" name="DB: Tiket Tempat Wisata" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_Process_Mitra_Destinasi_Tiket">
     <bpmndi:BPMNPlane id="BPMNPlane_Process_Mitra_Destinasi_Tiket" bpmnElement="Collab_Wanderlust_Mitra_Destinasi">
       <bpmndi:BPMNShape id="Participant_Wanderlust_Mitra_Destinasi_di" bpmnElement="Participant_Wanderlust_Mitra_Destinasi" isHorizontal="true">
-        <dc:Bounds x="40" y="40" width="4030" height="1250" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="44" y="52" width="22" height="1226" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_CalonMitra_di" bpmnElement="Lane_CalonMitra" isHorizontal="true">
-        <dc:Bounds x="70" y="40" width="4000" height="250" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="52" width="22" height="226" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="40" y="40" width="2824" height="780" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_PTW_di" bpmnElement="Lane_PTW" isHorizontal="true">
-        <dc:Bounds x="70" y="290" width="4000" height="280" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="302" width="22" height="256" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="70" y="40" width="2794" height="484" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_Admin_di" bpmnElement="Lane_Admin" isHorizontal="true">
-        <dc:Bounds x="70" y="570" width="4000" height="160" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="582" width="22" height="136" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Sistem_di" bpmnElement="Lane_Sistem" isHorizontal="true">
-        <dc:Bounds x="70" y="730" width="4000" height="560" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="74" y="742" width="22" height="536" />
-        </bpmndi:BPMNLabel>
+        <dc:Bounds x="70" y="524" width="2794" height="296" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Start_2_di" bpmnElement="Start_2">
-        <dc:Bounds x="152" y="132" width="36" height="36" />
+        <dc:Bounds x="136" y="226" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="116" y="174" width="108" height="34" />
+          <dc:Bounds x="106" y="268" width="96" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_DaftarAkun_di" bpmnElement="UT_DaftarAkun">
-        <dc:Bounds x="245" y="109" width="162" height="82" />
+        <dc:Bounds x="205" y="204" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_LengkapiProfil_di" bpmnElement="UT_LengkapiProfil">
-        <dc:Bounds x="457" y="341" width="162" height="82" />
+        <dc:Bounds x="437" y="204" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_RevisiMitra_di" bpmnElement="GW_RevisiMitra" isMarkerVisible="true">
-        <dc:Bounds x="1383" y="465" width="50" height="50" />
+        <dc:Bounds x="803" y="219" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1356" y="520" width="104" height="34" />
+          <dc:Bounds x="706" y="228" width="90" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_MitraTolak_di" bpmnElement="End_MitraTolak">
-        <dc:Bounds x="1516" y="472" width="36" height="36" />
+        <dc:Bounds x="918" y="226" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1482" y="514" width="104" height="34" />
+          <dc:Bounds x="888" y="268" width="96" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_KelolaDest_di" bpmnElement="UT_KelolaDest">
-        <dc:Bounds x="1633" y="341" width="162" height="82" />
+        <dc:Bounds x="1011" y="204" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_AksiDest_di" bpmnElement="GW_AksiDest" isMarkerVisible="true">
-        <dc:Bounds x="1859" y="357" width="50" height="50" />
+        <dc:Bounds x="1209" y="219" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1802" y="408" width="74" height="34" />
+          <dc:Bounds x="1198" y="181" width="72" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_HapusDest_di" bpmnElement="UT_HapusDest">
+        <dc:Bounds x="1303" y="390" width="162" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_DestHapus_di" bpmnElement="End_DestHapus">
+        <dc:Bounds x="1502" y="409" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1476" y="451" width="88" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_InputDest_di" bpmnElement="UT_InputDest">
-        <dc:Bounds x="2061" y="341" width="162" height="82" />
+        <dc:Bounds x="1607" y="204" width="166" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_RevisiDest_di" bpmnElement="GW_RevisiDest" isMarkerVisible="true">
-        <dc:Bounds x="2999" y="465" width="50" height="50" />
+        <dc:Bounds x="1977" y="219" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2974" y="520" width="100" height="34" />
+          <dc:Bounds x="1898" y="228" width="72" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_DestTolak_di" bpmnElement="End_DestTolak">
-        <dc:Bounds x="3142" y="472" width="36" height="36" />
+        <dc:Bounds x="2098" y="226" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3092" y="514" width="136" height="34" />
+          <dc:Bounds x="2052" y="268" width="128" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_KelolaTiket_di" bpmnElement="UT_KelolaTiket">
-        <dc:Bounds x="3273" y="341" width="162" height="82" />
+        <dc:Bounds x="2193" y="204" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_AksiTiket_di" bpmnElement="GW_AksiTiket" isMarkerVisible="true">
-        <dc:Bounds x="3499" y="357" width="50" height="50" />
+        <dc:Bounds x="2391" y="219" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3480" y="316" width="88" height="34" />
+          <dc:Bounds x="2378" y="181" width="76" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_SimpanTiket_di" bpmnElement="UT_SimpanTiket">
+        <dc:Bounds x="2541" y="204" width="162" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="End_SiapJual_di" bpmnElement="End_SiapJual">
-        <dc:Bounds x="3946" y="364" width="36" height="36" />
+        <dc:Bounds x="2758" y="226" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3890" y="316" width="148" height="38" />
+          <dc:Bounds x="2710" y="268" width="132" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_HapusTiket_di" bpmnElement="UT_HapusTiket">
+        <dc:Bounds x="2541" y="318" width="162" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_TiketHapus_di" bpmnElement="End_TiketHapus">
+        <dc:Bounds x="2758" y="336" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2736" y="378" width="80" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_AuditMitra_di" bpmnElement="UT_AuditMitra">
-        <dc:Bounds x="823" y="611" width="162" height="82" />
+        <dc:Bounds x="437" y="566" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_MitraOK_di" bpmnElement="GW_MitraOK" isMarkerVisible="true">
-        <dc:Bounds x="1049" y="627" width="50" height="50" />
+        <dc:Bounds x="637" y="581" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1024" y="588" width="100" height="34" />
+          <dc:Bounds x="614" y="543" width="96" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_TolakMitra_di" bpmnElement="UT_TolakMitra">
-        <dc:Bounds x="1171" y="611" width="162" height="82" />
+        <dc:Bounds x="745" y="566" width="166" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UT_SetujuMitra_di" bpmnElement="UT_SetujuMitra">
+        <dc:Bounds x="1011" y="566" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_AuditDest_di" bpmnElement="UT_AuditDest">
-        <dc:Bounds x="2435" y="611" width="162" height="82" />
+        <dc:Bounds x="1607" y="566" width="166" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="GW_DestOK_di" bpmnElement="GW_DestOK" isMarkerVisible="true">
-        <dc:Bounds x="2661" y="627" width="50" height="50" />
+        <dc:Bounds x="1811" y="581" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2642" y="588" width="88" height="34" />
+          <dc:Bounds x="1798" y="543" width="76" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="UT_TolakDest_di" bpmnElement="UT_TolakDest">
-        <dc:Bounds x="2783" y="611" width="162" height="82" />
+        <dc:Bounds x="1919" y="566" width="166" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SimpanAkun_di" bpmnElement="ST_SimpanAkun">
-        <dc:Bounds x="245" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SimpanProfil_di" bpmnElement="ST_SimpanProfil">
-        <dc:Bounds x="615" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_MuatMitra_di" bpmnElement="ST_MuatMitra">
-        <dc:Bounds x="823" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SetujuMitra_di" bpmnElement="ST_SetujuMitra">
-        <dc:Bounds x="993" y="875" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_TolakMitra_di" bpmnElement="ST_TolakMitra">
-        <dc:Bounds x="1171" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_HapusDest_di" bpmnElement="ST_HapusDest">
-        <dc:Bounds x="1803" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_DestHapus_di" bpmnElement="End_DestHapus">
-        <dc:Bounds x="2004" y="784" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1974" y="742" width="96" height="34" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SimpanDest_di" bpmnElement="ST_SimpanDest">
-        <dc:Bounds x="2227" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_MuatDest_di" bpmnElement="ST_MuatDest">
-        <dc:Bounds x="2435" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SetujuDest_di" bpmnElement="ST_SetujuDest">
-        <dc:Bounds x="2605" y="875" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_TolakDest_di" bpmnElement="ST_TolakDest">
-        <dc:Bounds x="2783" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_HapusTiket_di" bpmnElement="ST_HapusTiket">
-        <dc:Bounds x="3443" y="761" width="162" height="82" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="End_TiketHapus_di" bpmnElement="End_TiketHapus">
-        <dc:Bounds x="3646" y="784" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3616" y="742" width="96" height="34" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ST_SimpanTiket_di" bpmnElement="ST_SimpanTiket">
-        <dc:Bounds x="3735" y="761" width="162" height="82" />
+      <bpmndi:BPMNShape id="UT_SetujuDest_di" bpmnElement="UT_SetujuDest">
+        <dc:Bounds x="2193" y="566" width="162" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DOR_dok_mitra_di" bpmnElement="DOR_dok_mitra">
-        <dc:Bounds x="678" y="481" width="36" height="50" />
+        <dc:Bounds x="354" y="581" width="36" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="626" y="428" width="140" height="48" />
+          <dc:Bounds x="198" y="582" width="148" height="48" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DOR_konten_dest_di" bpmnElement="DOR_konten_dest">
-        <dc:Bounds x="2290" y="481" width="36" height="50" />
+        <dc:Bounds x="1524" y="581" width="36" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2238" y="428" width="140" height="48" />
+          <dc:Bounds x="1370" y="582" width="146" height="48" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_users_di" bpmnElement="DSR_users">
-        <dc:Bounds x="641" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_users_daftar_di" bpmnElement="DSR_users_daftar">
+        <dc:Bounds x="214" y="116" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="588" y="1234" width="156" height="36" />
+          <dc:Bounds x="209" y="94" width="61" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_administrator_di" bpmnElement="DSR_administrator">
-        <dc:Bounds x="879" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_ptw_daftar_di" bpmnElement="DSR_ptw_daftar">
+        <dc:Bounds x="308" y="116" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="826" y="1234" width="156" height="36" />
+          <dc:Bounds x="292" y="80" width="83" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_pemilik_tempat_wisata_di" bpmnElement="DSR_pemilik_tempat_wisata">
-        <dc:Bounds x="1545" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_users_profil_di" bpmnElement="DSR_users_profil">
+        <dc:Bounds x="446" y="116" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1492" y="1234" width="156" height="36" />
+          <dc:Bounds x="441" y="94" width="61" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_foto_tempat_wisata_di" bpmnElement="DSR_foto_tempat_wisata">
-        <dc:Bounds x="2283" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_ptw_profil_di" bpmnElement="DSR_ptw_profil">
+        <dc:Bounds x="540" y="116" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2230" y="1234" width="156" height="36" />
+          <dc:Bounds x="524" y="80" width="83" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_tempat_wisata_di" bpmnElement="DSR_tempat_wisata">
-        <dc:Bounds x="2685" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_ptw_tolak_di" bpmnElement="DSR_ptw_tolak">
+        <dc:Bounds x="803" y="684" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2632" y="1234" width="156" height="36" />
+          <dc:Bounds x="787" y="738" width="83" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DSR_tiket_tempat_wisata_di" bpmnElement="DSR_tiket_tempat_wisata">
-        <dc:Bounds x="3835" y="1178" width="50" height="50" />
+      <bpmndi:BPMNShape id="DSR_ptw_setuju_di" bpmnElement="DSR_ptw_setuju">
+        <dc:Bounds x="1067" y="684" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="3782" y="1234" width="156" height="36" />
+          <dc:Bounds x="1051" y="738" width="83" height="32" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Ann_Scope_di" bpmnElement="Ann_Scope">
-        <dc:Bounds x="3140" y="64" width="900" height="194" />
+      <bpmndi:BPMNShape id="DSR_wisata_hapus_di" bpmnElement="DSR_wisata_hapus">
+        <dc:Bounds x="1312" y="302" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1304" y="266" width="67" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_foto_hapus_di" bpmnElement="DSR_foto_hapus">
+        <dc:Bounds x="1406" y="302" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1390" y="266" width="83" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_wisata_simpan_di" bpmnElement="DSR_wisata_simpan">
+        <dc:Bounds x="1618" y="116" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1610" y="80" width="67" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_foto_simpan_di" bpmnElement="DSR_foto_simpan">
+        <dc:Bounds x="1712" y="116" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1696" y="80" width="83" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_wisata_tolak_di" bpmnElement="DSR_wisata_tolak">
+        <dc:Bounds x="1977" y="684" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1969" y="738" width="67" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_wisata_setuju_di" bpmnElement="DSR_wisata_setuju">
+        <dc:Bounds x="2249" y="684" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2241" y="738" width="67" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_tiket_simpan_di" bpmnElement="DSR_tiket_simpan">
+        <dc:Bounds x="2597" y="116" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2581" y="80" width="83" height="32" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DSR_tiket_hapus_di" bpmnElement="DSR_tiket_hapus">
+        <dc:Bounds x="2597" y="428" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2581" y="482" width="83" height="32" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="SF2_01_di" bpmnElement="SF2_01">
-        <di:waypoint x="188" y="150" />
-        <di:waypoint x="245" y="150" />
+        <di:waypoint x="172" y="244" />
+        <di:waypoint x="205" y="244" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_02_di" bpmnElement="SF2_02">
-        <di:waypoint x="326" y="191" />
-        <di:waypoint x="326" y="761" />
+        <di:waypoint x="367" y="258" />
+        <di:waypoint x="437" y="258" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_03_di" bpmnElement="SF2_03">
-        <di:waypoint x="407" y="802" />
-        <di:waypoint x="432" y="802" />
-        <di:waypoint x="432" y="382" />
-        <di:waypoint x="457" y="382" />
+        <di:waypoint x="518" y="284" />
+        <di:waypoint x="518" y="566" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_04_di" bpmnElement="SF2_04">
-        <di:waypoint x="538" y="423" />
-        <di:waypoint x="538" y="802" />
-        <di:waypoint x="615" y="802" />
+        <di:waypoint x="599" y="606" />
+        <di:waypoint x="637" y="606" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_05_di" bpmnElement="SF2_05">
-        <di:waypoint x="777" y="802" />
-        <di:waypoint x="823" y="802" />
+        <di:waypoint x="687" y="606" />
+        <di:waypoint x="745" y="606" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="690" y="584" width="48" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_06_di" bpmnElement="SF2_06">
-        <di:waypoint x="904" y="761" />
-        <di:waypoint x="904" y="693" />
+        <di:waypoint x="828" y="566" />
+        <di:waypoint x="828" y="269" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_07_di" bpmnElement="SF2_07">
-        <di:waypoint x="985" y="652" />
-        <di:waypoint x="1049" y="652" />
+        <di:waypoint x="828" y="219" />
+        <di:waypoint x="828" y="66" />
+        <di:waypoint x="402" y="66" />
+        <di:waypoint x="402" y="228" />
+        <di:waypoint x="437" y="228" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="575" y="44" width="80" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_08_di" bpmnElement="SF2_08">
-        <di:waypoint x="1099" y="652" />
-        <di:waypoint x="1171" y="652" />
+        <di:waypoint x="853" y="244" />
+        <di:waypoint x="918" y="244" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1106" y="630" width="54" height="18" />
+          <dc:Bounds x="863" y="222" width="44" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_09_di" bpmnElement="SF2_09">
-        <di:waypoint x="1252" y="693" />
-        <di:waypoint x="1252" y="761" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_10_di" bpmnElement="SF2_10">
-        <di:waypoint x="1333" y="802" />
-        <di:waypoint x="1346" y="802" />
-        <di:waypoint x="1346" y="490" />
-        <di:waypoint x="1383" y="490" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_11_di" bpmnElement="SF2_11">
-        <di:waypoint x="1408" y="465" />
-        <di:waypoint x="1408" y="314" />
-        <di:waypoint x="538" y="314" />
-        <di:waypoint x="538" y="341" />
+        <di:waypoint x="662" y="631" />
+        <di:waypoint x="662" y="794" />
+        <di:waypoint x="961" y="794" />
+        <di:waypoint x="961" y="606" />
+        <di:waypoint x="1011" y="606" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="930" y="294" width="84" height="18" />
+          <dc:Bounds x="670" y="660" width="60" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_10_di" bpmnElement="SF2_10">
+        <di:waypoint x="1092" y="566" />
+        <di:waypoint x="1092" y="284" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_11_di" bpmnElement="SF2_11">
+        <di:waypoint x="1173" y="244" />
+        <di:waypoint x="1209" y="244" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_12_di" bpmnElement="SF2_12">
-        <di:waypoint x="1433" y="490" />
-        <di:waypoint x="1516" y="490" />
+        <di:waypoint x="1234" y="269" />
+        <di:waypoint x="1234" y="427" />
+        <di:waypoint x="1303" y="427" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1450" y="468" width="48" height="18" />
+          <dc:Bounds x="1242" y="314" width="46" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_13_di" bpmnElement="SF2_13">
-        <di:waypoint x="1074" y="677" />
-        <di:waypoint x="1074" y="875" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1082" y="698" width="66" height="18" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="1465" y="427" />
+        <di:waypoint x="1502" y="427" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_14_di" bpmnElement="SF2_14">
-        <di:waypoint x="1155" y="916" />
-        <di:waypoint x="1604" y="916" />
-        <di:waypoint x="1604" y="382" />
-        <di:waypoint x="1633" y="382" />
+        <di:waypoint x="1259" y="244" />
+        <di:waypoint x="1607" y="244" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1387" y="222" width="92" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_15_di" bpmnElement="SF2_15">
-        <di:waypoint x="1795" y="382" />
-        <di:waypoint x="1859" y="382" />
+        <di:waypoint x="1690" y="284" />
+        <di:waypoint x="1690" y="566" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_16_di" bpmnElement="SF2_16">
-        <di:waypoint x="1884" y="407" />
-        <di:waypoint x="1884" y="761" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1892" y="422" width="48" height="18" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="1773" y="606" />
+        <di:waypoint x="1811" y="606" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_17_di" bpmnElement="SF2_17">
-        <di:waypoint x="1965" y="802" />
-        <di:waypoint x="2004" y="802" />
+        <di:waypoint x="1861" y="606" />
+        <di:waypoint x="1919" y="606" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1864" y="584" width="48" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_18_di" bpmnElement="SF2_18">
-        <di:waypoint x="1909" y="382" />
-        <di:waypoint x="2061" y="382" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1936" y="358" width="96" height="18" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="2002" y="566" />
+        <di:waypoint x="2002" y="269" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_19_di" bpmnElement="SF2_19">
-        <di:waypoint x="2142" y="423" />
-        <di:waypoint x="2142" y="802" />
-        <di:waypoint x="2227" y="802" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_20_di" bpmnElement="SF2_20">
-        <di:waypoint x="2389" y="802" />
-        <di:waypoint x="2435" y="802" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_21_di" bpmnElement="SF2_21">
-        <di:waypoint x="2516" y="761" />
-        <di:waypoint x="2516" y="693" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_22_di" bpmnElement="SF2_22">
-        <di:waypoint x="2597" y="652" />
-        <di:waypoint x="2661" y="652" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_23_di" bpmnElement="SF2_23">
-        <di:waypoint x="2711" y="652" />
-        <di:waypoint x="2783" y="652" />
+        <di:waypoint x="2002" y="219" />
+        <di:waypoint x="2002" y="66" />
+        <di:waypoint x="1092" y="66" />
+        <di:waypoint x="1092" y="204" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2718" y="630" width="54" height="18" />
+          <dc:Bounds x="1507" y="44" width="80" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_20_di" bpmnElement="SF2_20">
+        <di:waypoint x="2027" y="244" />
+        <di:waypoint x="2098" y="244" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2040" y="222" width="44" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_21_di" bpmnElement="SF2_21">
+        <di:waypoint x="1836" y="631" />
+        <di:waypoint x="1836" y="794" />
+        <di:waypoint x="2139" y="794" />
+        <di:waypoint x="2139" y="606" />
+        <di:waypoint x="2193" y="606" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1844" y="660" width="60" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_22_di" bpmnElement="SF2_22">
+        <di:waypoint x="2274" y="566" />
+        <di:waypoint x="2274" y="284" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF2_23_di" bpmnElement="SF2_23">
+        <di:waypoint x="2355" y="244" />
+        <di:waypoint x="2391" y="244" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_24_di" bpmnElement="SF2_24">
-        <di:waypoint x="2864" y="693" />
-        <di:waypoint x="2864" y="761" />
+        <di:waypoint x="2441" y="244" />
+        <di:waypoint x="2541" y="244" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2445" y="222" width="92" height="18" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_25_di" bpmnElement="SF2_25">
-        <di:waypoint x="2945" y="802" />
-        <di:waypoint x="2960" y="802" />
-        <di:waypoint x="2960" y="490" />
-        <di:waypoint x="2999" y="490" />
+        <di:waypoint x="2703" y="244" />
+        <di:waypoint x="2758" y="244" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_26_di" bpmnElement="SF2_26">
-        <di:waypoint x="3024" y="465" />
-        <di:waypoint x="3024" y="314" />
-        <di:waypoint x="1714" y="314" />
-        <di:waypoint x="1714" y="341" />
+        <di:waypoint x="2416" y="269" />
+        <di:waypoint x="2416" y="354" />
+        <di:waypoint x="2541" y="354" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2328" y="294" width="84" height="18" />
+          <dc:Bounds x="2424" y="296" width="46" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="SF2_27_di" bpmnElement="SF2_27">
-        <di:waypoint x="3049" y="490" />
-        <di:waypoint x="3142" y="490" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3072" y="468" width="48" height="18" />
-        </bpmndi:BPMNLabel>
+        <di:waypoint x="2703" y="354" />
+        <di:waypoint x="2758" y="354" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_28_di" bpmnElement="SF2_28">
-        <di:waypoint x="2686" y="677" />
-        <di:waypoint x="2686" y="875" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2694" y="698" width="66" height="18" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="DOA_UT_DaftarAkun_DSR_users_daftar_di" bpmnElement="DOA_UT_DaftarAkun_DSR_users_daftar">
+        <di:waypoint x="239" y="204" />
+        <di:waypoint x="239" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_29_di" bpmnElement="SF2_29">
-        <di:waypoint x="2767" y="916" />
-        <di:waypoint x="3244" y="916" />
-        <di:waypoint x="3244" y="382" />
-        <di:waypoint x="3273" y="382" />
+      <bpmndi:BPMNEdge id="DOA_UT_DaftarAkun_DSR_ptw_daftar_di" bpmnElement="DOA_UT_DaftarAkun_DSR_ptw_daftar">
+        <di:waypoint x="333" y="204" />
+        <di:waypoint x="333" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_30_di" bpmnElement="SF2_30">
-        <di:waypoint x="3435" y="382" />
-        <di:waypoint x="3499" y="382" />
+      <bpmndi:BPMNEdge id="DOA_UT_LengkapiProfil_DSR_users_profil_di" bpmnElement="DOA_UT_LengkapiProfil_DSR_users_profil">
+        <di:waypoint x="471" y="204" />
+        <di:waypoint x="471" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_31_di" bpmnElement="SF2_31">
-        <di:waypoint x="3549" y="382" />
-        <di:waypoint x="3816" y="382" />
-        <di:waypoint x="3816" y="761" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3632" y="358" width="96" height="18" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="DOA_UT_LengkapiProfil_DSR_ptw_profil_di" bpmnElement="DOA_UT_LengkapiProfil_DSR_ptw_profil">
+        <di:waypoint x="565" y="204" />
+        <di:waypoint x="565" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_32_di" bpmnElement="SF2_32">
-        <di:waypoint x="3897" y="802" />
-        <di:waypoint x="3964" y="802" />
-        <di:waypoint x="3964" y="400" />
+      <bpmndi:BPMNEdge id="DOA_UT_TolakMitra_DSR_ptw_tolak_di" bpmnElement="DOA_UT_TolakMitra_DSR_ptw_tolak">
+        <di:waypoint x="828" y="646" />
+        <di:waypoint x="828" y="684" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_33_di" bpmnElement="SF2_33">
-        <di:waypoint x="3524" y="407" />
-        <di:waypoint x="3524" y="761" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="3532" y="422" width="48" height="18" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNEdge id="DOA_UT_SetujuMitra_DSR_ptw_setuju_di" bpmnElement="DOA_UT_SetujuMitra_DSR_ptw_setuju">
+        <di:waypoint x="1092" y="646" />
+        <di:waypoint x="1092" y="684" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="SF2_34_di" bpmnElement="SF2_34">
-        <di:waypoint x="3605" y="802" />
-        <di:waypoint x="3646" y="802" />
+      <bpmndi:BPMNEdge id="DOA_UT_HapusDest_DSR_wisata_hapus_di" bpmnElement="DOA_UT_HapusDest_DSR_wisata_hapus">
+        <di:waypoint x="1337" y="390" />
+        <di:waypoint x="1337" y="352" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_UT_LengkapiProfil_1_di" bpmnElement="DOA_UT_LengkapiProfil_1">
-        <di:waypoint x="582" y="423" />
-        <di:waypoint x="582" y="506" />
-        <di:waypoint x="678" y="506" />
+      <bpmndi:BPMNEdge id="DOA_UT_HapusDest_DSR_foto_hapus_di" bpmnElement="DOA_UT_HapusDest_DSR_foto_hapus">
+        <di:waypoint x="1431" y="390" />
+        <di:waypoint x="1431" y="352" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_SimpanProfil_2_di" bpmnElement="DIA_ST_SimpanProfil_2">
-        <di:waypoint x="696" y="531" />
-        <di:waypoint x="696" y="761" />
+      <bpmndi:BPMNEdge id="DOA_UT_InputDest_DSR_wisata_simpan_di" bpmnElement="DOA_UT_InputDest_DSR_wisata_simpan">
+        <di:waypoint x="1643" y="204" />
+        <di:waypoint x="1643" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_UT_AuditMitra_3_di" bpmnElement="DIA_UT_AuditMitra_3">
-        <di:waypoint x="714" y="506" />
-        <di:waypoint x="904" y="506" />
-        <di:waypoint x="904" y="611" />
+      <bpmndi:BPMNEdge id="DOA_UT_InputDest_DSR_foto_simpan_di" bpmnElement="DOA_UT_InputDest_DSR_foto_simpan">
+        <di:waypoint x="1737" y="204" />
+        <di:waypoint x="1737" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_UT_InputDest_4_di" bpmnElement="DOA_UT_InputDest_4">
-        <di:waypoint x="2186" y="423" />
-        <di:waypoint x="2186" y="506" />
-        <di:waypoint x="2290" y="506" />
+      <bpmndi:BPMNEdge id="DOA_UT_TolakDest_DSR_wisata_tolak_di" bpmnElement="DOA_UT_TolakDest_DSR_wisata_tolak">
+        <di:waypoint x="2002" y="646" />
+        <di:waypoint x="2002" y="684" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_SimpanDest_5_di" bpmnElement="DIA_ST_SimpanDest_5">
-        <di:waypoint x="2308" y="531" />
-        <di:waypoint x="2308" y="761" />
+      <bpmndi:BPMNEdge id="DOA_UT_SetujuDest_DSR_wisata_setuju_di" bpmnElement="DOA_UT_SetujuDest_DSR_wisata_setuju">
+        <di:waypoint x="2274" y="646" />
+        <di:waypoint x="2274" y="684" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_UT_AuditDest_6_di" bpmnElement="DIA_UT_AuditDest_6">
-        <di:waypoint x="2326" y="506" />
-        <di:waypoint x="2516" y="506" />
-        <di:waypoint x="2516" y="611" />
+      <bpmndi:BPMNEdge id="DOA_UT_SimpanTiket_DSR_tiket_simpan_di" bpmnElement="DOA_UT_SimpanTiket_DSR_tiket_simpan">
+        <di:waypoint x="2622" y="204" />
+        <di:waypoint x="2622" y="166" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanAkun_10_di" bpmnElement="DOA_ST_SimpanAkun_10">
-        <di:waypoint x="296" y="843" />
-        <di:waypoint x="296" y="1142" />
-        <di:waypoint x="651" y="1142" />
-        <di:waypoint x="651" y="1178" />
+      <bpmndi:BPMNEdge id="DOA_UT_HapusTiket_DSR_tiket_hapus_di" bpmnElement="DOA_UT_HapusTiket_DSR_tiket_hapus">
+        <di:waypoint x="2622" y="390" />
+        <di:waypoint x="2622" y="428" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanAkun_11_di" bpmnElement="DOA_ST_SimpanAkun_11">
-        <di:waypoint x="356" y="843" />
-        <di:waypoint x="356" y="1066" />
-        <di:waypoint x="1497" y="1066" />
-        <di:waypoint x="1497" y="1218" />
-        <di:waypoint x="1545" y="1218" />
+      <bpmndi:BPMNEdge id="DOA_UT_LengkapiProfil_DOR_dok_mitra_di" bpmnElement="DOA_UT_LengkapiProfil_DOR_dok_mitra">
+        <di:waypoint x="480" y="284" />
+        <di:waypoint x="480" y="544" />
+        <di:waypoint x="372" y="544" />
+        <di:waypoint x="372" y="581" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanProfil_12_di" bpmnElement="DOA_ST_SimpanProfil_12">
-        <di:waypoint x="666" y="843" />
-        <di:waypoint x="666" y="1178" />
+      <bpmndi:BPMNEdge id="DIA_UT_AuditMitra_DOR_dok_mitra_di" bpmnElement="DIA_UT_AuditMitra_DOR_dok_mitra">
+        <di:waypoint x="390" y="606" />
+        <di:waypoint x="437" y="606" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanProfil_13_di" bpmnElement="DOA_ST_SimpanProfil_13">
-        <di:waypoint x="726" y="843" />
-        <di:waypoint x="726" y="1050" />
-        <di:waypoint x="1513" y="1050" />
-        <di:waypoint x="1513" y="1204" />
-        <di:waypoint x="1545" y="1204" />
+      <bpmndi:BPMNEdge id="DOA_UT_InputDest_DOR_konten_dest_di" bpmnElement="DOA_UT_InputDest_DOR_konten_dest">
+        <di:waypoint x="1652" y="284" />
+        <di:waypoint x="1652" y="544" />
+        <di:waypoint x="1542" y="544" />
+        <di:waypoint x="1542" y="581" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatMitra_14_di" bpmnElement="DIA_ST_MuatMitra_14">
-        <di:waypoint x="681" y="1178" />
-        <di:waypoint x="681" y="1142" />
-        <di:waypoint x="860" y="1142" />
-        <di:waypoint x="860" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatMitra_15_di" bpmnElement="DIA_ST_MuatMitra_15">
-        <di:waypoint x="904" y="1178" />
-        <di:waypoint x="904" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatMitra_16_di" bpmnElement="DIA_ST_MuatMitra_16">
-        <di:waypoint x="1545" y="1190" />
-        <di:waypoint x="1529" y="1190" />
-        <di:waypoint x="1529" y="1034" />
-        <di:waypoint x="948" y="1034" />
-        <di:waypoint x="948" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SetujuMitra_17_di" bpmnElement="DOA_ST_SetujuMitra_17">
-        <di:waypoint x="1074" y="957" />
-        <di:waypoint x="1074" y="1018" />
-        <di:waypoint x="1552" y="1018" />
-        <di:waypoint x="1552" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_TolakMitra_18_di" bpmnElement="DOA_ST_TolakMitra_18">
-        <di:waypoint x="1252" y="843" />
-        <di:waypoint x="1252" y="1002" />
-        <di:waypoint x="1564" y="1002" />
-        <di:waypoint x="1564" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_HapusDest_19_di" bpmnElement="DIA_ST_HapusDest_19">
-        <di:waypoint x="1576" y="1178" />
-        <di:waypoint x="1576" y="1002" />
-        <di:waypoint x="1840" y="1002" />
-        <di:waypoint x="1840" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_HapusDest_20_di" bpmnElement="DOA_ST_HapusDest_20">
-        <di:waypoint x="1884" y="843" />
-        <di:waypoint x="1884" y="1142" />
-        <di:waypoint x="2293" y="1142" />
-        <di:waypoint x="2293" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_HapusDest_21_di" bpmnElement="DOA_ST_HapusDest_21">
-        <di:waypoint x="1928" y="843" />
-        <di:waypoint x="1928" y="1120" />
-        <di:waypoint x="2653" y="1120" />
-        <di:waypoint x="2653" y="1214" />
-        <di:waypoint x="2685" y="1214" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_SimpanDest_22_di" bpmnElement="DIA_ST_SimpanDest_22">
-        <di:waypoint x="1588" y="1178" />
-        <di:waypoint x="1588" y="1018" />
-        <di:waypoint x="2264" y="1018" />
-        <di:waypoint x="2264" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanDest_23_di" bpmnElement="DOA_ST_SimpanDest_23">
-        <di:waypoint x="2308" y="843" />
-        <di:waypoint x="2308" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanDest_24_di" bpmnElement="DOA_ST_SimpanDest_24">
-        <di:waypoint x="2352" y="843" />
-        <di:waypoint x="2352" y="1104" />
-        <di:waypoint x="2669" y="1104" />
-        <di:waypoint x="2669" y="1196" />
-        <di:waypoint x="2685" y="1196" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatDest_25_di" bpmnElement="DIA_ST_MuatDest_25">
-        <di:waypoint x="1595" y="1190" />
-        <di:waypoint x="1611" y="1190" />
-        <di:waypoint x="1611" y="1034" />
-        <di:waypoint x="2494" y="1034" />
-        <di:waypoint x="2494" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatDest_26_di" bpmnElement="DIA_ST_MuatDest_26">
-        <di:waypoint x="2323" y="1178" />
-        <di:waypoint x="2323" y="1142" />
-        <di:waypoint x="2526" y="1142" />
-        <di:waypoint x="2526" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatDest_27_di" bpmnElement="DIA_ST_MuatDest_27">
-        <di:waypoint x="919" y="1178" />
-        <di:waypoint x="919" y="980" />
-        <di:waypoint x="2462" y="980" />
-        <di:waypoint x="2462" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_MuatDest_28_di" bpmnElement="DIA_ST_MuatDest_28">
-        <di:waypoint x="2695" y="1178" />
-        <di:waypoint x="2695" y="1088" />
-        <di:waypoint x="2562" y="1088" />
-        <di:waypoint x="2562" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SetujuDest_29_di" bpmnElement="DOA_ST_SetujuDest_29">
-        <di:waypoint x="2710" y="957" />
-        <di:waypoint x="2710" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_TolakDest_30_di" bpmnElement="DOA_ST_TolakDest_30">
-        <di:waypoint x="2864" y="843" />
-        <di:waypoint x="2864" y="1088" />
-        <di:waypoint x="2725" y="1088" />
-        <di:waypoint x="2725" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_HapusTiket_31_di" bpmnElement="DIA_ST_HapusTiket_31">
-        <di:waypoint x="1595" y="1204" />
-        <di:waypoint x="1627" y="1204" />
-        <di:waypoint x="1627" y="1050" />
-        <di:waypoint x="3480" y="1050" />
-        <di:waypoint x="3480" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_HapusTiket_32_di" bpmnElement="DIA_ST_HapusTiket_32">
-        <di:waypoint x="2735" y="1196" />
-        <di:waypoint x="2751" y="1196" />
-        <di:waypoint x="2751" y="1104" />
-        <di:waypoint x="3524" y="1104" />
-        <di:waypoint x="3524" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_HapusTiket_33_di" bpmnElement="DOA_ST_HapusTiket_33">
-        <di:waypoint x="3568" y="843" />
-        <di:waypoint x="3568" y="1142" />
-        <di:waypoint x="3845" y="1142" />
-        <di:waypoint x="3845" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_SimpanTiket_34_di" bpmnElement="DIA_ST_SimpanTiket_34">
-        <di:waypoint x="1595" y="1218" />
-        <di:waypoint x="1643" y="1218" />
-        <di:waypoint x="1643" y="1066" />
-        <di:waypoint x="3772" y="1066" />
-        <di:waypoint x="3772" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DIA_ST_SimpanTiket_35_di" bpmnElement="DIA_ST_SimpanTiket_35">
-        <di:waypoint x="2735" y="1214" />
-        <di:waypoint x="2767" y="1214" />
-        <di:waypoint x="2767" y="1120" />
-        <di:waypoint x="3816" y="1120" />
-        <di:waypoint x="3816" y="843" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="DOA_ST_SimpanTiket_36_di" bpmnElement="DOA_ST_SimpanTiket_36">
-        <di:waypoint x="3860" y="843" />
-        <di:waypoint x="3860" y="1178" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Assoc_Ann_Scope_di" bpmnElement="Assoc_Ann_Scope">
-        <di:waypoint x="3354" y="341" />
-        <di:waypoint x="3354" y="258" />
+      <bpmndi:BPMNEdge id="DIA_UT_AuditDest_DOR_konten_dest_di" bpmnElement="DIA_UT_AuditDest_DOR_konten_dest">
+        <di:waypoint x="1560" y="606" />
+        <di:waypoint x="1607" y="606" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

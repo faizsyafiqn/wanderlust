@@ -114,7 +114,7 @@
                     @endif
                 </a>
 
-                <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->routeIs('admin.users.index') ? 'text-[#076F82] font-bold bg-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
+                <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->routeIs('admin.users.*') ? 'text-[#076F82] font-bold bg-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <div class="flex items-center gap-3.5">
                         <i class="fas fa-users w-5 text-center text-base"></i>
                         <span>Kelola User</span>
@@ -124,7 +124,7 @@
                 <a href="{{ route('admin.profil.index') }}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->routeIs('admin.profil.*') ? 'text-[#076F82] font-bold bg-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <div class="flex items-center gap-3.5">
                         <i class="fas fa-user-cog w-5 text-center text-base"></i>
-                        <span>Pengaturan Akun</span>
+                        <span>Profil &amp; Keamanan</span>
                     </div>
                 </a>
             </nav>
@@ -196,7 +196,7 @@
                                         <i class="fas fa-chart-pie w-4 text-gray-400"></i> Dashboard
                                     </a>
                                     <a href="{{ route('admin.profil.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-50 transition font-bold text-xs text-gray-600 hover:text-gray-900">
-                                        <i class="fas fa-user-cog w-4 text-gray-400"></i> Pengaturan Akun
+                                        <i class="fas fa-user-cog w-4 text-gray-400"></i> Profil &amp; Keamanan
                                     </a>
                                 </div>
                                 
@@ -215,14 +215,14 @@
 
             <!-- Main Content -->
             <main class="flex-grow w-full max-w-7xl mx-auto px-8 py-10">
-                @if(session('error'))
+                @if(session('error') && !View::hasSection('suppress_global_alerts'))
                     <div class="mb-6 bg-red-50 border border-red-100 text-red-700 px-5 py-3.5 rounded-xl flex items-center gap-3 text-sm">
                         <i class="fas fa-exclamation-circle text-base"></i>
                         <span class="font-bold">{{ session('error') }}</span>
                     </div>
                 @endif
 
-                @if(session('success'))
+                @if(session('success') && !View::hasSection('suppress_global_alerts'))
                     <div class="mb-6 bg-emerald-50 border border-emerald-100 text-emerald-700 px-5 py-3.5 rounded-xl flex items-center gap-3 text-sm">
                         <i class="fas fa-check-circle text-base"></i>
                         <span class="font-bold">{{ session('success') }}</span>
