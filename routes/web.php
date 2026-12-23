@@ -26,7 +26,6 @@ use App\Http\Controllers\Wisatawan\PenilaianController;
 use App\Http\Controllers\Wisatawan\PesanTiketController;
 use App\Http\Controllers\Wisatawan\ProfilController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\WisataController;
 use App\Http\Controllers\Admin\MitraVerificationController;

@@ -226,7 +226,7 @@
                             <div class="min-w-0">
                                 <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Unit / Portal</p>
                                 <p class="text-sm font-semibold text-gray-800 mt-0.5">Dinas Pariwisata dan Kebudayaan &bull; Admin Portal</p>
-                                <p class="text-xs text-gray-500 mt-1">Pengelola verifikasi mitra, destinasi wisata, transaksi, top-up, dan pengguna Wanderlust.</p>
+                                <p class="text-xs text-gray-500 mt-1">Pengawas verifikasi mitra, destinasi wisata, top-up saldo, manajemen pengguna, serta monitoring transaksi global (read-only).</p>
                             </div>
                         </div>
                     </div>
