@@ -140,9 +140,11 @@ class AdminProfileTest extends TestCase
         $response->assertSee('Informasi Identitas');
         $response->assertSee('Data Kepegawaian Admin');
         $response->assertSee('Dinas Pariwisata dan Kebudayaan &bull; Admin Portal', false);
-        $response->assertSee('Pengawas verifikasi mitra, destinasi wisata, top-up saldo, manajemen pengguna, serta monitoring transaksi global (read-only).');
+        $response->assertSee('Pengawas verifikasi mitra, destinasi wisata, manajemen pengguna, serta monitoring transaksi global (read-only).');
         $response->assertSee('monitoring transaksi global (read-only)');
+        $response->assertDontSee('Pengawas verifikasi mitra, destinasi wisata, top-up saldo, manajemen pengguna, serta monitoring transaksi global (read-only).');
         $response->assertDontSee('Pengelola verifikasi mitra, destinasi wisata, transaksi, top-up, dan pengguna Wanderlust.');
+        $response->assertDontSee('Verifikasi Top-up');
         $response->assertSee('Email digunakan untuk masuk akun dan pemulihan kata sandi.');
         $response->assertSee('Keamanan Akun');
         $response->assertSee('Log Login Sesi');

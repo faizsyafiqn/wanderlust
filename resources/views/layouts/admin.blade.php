@@ -101,19 +101,6 @@
                     </div>
                 </a>
 
-                <a href="{{ route('admin.topup.index') }}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->routeIs('admin.topup.*') ? 'text-[#076F82] font-bold bg-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
-                    <div class="flex items-center gap-3.5">
-                        <i class="fas fa-wallet w-5 text-center text-base"></i>
-                        <span>Verifikasi Top-up</span>
-                    </div>
-                    @php
-                        $pendingTopupCount = \App\Models\Topup::where('status', 'pending')->count();
-                    @endphp
-                    @if($pendingTopupCount > 0)
-                        <span class="bg-amber-500 text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full">{{ $pendingTopupCount }}</span>
-                    @endif
-                </a>
-
                 <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between px-4 py-3 rounded-xl text-sm transition-all {{ request()->routeIs('admin.users.*') ? 'text-[#076F82] font-bold bg-white' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <div class="flex items-center gap-3.5">
                         <i class="fas fa-users w-5 text-center text-base"></i>

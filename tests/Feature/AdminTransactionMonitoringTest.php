@@ -392,7 +392,7 @@ class AdminTransactionMonitoringTest extends TestCase
         $response->assertDontSee('<span>Verifikasi Transaksi</span>', false);
         $response->assertSee('Verifikasi Mitra');
         $response->assertSee('Verifikasi Wisata');
-        $response->assertSee('Verifikasi Top-up');
+        $response->assertDontSee('Verifikasi Top-up');
         $response->assertSee('Kelola User');
 
         // Global transactions across multiple destinations & PTW partners visible

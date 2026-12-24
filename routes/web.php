@@ -151,11 +151,6 @@ Route::middleware(['auth', 'cekRole:admin'])->group(function () {
     Route::get('/admin/verifikasi-pembayaran', function () {
         return redirect()->route('admin.pesanan.index');
     });
-    
-    // --- VERIFIKASI TOP-UP ---
-    Route::get('/admin/verifikasi-topup', [\App\Http\Controllers\Admin\AdminTopupController::class, 'index'])->name('admin.topup.index');
-    Route::post('/admin/verifikasi-topup/{id}/approve', [\App\Http\Controllers\Admin\AdminTopupController::class, 'approve'])->name('admin.topup.approve');
-    Route::post('/admin/verifikasi-topup/{id}/reject', [\App\Http\Controllers\Admin\AdminTopupController::class, 'reject'])->name('admin.topup.reject');
 
     // --- PROFIL ADMINISTRATOR ---
     Route::get('/admin/profil', [AdminProfileController::class, 'index'])->name('admin.profil.index');

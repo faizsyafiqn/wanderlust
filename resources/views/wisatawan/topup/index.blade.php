@@ -4,12 +4,18 @@
 @section('suppress_global_alerts', true)
 
 @section('content')
-<div class="max-w-2xl mx-auto" x-data="{ nominal: '', selectedMethod: '' }">
+@php
+    $oldNominal = old('nominal');
+    $initialNominal = is_numeric($oldNominal) ? (int) $oldNominal : '';
+    $initialMethod = old('metode_pembayaran', '');
+@endphp
+
+<div class="max-w-2xl mx-auto" x-data="{ nominal: {{ \Illuminate\Support\Js::from($initialNominal) }}, selectedMethod: {{ \Illuminate\Support\Js::from($initialMethod) }} }">
     
     <!-- Title Header -->
     <div class="mb-8 border-b border-gray-200 pb-4">
         <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight mb-1">Top-up Saldo</h1>
-        <p class="text-sm font-medium text-gray-500">Tambahkan saldo dompet Wanderlust Pay Anda dengan mudah.</p>
+        <p class="text-sm font-medium text-gray-500">Tambahkan saldo dompet Wanderlust Pay Anda dengan mudah dan otomatis.</p>
     </div>
 
     <!-- 1. Bagian Saldo Saat Ini -->
@@ -19,6 +25,20 @@
             Rp {{ number_format($user->saldo, 0, ',', '.') }}
         </div>
     </div>
+
+    @if(session('success'))
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl p-3 mb-6 text-xs font-medium flex items-center gap-2">
+            <i class="fas fa-check-circle flex-shrink-0 text-sm"></i>
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
+
+    @if(session('info'))
+        <div class="bg-amber-50 border border-amber-200 text-amber-700 rounded-xl p-3 mb-6 text-xs font-medium flex items-center gap-2">
+            <i class="fas fa-info-circle flex-shrink-0 text-sm"></i>
+            <span>{{ session('info') }}</span>
+        </div>
+    @endif
 
     @if(session('error') || $errors->any())
         <div class="bg-red-50 border border-red-200 text-red-600 rounded-xl p-3 mb-6 text-xs font-medium flex items-center gap-2">
@@ -34,26 +54,30 @@
         <div class="bg-white border border-gray-200 rounded-xl p-6">
             <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Nominal Top-up</h3>
             
-            <div class="relative mb-4">
-                <span class="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">Rp</span>
-                <input type="number" name="nominal" id="nominal" x-model.number="nominal" placeholder="Minimal Rp 10.000" min="10000"
-                       class="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:border-[#076F82] focus:ring-1 focus:ring-[#076F82] transition text-sm font-semibold">
+            <div class="mb-4">
+                <div class="relative">
+                    <span class="absolute left-4 top-3.5 text-gray-400 font-bold text-sm">Rp</span>
+                    <input type="number" name="nominal" id="nominal" x-model.number="nominal" value="{{ old('nominal') }}"
+                           placeholder="Minimal Rp 10.000" min="10000" max="10000000"
+                           class="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-lg text-gray-900 focus:outline-none focus:border-[#076F82] focus:ring-1 focus:ring-[#076F82] transition text-sm font-semibold">
+                </div>
+                <p class="mt-2 text-xs text-gray-400 font-medium">Minimal Rp 10.000 • Maksimal Rp 10.000.000 per transaksi</p>
             </div>
 
             <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Pilihan Cepat</p>
             <div class="grid grid-cols-3 gap-3">
                 <button type="button" @click="nominal = 10000" 
-                        :class="nominal === 50000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
+                        :class="nominal === 10000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
                         class="py-2.5 px-2 border rounded-lg text-xs font-bold transition hover:border-[#076F82] focus:outline-none">
                     Rp 10.000
                 </button>
                 <button type="button" @click="nominal = 50000" 
-                        :class="nominal === 100000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
+                        :class="nominal === 50000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
                         class="py-2.5 px-2 border rounded-lg text-xs font-bold transition hover:border-[#076F82] focus:outline-none">
                     Rp 50.000
                 </button>
                 <button type="button" @click="nominal = 100000" 
-                        :class="nominal === 250000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
+                        :class="nominal === 100000 ? 'border-[#076F82] bg-[#076F82]/5 text-[#076F82]' : 'border-gray-200 bg-white text-gray-700'"
                         class="py-2.5 px-2 border rounded-lg text-xs font-bold transition hover:border-[#076F82] focus:outline-none">
                     Rp 100.000
                 </button>
@@ -79,7 +103,7 @@
         <div class="bg-white border border-gray-200 rounded-xl p-6">
             <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Metode Pembayaran</h3>
             
-            <input type="hidden" name="metode_pembayaran" :value="selectedMethod">
+            <input type="hidden" name="metode_pembayaran" :value="selectedMethod" value="{{ old('metode_pembayaran') }}">
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <button type="button" @click="selectedMethod = 'Transfer Bank'" 
@@ -133,6 +157,7 @@
             </div>
         </div>
     @endif
+
     {{-- 5. Riwayat Top-up (All Statuses) --}}
     <div class="mt-8 bg-white border border-gray-200 rounded-xl overflow-hidden">
         {{-- Section Header --}}
