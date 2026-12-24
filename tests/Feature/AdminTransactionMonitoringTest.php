@@ -29,6 +29,8 @@ class AdminTransactionMonitoringTest extends TestCase
     private PemilikTempatWisata $ptwB;
     private TempatWisata $venueB;
     private TiketTempatWisata $ticketB;
+    private TempatWisata $venueApprovedNoTrx;
+    private TempatWisata $venuePendingNoTrx;
 
     private Transaksi $trxBerhasil;
     private Transaksi $trxPending;
@@ -225,6 +227,26 @@ class AdminTransactionMonitoringTest extends TestCase
             'jumlah' => 30,
         ]);
 
+        // Approved destination with zero transactions (must still appear in destination radio filter)
+        $this->venueApprovedNoTrx = TempatWisata::create([
+            'pemilik_id' => $this->ptwA->id,
+            'nama_tempat' => 'Curug Cikaso Asri',
+            'kategori' => 'Alam',
+            'lokasi_kota' => 'Sukabumi',
+            'harga_tiket_mulai' => 40000,
+            'status' => 'disetujui',
+        ]);
+
+        // Pending destination with zero transactions (must not clutter destination radio filter)
+        $this->venuePendingNoTrx = TempatWisata::create([
+            'pemilik_id' => $this->ptwB->id,
+            'nama_tempat' => 'Taman Draft Pending',
+            'kategori' => 'Buatan',
+            'lokasi_kota' => 'Bali',
+            'harga_tiket_mulai' => 25000,
+            'status' => 'pending',
+        ]);
+
         // 1. Berhasil transaction (Gross 200.000 -> Fee 20.000, Net 180.000)
         $this->trxBerhasil = Transaksi::create([
             'wisatawan_id' => $this->wisatawan->id,
@@ -406,6 +428,86 @@ class AdminTransactionMonitoringTest extends TestCase
         $response->assertDontSee('Tolak Pembayaran Transaksi');
         $response->assertDontSee('name="alasan_penolakan"', false);
         $response->assertDontSee('id="modal-verify-form"', false);
+    }
+
+    public function test_destination_radio_filter_list_and_exact_row_attributes_prevent_search_leak(): void
+    {
+        $response = $this->actingAs($this->adminUser)
+            ->get(route('admin.pesanan.index'));
+
+        $response->assertOk();
+        $response->assertViewHas('selectedDestinationId', 'all');
+        $response->assertViewHas('destinations', function ($destinations) {
+            $ids = $destinations->pluck('id')->all();
+
+            // Destinations with transactions come first (alphabetical), then approved zero-trx destination
+            return $ids === [
+                $this->venueA->id,
+                $this->venueB->id,
+                $this->venueApprovedNoTrx->id,
+            ]
+                && ! in_array($this->venuePendingNoTrx->id, $ids, true)
+                && $destinations->firstWhere('id', $this->venueA->id)['transaction_count'] === 1
+                && $destinations->firstWhere('id', $this->venueB->id)['transaction_count'] === 2
+                && $destinations->firstWhere('id', $this->venueApprovedNoTrx->id)['transaction_count'] === 0;
+        });
+
+        // Radio filter block renders "Semua Destinasi" + approved/transacted destinations
+        $response->assertSee('Filter Tempat Wisata');
+        $response->assertSee('Semua Destinasi');
+        $response->assertSee('name="destination_filter"', false);
+        $response->assertSee('value="all"', false);
+        $response->assertSee('value="' . $this->venueA->id . '"', false);
+        $response->assertSee('value="' . $this->venueB->id . '"', false);
+        $response->assertSee('value="' . $this->venueApprovedNoTrx->id . '"', false);
+        $response->assertSee('Curug Cikaso Asri');
+        $response->assertDontSee('Taman Draft Pending');
+
+        // Exact data-destination-id attributes on transaction rows
+        $response->assertSee('data-destination-id="' . $this->venueA->id . '"', false);
+        $response->assertSee('data-destination-id="' . $this->venueB->id . '"', false);
+        $response->assertSee('data-destination-name="Kawah Putih Resort"', false);
+        $response->assertSee('data-destination-name="Pantai Pandawa Club"', false);
+
+        // data-search ONLY contains transaction code & tourist name (must NOT leak payment method like "transfer bank")
+        $content = $response->getContent();
+        $this->assertNotFalse($content);
+        $this->assertMatchesRegularExpression('/data-search="trx-mon001 siti wisatawan"/', $content);
+        $this->assertMatchesRegularExpression('/data-search="trx-mon002 siti wisatawan"/', $content);
+        $this->assertMatchesRegularExpression('/data-search="trx-mon003 siti wisatawan"/', $content);
+
+        preg_match_all('/data-search="([^"]*)"/', $content, $matches);
+        $this->assertCount(3, $matches[1]);
+        foreach ($matches[1] as $searchAttr) {
+            $this->assertStringNotContainsString('transfer bank', $searchAttr);
+            $this->assertStringNotContainsString('qris', $searchAttr);
+            $this->assertStringNotContainsString('e-wallet', $searchAttr);
+        }
+
+        // Table & modal visual fixes present
+        $response->assertSee('Cari kode transaksi atau nama wisatawan...');
+        $response->assertDontSee('min-w-[260px]', false);
+        $response->assertDontSee('lg:min-w-[300px]', false);
+        $response->assertDontSee('md:h-[640px]', false);
+        $response->assertSee('whitespace-nowrap shrink-0', false);
+    }
+
+    public function test_destination_query_parameter_passes_selected_destination_id_to_view(): void
+    {
+        $validResponse = $this->actingAs($this->adminUser)
+            ->get(route('admin.pesanan.index', ['destinasi' => $this->venueB->id]));
+
+        $validResponse->assertOk();
+        $validResponse->assertViewHas('selectedDestinationId', (string) $this->venueB->id);
+        $validResponse->assertSee('Cakupan: Pantai Pandawa Club');
+
+        // Unknown destination ID safely falls back to "all"
+        $fallbackResponse = $this->actingAs($this->adminUser)
+            ->get(route('admin.pesanan.index', ['destinasi' => 999999]));
+
+        $fallbackResponse->assertOk();
+        $fallbackResponse->assertViewHas('selectedDestinationId', 'all');
+        $fallbackResponse->assertSee('Cakupan: Semua Destinasi (Global)');
     }
 
     public function test_wisatawan_history_and_eticket_flows_remain_functional(): void

@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PemilikTempatWisata;
+use App\Models\TempatWisata;
 use App\Models\Transaksi;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class AdminTransactionController extends Controller
 {
@@ -11,6 +15,25 @@ class AdminTransactionController extends Controller
      * Platform service fee percentage used for global monitoring calculations (10%).
      */
     public const SERVICE_FEE_RATE = 0.10;
+
+    /**
+     * Resolve a clean display name for a PTW partner.
+     */
+    public static function resolvePartnerName(?PemilikTempatWisata $pemilik): string
+    {
+        if (! $pemilik) {
+            return 'Mitra PTW';
+        }
+
+        $resolved = collect([
+            $pemilik->nama_organisasi,
+            $pemilik->user?->name,
+        ])
+            ->map(fn ($value) => trim((string) $value))
+            ->first(fn ($value) => $value !== '' && $value !== '-');
+
+        return $resolved ?: 'Mitra PTW';
+    }
 
     /**
      * Calculate Gross, Platform Service Fee (10%), and Net Partner Value (90%)
@@ -50,7 +73,7 @@ class AdminTransactionController extends Controller
      * Display the read-only Global Transaction Monitoring dashboard across all destinations and PTW partners.
      * Transaction payment verification and rejection are exclusively handled by PTW partners (ptw.transaksi.*).
      */
-    public function index()
+    public function index(Request $request)
     {
         $pesanan_masuk = Transaksi::with([
             'tiket.tempatWisata.pemilik.user',
@@ -128,6 +151,90 @@ class AdminTransactionController extends Controller
             'net_partner_all_applicable' => (int) $pesanan_masuk->sum('monitoring_net_partner'),
         ];
 
-        return view('admin.pesanan.index', compact('pesanan_masuk', 'monitoringSummary'));
+        // Build destination filter collection: transactions first, merged safely with approved destinations
+        $destinationMap = [];
+
+        foreach ($pesanan_masuk as $trx) {
+            $tempat = $trx->tiket?->tempatWisata;
+            $destId = $tempat?->getKey() ?? $trx->tiket?->tempat_wisata_id;
+
+            if ($destId === null || $destId === '') {
+                continue;
+            }
+
+            $key = (int) $destId;
+
+            if (! isset($destinationMap[$key])) {
+                $namaTempat = trim((string) ($tempat?->nama_tempat ?? ''));
+                $destinationMap[$key] = [
+                    'id' => $key,
+                    'nama_tempat' => $namaTempat !== '' ? $namaTempat : 'Destinasi #' . $key,
+                    'nama_mitra' => self::resolvePartnerName($tempat?->pemilik),
+                    'transaction_count' => 0,
+                ];
+            }
+
+            $destinationMap[$key]['transaction_count']++;
+        }
+
+        if (class_exists(TempatWisata::class)) {
+            $tempatTable = (new TempatWisata())->getTable();
+
+            if (Schema::hasTable($tempatTable)) {
+                $approvedQuery = TempatWisata::with('pemilik.user');
+
+                if (Schema::hasColumn($tempatTable, 'status')) {
+                    $approvedQuery->whereIn('status', ['disetujui', 'approved']);
+                }
+
+                foreach ($approvedQuery->get() as $tempat) {
+                    $destId = $tempat->getKey();
+
+                    if ($destId === null || $destId === '') {
+                        continue;
+                    }
+
+                    $key = (int) $destId;
+
+                    if (! isset($destinationMap[$key])) {
+                        $namaTempat = trim((string) ($tempat->nama_tempat ?? ''));
+                        $destinationMap[$key] = [
+                            'id' => $key,
+                            'nama_tempat' => $namaTempat !== '' ? $namaTempat : 'Destinasi #' . $key,
+                            'nama_mitra' => self::resolvePartnerName($tempat->pemilik),
+                            'transaction_count' => 0,
+                        ];
+                    }
+                }
+            }
+        }
+
+        $destinations = collect($destinationMap)
+            ->sort(function (array $a, array $b) {
+                $aHasTrx = $a['transaction_count'] > 0 ? 0 : 1;
+                $bHasTrx = $b['transaction_count'] > 0 ? 0 : 1;
+
+                if ($aHasTrx !== $bHasTrx) {
+                    return $aHasTrx <=> $bHasTrx;
+                }
+
+                return strcasecmp($a['nama_tempat'], $b['nama_tempat']);
+            })
+            ->values();
+
+        $rawDestinationId = trim((string) $request->query('destinasi', 'all'));
+        $validDestinationIds = $destinations->pluck('id')->map(fn ($id) => (string) $id)->all();
+        $selectedDestinationId = (
+            $rawDestinationId !== '' &&
+            $rawDestinationId !== 'all' &&
+            in_array($rawDestinationId, $validDestinationIds, true)
+        ) ? $rawDestinationId : 'all';
+
+        return view('admin.pesanan.index', compact(
+            'pesanan_masuk',
+            'monitoringSummary',
+            'destinations',
+            'selectedDestinationId'
+        ));
     }
 }
