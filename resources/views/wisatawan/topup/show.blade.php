@@ -3,6 +3,12 @@
 @section('title', 'Detail Pembayaran Top-up')
 @section('suppress_global_alerts', true)
 
+@push('styles')
+<style>
+    [x-cloak] { display: none !important; }
+</style>
+@endpush
+
 @section('content')
 @php
     $status = strtolower((string) ($topup->status ?? 'pending'));
@@ -12,6 +18,10 @@
     $isBankTransfer = $topup->metode_pembayaran === 'Transfer Bank';
     $isQrisOrEwallet = in_array($topup->metode_pembayaran, ['QRIS/E-Wallet', 'E-Wallet'], true);
     $waktuTransaksi = ($isSuccess && $topup->updated_at ? $topup->updated_at : $topup->created_at);
+    $waktuTransaksiWib = $waktuTransaksi
+        ? $waktuTransaksi->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB'
+        : '-';
+    $qrisImageUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=' . urlencode((string) $topup->kode_pembayaran);
 @endphp
 
 <div class="max-w-md mx-auto">
@@ -77,6 +87,36 @@
         </div>
 
         @if($isPending)
+            @if($isQrisOrEwallet)
+                <!-- QRIS Visual Block -->
+                <div class="flex flex-col items-center text-center" x-data="{ qrFallback: false }">
+                    <div class="bg-white border border-gray-200 rounded-xl p-4 inline-flex flex-col items-center">
+                        <div class="flex items-center justify-between w-full mb-3 pb-2 border-b border-gray-100 gap-4">
+                            <span class="text-xs font-extrabold tracking-tight text-gray-900">QR<span class="text-[#076F82]">IS</span></span>
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Wanderlust Pay</span>
+                        </div>
+
+                        <div class="w-40 h-40 flex items-center justify-center bg-white">
+                            <img x-show="!qrFallback"
+                                 src="{{ $qrisImageUrl }}"
+                                 alt="Kode QRIS {{ $topup->kode_pembayaran }}"
+                                 x-on:error="qrFallback = true"
+                                 class="w-40 h-40 object-contain">
+                            <svg x-show="qrFallback" x-cloak viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Kode QRIS {{ $topup->kode_pembayaran }}" class="w-40 h-40">
+                                <rect width="21" height="21" fill="#ffffff"/>
+                                <path fill="#111827" d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM14,0h7v7h-7zM15,1v5h5v-5zM16,2h3v3h-3zM0,14h7v7h-7zM1,15v5h5v-5zM2,16h3v3h-3z"/>
+                                <path fill="#111827" d="M8,0h1v1h-1zM10,0h2v1h-2zM9,1h1v2h-1zM12,1h1v1h-1zM8,3h1v2h-1zM10,3h3v1h-3zM11,5h2v1h-2zM8,6h2v1h-2zM12,6h1v2h-1z"/>
+                                <path fill="#111827" d="M0,8h2v1h-2zM3,8h2v2h-2zM6,8h1v3h-1zM8,8h3v1h-3zM13,8h2v1h-2zM16,8h1v2h-1zM19,8h2v1h-2zM1,10h2v1h-2zM8,10h1v2h-1zM10,10h3v2h-3zM14,10h2v1h-2zM18,10h3v1h-3z"/>
+                                <path fill="#111827" d="M0,12h1v1h-1zM2,12h3v1h-3zM7,12h2v1h-2zM11,12h1v2h-1zM13,12h3v1h-3zM17,12h2v2h-2zM20,12h1v3h-1zM8,14h2v2h-2zM12,14h2v1h-2zM15,14h2v2h-2zM18,15h2v1h-2z"/>
+                                <path fill="#111827" d="M9,17h2v1h-2zM12,16h2v3h-2zM15,17h1v2h-1zM17,17h3v2h-3zM8,19h3v2h-3zM13,20h3v1h-3zM17,20h2v1h-2zM20,19h1v2h-1z"/>
+                            </svg>
+                        </div>
+
+                        <p class="mt-2.5 text-[10px] font-semibold text-gray-500">Pindai QRIS melalui E-Wallet atau M-Banking</p>
+                    </div>
+                </div>
+            @endif
+
             <!-- Payment Code Detail -->
             <div>
                 <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
@@ -129,11 +169,11 @@
                         </li>
                         <li class="flex gap-2">
                             <span class="font-bold text-brand">2.</span>
-                            <span>Pilih opsi <strong class="text-gray-900">Bayar</strong> atau <strong class="text-gray-900">Scan QRIS</strong>.</span>
+                            <span>Pilih menu <strong class="text-gray-900">Scan QRIS</strong> atau <strong class="text-gray-900">Bayar</strong>.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="font-bold text-brand">3.</span>
-                            <span>Masukkan kode pembayaran <strong class="text-gray-900 font-mono">{{ $topup->kode_pembayaran }}</strong> atau unggah screenshot kode ini.</span>
+                            <span>Arahkan kamera ke <strong class="text-gray-900">kode QRIS di atas</strong> atau masukkan kode pembayaran <strong class="text-gray-900 font-mono">{{ $topup->kode_pembayaran }}</strong>.</span>
                         </li>
                         <li class="flex gap-2">
                             <span class="font-bold text-brand">4.</span>
@@ -200,7 +240,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-gray-500 font-medium">Waktu Transaksi</span>
-                    <span class="font-bold text-gray-900">{{ $waktuTransaksi ? $waktuTransaksi->format('d M Y, H:i') . ' WIB' : '-' }}</span>
+                    <span class="font-bold text-gray-900">{{ $waktuTransaksiWib }}</span>
                 </div>
                 <div class="pt-3 border-t border-gray-200 text-emerald-700 font-semibold flex items-start gap-2">
                     <i class="fas fa-check-circle mt-0.5 flex-shrink-0"></i>
@@ -233,7 +273,7 @@
                 </div>
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-gray-500 font-medium">Waktu Transaksi</span>
-                    <span class="font-bold text-gray-900">{{ $waktuTransaksi ? $waktuTransaksi->format('d M Y, H:i') . ' WIB' : '-' }}</span>
+                    <span class="font-bold text-gray-900">{{ $waktuTransaksiWib }}</span>
                 </div>
                 @if($topup->alasan_penolakan)
                     <div class="pt-3 border-t border-gray-200 text-rose-700 font-medium flex items-start gap-2">

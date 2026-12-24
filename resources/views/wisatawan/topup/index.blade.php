@@ -147,7 +147,7 @@
                     <div class="flex items-center justify-between p-3 border border-gray-100 rounded-lg hover:border-gray-200 transition bg-gray-50/50">
                         <div class="flex flex-col gap-0.5">
                             <span class="text-xs font-bold text-gray-800">Rp {{ number_format($pending->nominal, 0, ',', '.') }}</span>
-                            <span class="text-[10px] font-semibold text-gray-400">{{ $pending->metode_pembayaran }} &bull; {{ $pending->created_at->format('d M Y, H:i') }}</span>
+                            <span class="text-[10px] font-semibold text-gray-400">{{ $pending->metode_pembayaran }} &bull; {{ $pending->created_at->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</span>
                         </div>
                         <a href="{{ route('topup.show', $pending->id) }}" class="px-3 py-1.5 bg-[#076F82]/10 hover:bg-[#076F82] hover:text-white text-[#076F82] text-[10px] font-bold rounded transition border border-[#076F82]/20">
                             Bayar
@@ -192,8 +192,7 @@
                         <tr class="hover:bg-gray-50/60 transition">
                             {{-- Tanggal --}}
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="text-xs font-semibold text-gray-700">{{ $riwayat->created_at->format('d M Y') }}</span>
-                                <span class="block text-[10px] text-gray-400">{{ $riwayat->created_at->format('H:i') }} WIB</span>
+                                <span class="text-xs font-semibold text-gray-700">{{ $riwayat->created_at->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</span>
                             </td>
 
                             {{-- Nominal --}}

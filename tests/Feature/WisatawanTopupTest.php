@@ -131,6 +131,28 @@ class WisatawanTopupTest extends TestCase
         $this->otherWisatawanUser->save();
     }
 
+    public function test_application_timezone_is_set_to_asia_jakarta_and_timestamps_render_in_wib(): void
+    {
+        $this->assertSame('Asia/Jakarta', config('app.timezone'));
+        $this->assertSame('Asia/Jakarta', date_default_timezone_get());
+
+        $topup = Topup::create([
+            'id_user'           => $this->wisatawanUser->id_user,
+            'nominal'           => 50000,
+            'metode_pembayaran' => 'QRIS/E-Wallet',
+            'status'            => 'pending',
+            'kode_pembayaran'   => '8807002111222',
+        ]);
+
+        $expectedWib = $topup->created_at->copy()->timezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB';
+
+        $indexResponse = $this->actingAs($this->wisatawanUser)
+            ->get(route('topup.index'));
+
+        $indexResponse->assertOk();
+        $indexResponse->assertSee($expectedWib);
+    }
+
     public function test_admin_topup_verification_routes_and_sidebar_menu_are_completely_removed(): void
     {
         $this->assertFalse(Route::has('admin.topup.index'));
@@ -266,6 +288,17 @@ class WisatawanTopupTest extends TestCase
             $showResponse->assertSee('Konfirmasi Pembayaran (Otomatis)');
             $showResponse->assertSee('Kembali ke Top-up Saldo');
             $showResponse->assertDontSee('**');
+            $showResponse->assertDontSee('unggah screenshot kode ini');
+
+            if ($case['method'] === 'QRIS/E-Wallet') {
+                $showResponse->assertSee('https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=' . urlencode($topup->kode_pembayaran));
+                $showResponse->assertSee('Pindai QRIS melalui E-Wallet atau M-Banking');
+                $showResponse->assertSee('Pilih menu <strong class="text-gray-900">Scan QRIS</strong> atau <strong class="text-gray-900">Bayar</strong>.', false);
+                $showResponse->assertSee('Arahkan kamera ke <strong class="text-gray-900">kode QRIS di atas</strong>', false);
+            } else {
+                $showResponse->assertDontSee('api.qrserver.com/v1/create-qr-code/');
+                $showResponse->assertDontSee('Pindai QRIS melalui E-Wallet atau M-Banking');
+            }
         }
     }
 
@@ -302,10 +335,13 @@ class WisatawanTopupTest extends TestCase
         $showAfterSuccess->assertOk();
         $showAfterSuccess->assertSee('Pembayaran Berhasil');
         $showAfterSuccess->assertSee('Saldo Wanderlust Pay telah ditambahkan secara otomatis.');
+        $showAfterSuccess->assertSee('WIB');
         $showAfterSuccess->assertSee('Kembali ke Top-up Saldo');
         $showAfterSuccess->assertSee('Kembali ke Beranda');
         $showAfterSuccess->assertDontSee('Konfirmasi Pembayaran (Otomatis)');
         $showAfterSuccess->assertDontSee(route('topup.verify', $topup->id));
+        $showAfterSuccess->assertDontSee('api.qrserver.com/v1/create-qr-code/');
+        $showAfterSuccess->assertDontSee('Pindai QRIS melalui E-Wallet atau M-Banking');
 
         // Second confirmation: idempotent, balance must NOT increase again
         $secondVerify = $this->actingAs($this->wisatawanUser)
@@ -335,7 +371,10 @@ class WisatawanTopupTest extends TestCase
         $showFailed->assertOk();
         $showFailed->assertSee('Dibatalkan / Gagal');
         $showFailed->assertSee('Bukti transfer kedaluwarsa.');
+        $showFailed->assertSee('WIB');
         $showFailed->assertDontSee('Konfirmasi Pembayaran (Otomatis)');
+        $showFailed->assertDontSee('api.qrserver.com/v1/create-qr-code/');
+        $showFailed->assertDontSee('Pindai QRIS melalui E-Wallet atau M-Banking');
 
         $verifyFailed = $this->actingAs($this->wisatawanUser)
             ->post(route('topup.verify', $failedTopup->id));
